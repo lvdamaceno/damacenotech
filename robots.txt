@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://lvdamaceno.github.io/damacenotech/sitemap.xml
+Sitemap: https://damacenotech.com.br/sitemap.xml
