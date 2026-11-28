@@ -105,7 +105,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--borda); color: var(--s
 .faq { max-width: 720px; margin-inline: auto; }
 .faq details { border-bottom: 1px solid var(--borda); }
 .faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
-.faq p { color: var(--suave); padding-bottom: 18px; }
+.faq p { color: var(--suave); padding-bottom: 18px; text-align: justify; hyphens: auto; }
 
 .zap { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cor); color: #1a0b33; box-shadow: 0 8px 24px rgb(0 0 0 / .4); }
 .zap svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
