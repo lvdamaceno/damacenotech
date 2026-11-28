@@ -24,6 +24,7 @@ a { color: inherit; text-decoration: none; }
   background: rgb(22 16 38 / .72); backdrop-filter: blur(14px); border: 1px solid var(--borda); border-radius: 99px;
 }
 .marca span { display: none; }
+.marca img { border-radius: 7px; }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
 .marca b { color: var(--cor); }
 nav a { padding-block: 8px; }
