@@ -1,7 +1,13 @@
 # Portfólio Damaceno Tech
 
-Site estático (HTML e CSS, sem build nem dependências). Abra `index.html` no navegador.
+Site estático (HTML e CSS, sem dependências). Um script em Node gera as partes repetidas.
 
-- Novo projeto: adicione uma seção como a `#projetos` em `index.html` (título + grade `.bento`) e as imagens em `img/`.
+## Novo projeto
+1. Adicione um item em `projetos.mjs` (nome, frase, `para`, situação, imagem 16:10, `destaque` para o carrossel).
+2. Crie `projetos/<slug>/corpo.html` com a grade `.bento` (copie a de outro projeto); imagens em `img/`.
+3. Rode `node build.mjs` e publique também os arquivos gerados.
+
+Não edite à mão `projetos/<slug>/index.html`, `sitemap.xml` nem o que está entre `<!-- vitrine -->` e `<!-- destaques -->` no `index.html`. O cabeçalho e o rodapé saem do `index.html`: se mudar, rode o script.
+
 - Logotipo: `img/logo.svg` (ícone) e `img/logo-completo.svg` (com nome). Quadrados para baixar em `logo/` (SVG e PNG 1024px). Favicon: `favicon.ico`.
 - Contato (WhatsApp e e-mail): seção `#contato` em `index.html`.

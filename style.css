@@ -49,6 +49,12 @@ h1 span { background: linear-gradient(90deg, var(--cor), #f0abfc); background-cl
 .barra { display: flex; gap: 6px; padding: 4px 6px 10px; }
 .barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--borda); }
 .janela img { width: 100%; border-radius: 10px; }
+.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; }
+.trilho::-webkit-scrollbar { display: none; }
+.trilho img { flex: 0 0 100%; min-width: 0; height: auto; align-self: flex-start; scroll-snap-align: start; }
+.carrossel figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 8px; }
+.carrossel button { font: inherit; font-size: .85rem; color: var(--suave); background: none; border: 1px solid transparent; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.carrossel button[aria-current="true"] { color: inherit; border-color: var(--borda); background: rgb(167 139 250 / .18); }
 
 .titulo { margin-bottom: 32px; text-align: center; text-wrap: balance; }
 .titulo small { color: var(--ambar); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
@@ -69,6 +75,7 @@ h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -
 .tela p { margin-bottom: 24px; }
 /* funil sangra para a direita, como um recorte */
 .tela:not(.celular) img { width: 140%; max-width: none; }
+.tela.inteira:not(.celular) img { width: 100%; }
 .celular { height: 440px; }
 .celular img { width: 210px; margin-inline: auto; }
 .pilha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -151,3 +158,26 @@ footer { padding-bottom: 90px; }
 /* dores: lista no celular, pílulas nas telas maiores */
 .dores li { width: 100%; border-radius: 16px; text-align: center; }
 @media (min-width: 541px) { .dores li { width: auto; border-radius: 99px; } }
+
+/* vitrine de projetos */
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.filtros[hidden] { display: none; }
+.vitrine .cartao[hidden] { display: none; }
+.filtros button { font: inherit; font-size: .95rem; color: var(--suave); background: none; border: 1px solid var(--borda); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: var(--fundo); font-weight: 600; }
+.vitrine { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.bloco.cartao { width: 100%; padding: 12px 12px 20px; }
+.cartao img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px; }
+.cartao small, .cartao h3, .cartao p { display: block; padding-inline: 8px; }
+.cartao small { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.outro { text-align: center; margin-top: 32px; color: var(--suave); }
+.outro a { color: var(--cor); text-decoration: underline; }
+.titulo h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -.03em; }
+@media (min-width: 541px) { .bloco.cartao { width: calc((100% - 14px) / 2); padding: 12px 12px 20px; } }
+@media (min-width: 821px) { .bloco.cartao { width: calc((100% - 28px) / 3); } }
+/* no celular, cartão compacto: miniatura ao lado do texto */
+@media (max-width: 540px) {
+  .bloco.cartao { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 6px; padding: 12px; }
+  .cartao img { grid-row: 1 / 4; height: 96px; aspect-ratio: 1; margin: 0; }
+  .cartao p { font-size: .92rem; line-height: 1.45; }
+}
