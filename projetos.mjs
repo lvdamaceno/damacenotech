@@ -3,6 +3,7 @@
 export const projetos = [
   {
     slug: "nostos",
+    logo: "img/nostos.png",
     nome: "Nostos",
     titulo: "Nostos: o cliente volta, a venda anda.",
     frase: "Retome clientes e acompanhe cada oportunidade até o pedido.",
@@ -14,6 +15,7 @@ export const projetos = [
   },
   {
     slug: "senzu-nutri",
+    logo: "img/senzu.svg",
     nome: "Senzu Nutri",
     titulo: "Senzu Nutri: menos conta, mais consulta.",
     frase: "Atendimento, cálculos e relatório em PDF para nutricionistas.",
@@ -25,6 +27,7 @@ export const projetos = [
   },
   {
     slug: "bardoria",
+    logo: "img/bardoria.png",
     nome: "Bardoria",
     titulo: "Bardoria: letras para ler como livro.",
     frase: "As letras de uma banda para ler no celular, sem distrações.",
@@ -36,6 +39,7 @@ export const projetos = [
   },
   {
     slug: "junto",
+    logo: "img/junto.svg",
     nome: "Juntô",
     titulo: "Juntô: conta de casa sem drama.",
     frase: "Entradas, saídas e quem ainda deve, para quem divide as contas.",

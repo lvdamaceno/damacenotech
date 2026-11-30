@@ -195,7 +195,9 @@ footer { padding-bottom: 90px; }
 
 /* blog */
 .posts { display: grid; gap: 14px; max-width: 720px; margin-inline: auto; }
-.posts .bloco { display: block; }
+.posts .bloco { display: flex; align-items: flex-start; gap: 16px; }
+.posts img { flex: none; width: 44px; height: 44px; object-fit: contain; border-radius: 10px; }
+.posts span, .posts small { display: block; min-width: 0; }
 .posts small { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
 .posts h3 { font-size: 1.4rem; line-height: 1.25; margin-block: 6px; }
 @media (min-width: 821px) { .posts.tres { grid-template-columns: repeat(3, 1fr); max-width: none; } }

@@ -54,11 +54,14 @@ preencher("vitrine", [
   ]),
   `</div>`,
 ]);
-const cartaoPost = (x, base) => [
+const cartaoPost = (x, base, raiz = "") => [
   `<a class="bloco" href="${base}${x.slug}/">`,
-  `  <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>`,
-  `  <h3>${esc(x.titulo)}</h3>`,
-  `  <p>${esc(x.frase)}</p>`,
+  `  <img src="${raiz}${projetoDe(x).logo}" alt="" width="44" height="44">`,
+  `  <span>`,
+  `    <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>`,
+  `    <h3>${esc(x.titulo)}</h3>`,
+  `    <p>${esc(x.frase)}</p>`,
+  `  </span>`,
   `</a>`,
 ];
 // na home, só os 3 primeiros de posts.mjs
@@ -135,7 +138,7 @@ ${corpo(`projetos/${p.slug}/`)}
 
 pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
       <div class="posts">
-${posts.flatMap(x => cartaoPost(x, "")).map(l => `        ${l}`).join("\n")}
+${posts.flatMap(x => cartaoPost(x, "", "../")).map(l => `        ${l}`).join("\n")}
       </div>` });
 
 for (const x of posts) {
