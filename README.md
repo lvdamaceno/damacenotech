@@ -2,6 +2,8 @@
 
 Site estático (HTML e CSS, sem dependências). Um script em Node gera as partes repetidas.
 
+Mudou `style.css` ou `site.js`? Rode `node build.mjs`: ele atualiza o `?v=` e evita cache antigo.
+
 ## Novo post
 1. Adicione um item no começo de `posts.mjs` (slug, projeto, data, título, frase).
 2. Escreva o texto em `blog/<slug>/corpo.html`.

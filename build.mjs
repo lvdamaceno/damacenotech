@@ -1,5 +1,6 @@
 // Gera a vitrine e o carrossel do index.html, as páginas de projeto e o sitemap. Uso: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { projetos } from "./projetos.mjs";
 import { posts } from "./posts.mjs";
 
@@ -59,6 +60,10 @@ const cartaoPost = (x, base) => [
 ];
 // na home, só os 3 primeiros de posts.mjs
 preencher("blog", [`<div class="posts tres">`, ...posts.slice(0, 3).flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
+// ?v= muda junto com o conteúdo do arquivo, para o navegador não usar a cópia antiga
+const versao = arquivo => `${arquivo}?v=${createHash("sha256").update(readFileSync(arquivo)).digest("hex").slice(0, 8)}`;
+const css = versao("style.css"), js = versao("site.js");
+index = index.replace(/href="style\.css[^"]*"/, `href="${css}"`).replace(/src="site\.js[^"]*"/, `src="${js}"`);
 writeFileSync("index.html", index);
 
 // cabeçalho e rodapé das páginas internas vêm do index.html, com os caminhos ajustados por "raiz"
@@ -95,7 +100,7 @@ const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
   <meta property="og:description" content="${esc(frase)}">
   <meta property="og:image" content="${SITE}img/compartilhar.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="${raiz}style.css">
+  <link rel="stylesheet" href="${raiz}${css}">
 </head>
 <body>
 ${parte('  <header class="topo">', "</header>", raiz)}
@@ -106,7 +111,7 @@ ${miolo}
     </section>
   </main>
 
-${parte("  <footer", '<script src="site.js"></script>', raiz)}
+${parte("  <footer", "</script>", raiz)}
 </body>
 </html>
 `);
