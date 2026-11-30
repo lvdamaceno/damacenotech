@@ -29,7 +29,7 @@ export const projetos = [
   },
   {
     slug: "bardoria",
-    logo: "img/bardoria.png",
+    logo: "img/bardoria.svg",
     cor: "#2b1d14",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Bardoria",
     titulo: "Bardoria: letras para ler como livro.",
