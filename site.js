@@ -19,6 +19,20 @@ if (document.querySelector(".carrossel")) {
   const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
   const ir = i => trilho.scrollTo({ left: i * trilho.clientWidth, behavior: "smooth" });
   botoes.forEach((b, i) => b.addEventListener("click", () => ir(i)));
+  // setas nas laterais; do último volta ao primeiro e vice-versa
+  const palco = document.createElement("div");
+  palco.className = "palco";
+  trilho.replaceWith(palco);
+  palco.append(trilho);
+  [["voltar", "‹", "Projeto anterior", -1], ["passar", "›", "Próximo projeto", 1]].forEach(([classe, sinal, nome, passo]) => {
+    const seta = document.createElement("button");
+    seta.type = "button";
+    seta.className = `seta ${classe}`;
+    seta.textContent = sinal;
+    seta.setAttribute("aria-label", nome);
+    seta.addEventListener("click", () => ir((atual() + passo + botoes.length) % botoes.length));
+    palco.append(seta);
+  });
   trilho.addEventListener("scroll", () => botoes.forEach((b, i) => b.setAttribute("aria-current", i === atual())), { passive: true });
   // passa sozinho; para com o mouse ou o foco em cima, com a imagem ampliada e depois de um toque
   let tocou = false;
