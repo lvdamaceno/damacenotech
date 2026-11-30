@@ -186,7 +186,8 @@ footer { padding-bottom: 90px; }
 .posts { display: grid; gap: 14px; max-width: 720px; margin-inline: auto; }
 .posts .bloco { display: block; }
 .posts small { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
-.posts h2 { font-size: 1.4rem; margin-block: 6px; }
+.posts h3 { font-size: 1.4rem; line-height: 1.25; margin-block: 6px; }
+@media (min-width: 821px) { .posts.tres { grid-template-columns: repeat(3, 1fr); max-width: none; } }
 .texto { max-width: 660px; margin-inline: auto; }
 .texto p, .texto ul { margin-bottom: 18px; }
 .texto h2 { font-size: 1.5rem; margin: 36px 0 14px; }
@@ -200,3 +201,11 @@ footer { padding-bottom: 90px; }
 @media (min-width: 821px) { .pilha.uma { grid-template-columns: minmax(0, 1fr); } }
 /* menu com Blog: mais justo em telas estreitas */
 @media (max-width: 400px) { nav { gap: 12px; font-size: .88rem; } .pilula { padding: 8px 12px; } }
+
+/* opção do menu em uso */
+nav { gap: 4px; }
+nav a:not(.pilula) { padding: 6px 10px; border-radius: 99px; }
+nav a[aria-current]:not(.pilula) { color: var(--texto); background: rgb(167 139 250 / .28); }
+nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
+@media (min-width: 541px) { nav { gap: 8px; } }
+@media (max-width: 400px) { nav { gap: 0; } nav a:not(.pilula) { padding-inline: 8px; } }

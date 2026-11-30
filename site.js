@@ -39,3 +39,23 @@ if (filtros) {
     document.querySelectorAll(".cartao").forEach(c => c.hidden = !!escolhido.dataset.para && c.dataset.para !== escolhido.dataset.para);
   });
 }
+
+// pinta no menu a opção em uso: a seção visível na home, ou a área da página interna
+const menu = [...document.querySelectorAll(".topo nav a")];
+const marcar = nome => menu.forEach(a => a.textContent === nome ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+if (document.querySelector("#projetos")) {
+  const secoes = { projetos: "Projetos", historias: "Blog", sobre: "Como trabalhamos", duvidas: "Dúvidas", contato: "Contato" };
+  let clicado = null; // vale até a pessoa rolar por conta própria (o fim da página não alcança o topo de toda seção)
+  const visivel = () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return "Contato";
+    const passadas = Object.keys(secoes).filter(id => document.getElementById(id).getBoundingClientRect().top < innerHeight * .4);
+    return secoes[passadas.pop()];
+  };
+  const atualizar = () => marcar(clicado || visivel());
+  menu.forEach(a => a.addEventListener("click", () => { if (a.hash) { clicado = a.textContent; atualizar(); } }));
+  ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => clicado = null, { passive: true }));
+  addEventListener("scroll", atualizar, { passive: true });
+  atualizar();
+} else {
+  marcar(location.pathname.includes("/blog/") ? "Blog" : "Projetos");
+}

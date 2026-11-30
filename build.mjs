@@ -50,6 +50,15 @@ preencher("vitrine", [
   ]),
   `</div>`,
 ]);
+const cartaoPost = (x, base) => [
+  `<a class="bloco" href="${base}${x.slug}/">`,
+  `  <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>`,
+  `  <h3>${esc(x.titulo)}</h3>`,
+  `  <p>${esc(x.frase)}</p>`,
+  `</a>`,
+];
+// na home, só os 3 primeiros de posts.mjs
+preencher("blog", [`<div class="posts tres">`, ...posts.slice(0, 3).flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
 writeFileSync("index.html", index);
 
 // cabeçalho e rodapé das páginas internas vêm do index.html, com os caminhos ajustados por "raiz"
@@ -118,11 +127,7 @@ ${corpo(`projetos/${p.slug}/`)}
 
 pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
       <div class="posts">
-${posts.map(x => `        <a class="bloco" href="${x.slug}/">
-          <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>
-          <h2>${esc(x.titulo)}</h2>
-          <p>${esc(x.frase)}</p>
-        </a>`).join("\n")}
+${posts.flatMap(x => cartaoPost(x, "")).map(l => `        ${l}`).join("\n")}
       </div>` });
 
 for (const x of posts) {
