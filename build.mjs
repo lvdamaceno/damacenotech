@@ -143,7 +143,7 @@ const grupoDoDia = d => [
   ...posts.filter(x => x.data === d).flatMap(x => cartaoPost(x, "", "../", false)),
 ];
 
-pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
+pagina("blog/", { nome: "Blog", frase: "Histórias sobre os sistemas que criamos: o que fazem e para quem são.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
       <div class="filtros" role="group" aria-label="Filtrar posts por sistema" hidden>
         <button type="button" aria-pressed="true">Todos</button>
 ${projetos.filter(p => posts.some(x => x.projeto === p.slug)).map(p => `        <button type="button" aria-pressed="false" data-projeto="${p.slug}">${esc(p.nome)}</button>`).join("\n")}
