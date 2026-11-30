@@ -254,3 +254,9 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 .carrossel .seta.voltar { left: 8px; } .carrossel .seta.passar { right: 8px; }
 @media (min-width: 821px) { .carrossel .seta.voltar { left: -28px; } .carrossel .seta.passar { right: -28px; } }
 @media (max-width: 540px) { .carrossel .seta { width: 34px; height: 34px; font-size: 1.2rem; } .carrossel .seta.voltar { left: 2px; } .carrossel .seta.passar { right: 2px; } }
+
+/* brinquedos com caixas de marcar */
+.brinquedo input[type="checkbox"] { display: inline-block; width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: -3px; accent-color: var(--cor); }
+[data-fontes] label, .faixas label { display: block; padding-block: 6px; }
+.faixas progress { width: 100%; margin-top: 12px; accent-color: var(--cor); }
+.faixas small { display: block; }

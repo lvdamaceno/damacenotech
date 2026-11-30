@@ -127,10 +127,10 @@ const cabecalho = (sobre, titulo) => `      <header class="titulo">
 const corpo = pasta => readFileSync(`${pasta}corpo.html`, "utf8").trimEnd();
 
 for (const p of projetos) {
-  const post = posts.find(x => x.projeto === p.slug);
+  const doProjeto = posts.filter(x => x.projeto === p.slug);
   pagina(`projetos/${p.slug}/`, { nome: p.nome, frase: p.frase, miolo: `${cabecalho(`${p.para} · ${esc(p.situacao)}`, p.titulo)}
 ${corpo(`projetos/${p.slug}/`)}
-      <p class="outro">${post ? `<a href="../../blog/${post.slug}/">Ler no blog: ${esc(post.titulo)}</a><br>` : ""}<a href="../../#projetos">Ver outros projetos</a></p>` });
+      <p class="outro">${doProjeto.map(x => `<a href="../../blog/${x.slug}/">Ler no blog: ${esc(x.titulo)}</a><br>`).join("")}<a href="../../#projetos">Ver outros projetos</a></p>` });
 }
 
 pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}

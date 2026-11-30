@@ -122,3 +122,22 @@ if (letra) {
   total.hidden = false;
   contar();
 }
+
+brinquedo("[data-roteiro]", f => {
+  f.querySelector(".balao").textContent = `Olá, ${f.contato.value.trim() || "[nome]"}. Aqui é ${f.quem.value.trim() || "[responsável]"}. Estamos atualizando nosso atendimento e gostaríamos de ouvir como foi sua experiência conosco.`;
+});
+brinquedo("[data-fontes]", f => {
+  f.querySelector("output").textContent = reais([...f.querySelectorAll(":checked")].reduce((soma, c) => soma + +c.value, 0));
+});
+const disco = document.querySelector("[data-faixas]");
+if (disco) {
+  const caixas = [...disco.querySelectorAll("input")], barra = disco.querySelector("progress"), texto = disco.querySelector("small");
+  const contar = () => {
+    const lidas = caixas.filter(c => c.checked).length, faltam = caixas.length - lidas;
+    barra.value = lidas;
+    texto.textContent = faltam ? `${lidas} de ${caixas.length} lidas · faltam ${faltam}` : "Capítulo lido ✓";
+  };
+  disco.addEventListener("change", contar);
+  barra.hidden = texto.hidden = false;
+  contar();
+}
