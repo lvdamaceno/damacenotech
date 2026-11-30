@@ -1,6 +1,34 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "junto-dividir",
+    projeto: "junto",
+    data: "2026-11-30",
+    titulo: "Três jeitos de dividir as contas sem brigar",
+    frase: "Meio a meio, proporcional ou cada um com as suas, com calculadora.",
+  },
+  {
+    slug: "nostos-autopsia",
+    projeto: "nostos",
+    data: "2026-11-30",
+    titulo: "Autópsia de um orçamento perdido",
+    frase: "Seis causas comuns de uma venda esfriar e o tratamento de cada uma.",
+  },
+  {
+    slug: "senzu-perguntas",
+    projeto: "senzu-nutri",
+    data: "2026-11-30",
+    titulo: "O que perguntar antes da primeira consulta",
+    frase: "Sete perguntas para a pessoa chegar com o assunto adiantado.",
+  },
+  {
+    slug: "bardoria-lombadas",
+    projeto: "bardoria",
+    data: "2026-11-30",
+    titulo: "Por que a estante tem lombadas",
+    frase: "Os bastidores do desenho de um app para ler letra de música.",
+  },
+  {
     slug: "junto-dezembro",
     projeto: "junto",
     data: "2026-11-28",

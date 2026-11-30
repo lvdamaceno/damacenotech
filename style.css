@@ -273,3 +273,8 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 .pilha-tec div { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
 .pilha-tec dt { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
 @media (min-width: 541px) { .pilha-tec div { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; } }
+
+.brinquedo[data-divisao] output { font-size: 1rem; }
+/* estante ilustrativa */
+.lombadas { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 8px 0 10px; border-bottom: 10px solid #5a3b22; }
+.lombadas span { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font: 600 .85rem Georgia, serif; color: #f3e9d2; border-radius: 4px; }

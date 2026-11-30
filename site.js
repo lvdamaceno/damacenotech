@@ -141,3 +141,11 @@ if (disco) {
   barra.hidden = texto.hidden = false;
   contar();
 }
+
+brinquedo("[data-divisao]", f => {
+  const [ana, bruno, contas] = ["ana", "bruno", "contas"].map(n => Math.max(0, Math.round(f.elements[n].value * 100)));
+  const linha = parteAna => [["Ana", ana, parteAna], ["Bruno", bruno, contas - parteAna]]
+    .map(([nome, renda, paga]) => `${nome} paga ${reais(paga)} e ${renda >= paga ? `sobra ${reais(renda - paga)}` : `faltam ${reais(paga - renda)}`}`).join(" · ");
+  f.elements.meio.textContent = linha(Math.round(contas / 2));
+  f.elements.prop.textContent = ana + bruno ? linha(Math.round(contas * ana / (ana + bruno))) : "informe as rendas";
+});
