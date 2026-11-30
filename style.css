@@ -209,3 +209,29 @@ nav a[aria-current]:not(.pilula) { color: var(--texto); background: rgb(167 139 
 nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 @media (min-width: 541px) { nav { gap: 8px; } }
 @media (max-width: 400px) { nav { gap: 0; } nav a:not(.pilula) { padding-inline: 8px; } }
+
+/* texto dos posts: justificado, com imagens e brinquedos */
+.texto > p, .texto li, .etapas p { text-align: justify; hyphens: auto; }
+.texto > p.balao { text-align: left; hyphens: manual; }
+.texto figure { margin: 28px 0; }
+.texto figure img { width: 100%; border: 1px solid var(--borda); border-radius: 14px; cursor: zoom-in; }
+.texto figure.fone img { width: 240px; margin-inline: auto; }
+.texto figcaption { margin-top: 8px; font-size: .88rem; color: var(--suave); text-align: center; }
+.etapas { margin-bottom: 18px; }
+.etapas details { border-bottom: 1px solid var(--borda); }
+.etapas summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.etapas p { color: var(--suave); padding-bottom: 14px; margin: 0; }
+.brinquedo { margin: 0 0 24px; padding: 20px; background: var(--bloco); border: 1px solid var(--cor); border-radius: 18px; }
+.brinquedo[hidden] { display: none; }
+.brinquedo label { display: inline-block; margin: 0 12px 14px 0; font-size: .9rem; color: var(--suave); }
+.brinquedo input, .brinquedo select { display: block; width: 130px; margin-top: 4px; padding: 8px 10px; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: 10px; }
+.brinquedo output { font-size: 1.6rem; font-weight: 700; color: var(--ambar); }
+.brinquedo small { color: var(--suave); }
+.brinquedo .balao { margin: 0 0 8px; width: fit-content; padding: 10px 16px; border: 1px solid var(--borda); border-radius: 18px; }
+.brinquedo .robo { border-color: var(--cor); }
+.letra span { display: block; width: fit-content; margin-bottom: 6px; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+.letra p { margin-bottom: 10px; }
+.letra small { display: block; margin-top: 12px; }
+.letra [data-cor="1"] { background: rgb(251 188 5 / .35); }
+.letra [data-cor="2"] { background: rgb(167 139 250 / .45); }
+.letra [data-cor="3"] { background: rgb(52 211 153 / .32); }

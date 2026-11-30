@@ -11,8 +11,26 @@
 <p>A geladeira quebrou. Foi no cartão da Ana, em seis vezes, e Bruno ficou de pagar metade. Daqui a quatro meses alguém vai lembrar disso? Com uma mensagem, sim:</p>
 <p class="balao">Ana: cartao 600 6x bruno 50%</p>
 <p>Pronto: seis parcelas de R$ 100 no cartão e seis de R$ 50 na lista <strong>A receber</strong>. Se a compra foi depois do fechamento, vai para a fatura seguinte. Ninguém precisa fazer conta no guardanapo nem cobrar com indireta.</p>
+<p>Agora é a sua vez. Escolha como foi a compra e veja a mensagem e a conta:</p>
+<form class="brinquedo" data-parcelas hidden>
+  <label>Valor (R$) <input name="valor" type="number" inputmode="decimal" min="1" max="100000" step="1" value="600"></label>
+  <label>Parcelas <select name="vezes"><option>1</option><option>3</option><option selected>6</option><option>10</option><option>12</option></select></label>
+  <label>Parte do Bruno <select name="parte"><option>25</option><option selected>50</option><option>100</option></select></label>
+  <div aria-live="polite">
+    <p class="balao"></p>
+    <p class="balao robo"></p>
+  </div>
+</form>
+<figure class="fone">
+  <img src="../../img/junto-receber.webp" alt="Valores a receber no Juntô, com dados de exemplo" width="780" height="1688" loading="lazy">
+  <figcaption>A lista “A receber”: quem deve, quanto e quando (dados de exemplo).</figcaption>
+</figure>
 <h2>E quem prefere tela grande?</h2>
-<p>No site tem o painel do mês, a planilha que dá para editar célula por célula e as contas fixas, que se lançam sozinhas no dia marcado. Recebe uma vez por mês, por quinzena ou quando o cliente resolve pagar? Você escolhe como quer ver o saldo. Terminou de conferir, <strong>fecha o mês</strong> e começa o outro de cabeça leve.</p>
+<p>No site tem o painel do mês, a planilha que dá para editar célula por célula e as contas fixas, que se lançam sozinhas no dia marcado. Recebe uma vez por mês, por quinzena ou quando o cliente resolve pagar? Você escolhe em quantas linhas o mês se divide, de uma a seis, e dá o nome que quiser a cada uma. Terminou de conferir, <strong>fecha o mês</strong> e começa o outro de cabeça leve.</p>
+<figure>
+  <img src="../../img/junto-painel.webp" alt="Painel do Juntô com dados de exemplo" width="2240" height="1400" loading="lazy">
+  <figcaption>O painel do mês na casa de Ana e Bruno.</figcaption>
+</figure>
 <h2>Para quem é</h2>
 <p>Para casais, famílias e quem divide apê: gente que quer dividir as contas, não a paciência. Uma pessoa cuida do financeiro e a outra colabora. Ele não pede senha de banco.</p>
 <p>O Juntô está <strong>em desenvolvimento</strong>. Enquanto isso, o mistério do mercado segue em aberto na casa de muita gente.</p>

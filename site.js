@@ -1,5 +1,5 @@
 const zoom = document.querySelector(".zoom"), grande = zoom.querySelector("img");
-document.querySelectorAll(".janela img, .tela img").forEach(img => {
+document.querySelectorAll(".janela img, .tela img, .texto figure img").forEach(img => {
   img.tabIndex = 0;
   img.setAttribute("role", "button");
   const abrir = () => {
@@ -58,4 +58,53 @@ if (document.querySelector("#projetos")) {
   atualizar();
 } else {
   marcar(location.pathname.includes("/blog/") ? "Blog" : "Projetos");
+}
+
+// brinquedos dos posts do blog (sem JavaScript, os formulários ficam escondidos)
+const brinquedo = (seletor, calcular) => {
+  const f = document.querySelector(seletor);
+  if (!f) return;
+  f.hidden = false;
+  f.addEventListener("input", () => calcular(f));
+  f.addEventListener("submit", e => e.preventDefault());
+  calcular(f);
+};
+const numero = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const reais = centavos => (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+brinquedo("[data-imc]", f => {
+  const peso = +f.peso.value, altura = +f.altura.value.replace(",", ".");
+  f.querySelector("output").textContent = peso > 0 && altura >= 1 && altura <= 2.5 ? numero(peso / altura ** 2) : "confira os números";
+});
+brinquedo("[data-parcelas]", f => {
+  const total = Math.round(f.valor.value * 100), n = +f.vezes.value, pct = +f.parte.value;
+  const [mensagem, resposta] = f.querySelectorAll(".balao");
+  if (!(total >= 100)) { mensagem.textContent = "Ana: …"; resposta.textContent = "Juntô: me diga um valor."; return; }
+  const dele = Math.round(total * pct / 100);
+  // quando a divisão não é exata, os centavos que sobram vão nas primeiras parcelas
+  const parcela = v => n === 1 ? reais(v) : `${n}x de ${v % n ? "cerca de " : ""}${reais(Math.floor(v / n))}`;
+  mensagem.textContent = `Ana: cartao ${f.valor.value.replace(".", ",")}${n > 1 ? ` ${n}x` : ""} bruno ${pct}%`;
+  resposta.textContent = `Juntô: ✅ Cartão: ${parcela(total)}. 🤝 A receber de Bruno: ${parcela(dele)}.`;
+});
+
+const letra = document.querySelector("[data-letra]");
+if (letra) {
+  const versos = [...letra.querySelectorAll("span")], total = letra.querySelector("small");
+  const contar = () => {
+    const n = versos.filter(v => v.dataset.cor).length;
+    total.textContent = n ? `${n} de ${versos.length} versos no seu livro de marcações.` : "Nenhum verso marcado ainda.";
+  };
+  versos.forEach(v => {
+    v.tabIndex = 0;
+    v.setAttribute("role", "button");
+    const pintar = () => {
+      const cor = (+v.dataset.cor || 0) + 1;
+      if (cor > 3) delete v.dataset.cor; else v.dataset.cor = cor;
+      v.setAttribute("aria-pressed", !!v.dataset.cor);
+      contar();
+    };
+    v.addEventListener("click", pintar);
+    v.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pintar(); } });
+  });
+  total.hidden = false;
+  contar();
 }
