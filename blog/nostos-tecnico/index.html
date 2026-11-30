@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Por dentro do Nostos: várias empresas, um banco só · Damaceno Tech</title>
+  <meta name="description" content="Next.js e PostgreSQL: isolamento no banco e outras três decisões.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/nostos-tecnico/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/nostos-tecnico/">
+  <meta property="og:title" content="Por dentro do Nostos: várias empresas, um banco só · Damaceno Tech">
+  <meta property="og:description" content="Next.js e PostgreSQL: isolamento no banco e outras três decisões.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=f307f6be">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>Damaceno <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Nostos · 27 de novembro de 2026</small>
+        <h1>Por dentro do Nostos: várias empresas, um banco só</h1>
+      </header>
+      <article class="texto">
+<p>O Nostos é um sistema comercial e de marketing vendido como assinatura: várias empresas usam a mesma aplicação, e nenhuma pode enxergar a outra. Este texto é sobre como ele é feito e sobre as decisões que deram mais trabalho.</p>
+<h2>A pilha</h2>
+<dl class="pilha-tec">
+  <div><dt>Aplicação</dt><dd>Next.js 16 (App Router e Server Actions), React 19, TypeScript</dd></div>
+  <div><dt>Interface</dt><dd>Tailwind CSS 4, dnd-kit no quadro do funil</dd></div>
+  <div><dt>Dados</dt><dd>PostgreSQL com Drizzle ORM e migrações versionadas</dd></div>
+  <div><dt>Entrega</dt><dd>PWA, publicado no Render</dd></div>
+</dl>
+<h2>Decisão 1: o isolamento mora no banco</h2>
+<p><strong>Desafio:</strong> em um sistema com várias contas, basta uma consulta sem o filtro certo para um cliente ver dados de outro. Confiar que todo mundo vai lembrar do <code>where</code> é confiar demais.</p>
+<p><strong>Solução:</strong> Row Level Security no PostgreSQL. A regra fica na tabela e vale para qualquer consulta. Em versão resumida:</p>
+<pre><code>ALTER TABLE empresas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE empresas FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY conta ON empresas
+  USING      (conta_id = nullif(current_setting('app.conta_id', true), '')::int)
+  WITH CHECK (conta_id = nullif(current_setting('app.conta_id', true), '')::int);</code></pre>
+<p>O <code>FORCE</code> faz a regra valer até para o dono das tabelas. Como um superusuário ignora tudo isso, o sistema se recusa a iniciar se for conectado como um. E um teste automático cobra que tabela nova com dados de cliente entre na regra.</p>
+<h2>Decisão 2: avisar o banco, e depois fazê-lo esquecer</h2>
+<p><strong>Desafio:</strong> conexões são reaproveitadas. Se a identificação da conta ficar grudada em uma, a próxima requisição herda o que não deve.</p>
+<p><strong>Solução:</strong> cada consulta informa a conta, executa e limpa. Se a limpeza falhar, a conexão é jogada fora em vez de voltar para a fila. O preço dessa escolha é que <code>db.transaction()</code> não funciona nesse caminho, e isso está registrado no próprio código.</p>
+<h2>Decisão 3: uma demonstração que se arruma sozinha</h2>
+<p><strong>Desafio:</strong> demonstração boa deixa mexer em tudo. Depois de três visitas, vira um depósito de testes.</p>
+<p><strong>Solução:</strong> a conta de demonstração volta ao estado inicial quando sai a última pessoa, ou no login seguinte se não houver ninguém ativo há 10 minutos. Como a rotina apaga dados, ela só alcança a própria conta, protegida pela mesma regra do banco.</p>
+<h2>Decisão 4: falhar logo, não travar</h2>
+<p>O pool de conexões tem tempo limite para conectar e para consultar. Uma conexão ruim vira um erro visível na tela de saúde, em vez de uma página girando para sempre. Antes de publicar, um comando roda os testes, compila e percorre no navegador os fluxos de login, cadastro, assinatura e demonstração em um banco descartável.</p>
+<figure>
+  <img src="../../img/funil.webp" alt="Funil de vendas do Nostos com dados de exemplo" width="1440" height="900" loading="lazy">
+  <figcaption>O funil, onde o dnd-kit trabalha (dados de exemplo).</figcaption>
+</figure>
+      </article>
+      <p class="outro"><a href="../../projetos/nostos/">Conhecer o Nostos</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Damaceno Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Damaceno%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=022d3009"></script>
+</body>
+</html>

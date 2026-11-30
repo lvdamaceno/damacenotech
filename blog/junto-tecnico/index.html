@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Por dentro do Juntô: a viagem de uma mensagem · Damaceno Tech</title>
+  <meta name="description" content="Flask, SQLite e Telegram: do texto no grupo até a parcela certa.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/junto-tecnico/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/junto-tecnico/">
+  <meta property="og:title" content="Por dentro do Juntô: a viagem de uma mensagem · Damaceno Tech">
+  <meta property="og:description" content="Flask, SQLite e Telegram: do texto no grupo até a parcela certa.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=f307f6be">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>Damaceno <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Juntô · 28 de novembro de 2026</small>
+        <h1>Por dentro do Juntô: a viagem de uma mensagem</h1>
+      </header>
+      <article class="texto">
+<p>Para explicar o Juntô por dentro, vamos seguir uma única mensagem enviada no grupo da casa: <code>cartao 600 6x bruno 50%</code>.</p>
+<h2>Quem está ouvindo</h2>
+<dl class="pilha-tec">
+  <div><dt>Servidor</dt><dd>Python com Flask, servido por Gunicorn</dd></div>
+  <div><dt>Banco</dt><dd>SQLite em um único arquivo</dd></div>
+  <div><dt>Bot</dt><dd>API do Telegram por <em>long polling</em></dd></div>
+  <div><dt>Entrega</dt><dd>Docker; portal e bot no mesmo serviço</dd></div>
+  <div><dt>Testes</dt><dd>pytest, 29 casos</dd></div>
+</dl>
+<p>O bot pergunta ao Telegram se há novidade e espera a resposta. Não precisa de domínio, HTTPS nem porta aberta para receber mensagem, o que simplifica bastante a instalação.</p>
+<h2>Parada 1: entender português de grupo</h2>
+<p><strong>Desafio:</strong> ninguém preenche formulário em conversa. A mensagem mistura categoria, valor, parcelas, nome, percentual e data.</p>
+<p><strong>Solução:</strong> o interpretador retira uma informação de cada vez com expressões regulares (parcelas, percentual, nome, data, valor), e o que sobra vira a descrição, usada para adivinhar a categoria por palavras-chave. Se não houver valor, não lança.</p>
+<h2>Parada 2: dinheiro não é número quebrado</h2>
+<p>Valores são guardados como <strong>inteiros em centavos</strong>, o que evita os erros de arredondamento do ponto flutuante. A leitura aceita <code>1.234,56</code>, <code>150,5</code> ou <code>R$ 45</code>. Na divisão, nenhum centavo some:</p>
+<pre><code>base, extra = divmod(total, n)
+for i in range(n):
+    amount_cents = base + (1 if i &lt; extra else 0)</code></pre>
+<p>R$ 100 em três vezes viram 33,34 + 33,33 + 33,33.</p>
+<h2>Parada 3: em que fatura isso cai?</h2>
+<p>Cada cartão tem seu dia de fechamento. Compra antes dele fica no mês; no dia ou depois, vai para o seguinte. Se o mês de destino já foi fechado no sistema, o lançamento segue para o primeiro mês aberto.</p>
+<h2>Parada 4: o arrependimento</h2>
+<p>Uma mensagem pode criar doze registros (seis parcelas no cartão e seis a receber). Todos recebem o mesmo identificador de grupo, e o botão <strong>Desfazer</strong> apaga o conjunto, sem deixar parcela órfã.</p>
+<h2>Fim da linha: guardar direito</h2>
+<p>O arquivo do SQLite fica em um disco persistente. A cópia de segurança usa a função de backup do próprio SQLite, que gera um retrato consistente mesmo com o sistema no ar, em vez de simplesmente copiar o arquivo.</p>
+<figure>
+  <img src="../../img/junto-planilha.webp" alt="Planilha do Juntô com dados de exemplo" width="2560" height="1600" loading="lazy">
+  <figcaption>Onde a mensagem vai parar: a planilha (dados de exemplo).</figcaption>
+</figure>
+<p>O Juntô está <strong>em desenvolvimento</strong>. O próximo passo importante é validar o bot no uso diário.</p>
+      </article>
+      <p class="outro"><a href="../../projetos/junto/">Conhecer o Juntô</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Damaceno Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Damaceno%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=022d3009"></script>
+</body>
+</html>

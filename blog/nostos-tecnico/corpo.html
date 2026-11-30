@@ -1,0 +1,30 @@
+<p>O Nostos é um sistema comercial e de marketing vendido como assinatura: várias empresas usam a mesma aplicação, e nenhuma pode enxergar a outra. Este texto é sobre como ele é feito e sobre as decisões que deram mais trabalho.</p>
+<h2>A pilha</h2>
+<dl class="pilha-tec">
+  <div><dt>Aplicação</dt><dd>Next.js 16 (App Router e Server Actions), React 19, TypeScript</dd></div>
+  <div><dt>Interface</dt><dd>Tailwind CSS 4, dnd-kit no quadro do funil</dd></div>
+  <div><dt>Dados</dt><dd>PostgreSQL com Drizzle ORM e migrações versionadas</dd></div>
+  <div><dt>Entrega</dt><dd>PWA, publicado no Render</dd></div>
+</dl>
+<h2>Decisão 1: o isolamento mora no banco</h2>
+<p><strong>Desafio:</strong> em um sistema com várias contas, basta uma consulta sem o filtro certo para um cliente ver dados de outro. Confiar que todo mundo vai lembrar do <code>where</code> é confiar demais.</p>
+<p><strong>Solução:</strong> Row Level Security no PostgreSQL. A regra fica na tabela e vale para qualquer consulta. Em versão resumida:</p>
+<pre><code>ALTER TABLE empresas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE empresas FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY conta ON empresas
+  USING      (conta_id = nullif(current_setting('app.conta_id', true), '')::int)
+  WITH CHECK (conta_id = nullif(current_setting('app.conta_id', true), '')::int);</code></pre>
+<p>O <code>FORCE</code> faz a regra valer até para o dono das tabelas. Como um superusuário ignora tudo isso, o sistema se recusa a iniciar se for conectado como um. E um teste automático cobra que tabela nova com dados de cliente entre na regra.</p>
+<h2>Decisão 2: avisar o banco, e depois fazê-lo esquecer</h2>
+<p><strong>Desafio:</strong> conexões são reaproveitadas. Se a identificação da conta ficar grudada em uma, a próxima requisição herda o que não deve.</p>
+<p><strong>Solução:</strong> cada consulta informa a conta, executa e limpa. Se a limpeza falhar, a conexão é jogada fora em vez de voltar para a fila. O preço dessa escolha é que <code>db.transaction()</code> não funciona nesse caminho, e isso está registrado no próprio código.</p>
+<h2>Decisão 3: uma demonstração que se arruma sozinha</h2>
+<p><strong>Desafio:</strong> demonstração boa deixa mexer em tudo. Depois de três visitas, vira um depósito de testes.</p>
+<p><strong>Solução:</strong> a conta de demonstração volta ao estado inicial quando sai a última pessoa, ou no login seguinte se não houver ninguém ativo há 10 minutos. Como a rotina apaga dados, ela só alcança a própria conta, protegida pela mesma regra do banco.</p>
+<h2>Decisão 4: falhar logo, não travar</h2>
+<p>O pool de conexões tem tempo limite para conectar e para consultar. Uma conexão ruim vira um erro visível na tela de saúde, em vez de uma página girando para sempre. Antes de publicar, um comando roda os testes, compila e percorre no navegador os fluxos de login, cadastro, assinatura e demonstração em um banco descartável.</p>
+<figure>
+  <img src="../../img/funil.webp" alt="Funil de vendas do Nostos com dados de exemplo" width="1440" height="900" loading="lazy">
+  <figcaption>O funil, onde o dnd-kit trabalha (dados de exemplo).</figcaption>
+</figure>

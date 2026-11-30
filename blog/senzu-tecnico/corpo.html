@@ -1,0 +1,26 @@
+<p>Sistema para nutricionista guarda o que há de mais pessoal: anamnese, medidas, exames. O Senzu Nutri foi montado com essa responsabilidade e com uma teimosia: <strong>só duas dependências de produção</strong>.</p>
+<h2>A pilha</h2>
+<dl class="pilha-tec">
+  <div><dt>Servidor</dt><dd>Node 22 com Express 5, HTML renderizado no servidor</dd></div>
+  <div><dt>Banco</dt><dd>SQLite pelo módulo nativo <code>node:sqlite</code>, em modo WAL</dd></div>
+  <div><dt>PDF</dt><dd>PDFKit</dd></div>
+  <div><dt>Testes</dt><dd><code>node --test</code>, o executor que já vem no Node</dd></div>
+</dl>
+<p>Menos pacote de terceiros é menos coisa para atualizar e menos porta para vigiar. As perguntas abaixo são as que um revisor de código faria.</p>
+<h2>“E se alguém copiar o arquivo do banco?”</h2>
+<p>Os dados clínicos e os anexos são cifrados com <strong>AES-256-GCM</strong>, que além de esconder detecta adulteração. Cada gravação usa um vetor novo, e a chave de produção vem de variável de ambiente, nunca do mesmo disco do banco. Um prefixo marca o que já está cifrado:</p>
+<pre><code>export const encrypt = (text) =&gt;
+  text == null ? text : `enc1:${encryptBytes(Buffer.from(text, 'utf8')).toString('base64')}`;</code></pre>
+<p>Esse <code>enc1:</code> resolve a transição: valor antigo, sem prefixo, continua legível, e uma futura versão do formato terá como se identificar.</p>
+<h2>“Como a senha é guardada?”</h2>
+<p>Com <strong>scrypt</strong> e sal aleatório, comparada em tempo constante. Há um detalhe menos óbvio: quando o e-mail não existe, o sistema confere a senha contra um hash falso. Assim o tempo de resposta não revela quem tem conta. O token de sessão também é guardado só como hash.</p>
+<h2>“E se o anexo mentir sobre o que é?”</h2>
+<p>O tipo do arquivo é decidido pelos primeiros bytes do conteúdo, não pelo nome nem pelo que o navegador declarou. O envio é lido com o <code>FormData</code> do próprio Node, sem biblioteca extra.</p>
+<h2>“Por que o PDF não mostra aquele símbolo?”</h2>
+<p>Desafio real: as fontes padrão do PDF não têm todos os caracteres. A solução foi limpar o texto antes de desenhar, trocando o que tem equivalente e removendo o resto. O relatório usa o mesmo tema visual do sistema.</p>
+<figure class="fone">
+  <img src="../../img/senzu-relatorio.webp" alt="Primeira página de um relatório de avaliação de exemplo" width="900" height="1272" loading="lazy">
+  <figcaption>Relatório de exemplo gerado em PDF.</figcaption>
+</figure>
+<h2>Onde está</h2>
+<p>Há 21 testes automatizados, incluindo o isolamento entre contas. O projeto está em <strong>demonstração</strong>, em um ambiente que reinicia os dados.</p>

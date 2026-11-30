@@ -43,6 +43,27 @@ export const posts = [
     frase: "A mesma consulta, antes e depois de o Senzu Nutri entrar na sala.",
   },
   {
+    slug: "junto-tecnico",
+    projeto: "junto",
+    data: "2026-11-28",
+    titulo: "Por dentro do Juntô: a viagem de uma mensagem",
+    frase: "Flask, SQLite e Telegram: do texto no grupo até a parcela certa.",
+  },
+  {
+    slug: "bardoria-tecnico",
+    projeto: "bardoria",
+    data: "2026-11-28",
+    titulo: "Por dentro do Bardoria: um livro sem servidor",
+    frase: "React, IndexedDB e três problemas: fila de API, edições de disco e paginação.",
+  },
+  {
+    slug: "senzu-tecnico",
+    projeto: "senzu-nutri",
+    data: "2026-11-28",
+    titulo: "Por dentro do Senzu Nutri: dados sensíveis, poucas dependências",
+    frase: "Node, SQLite e criptografia: as perguntas que um revisor faria.",
+  },
+  {
     slug: "nostos-atalhos",
     projeto: "nostos",
     data: "2026-11-27",
@@ -55,5 +76,12 @@ export const posts = [
     data: "2026-11-27",
     titulo: "O orçamento que ninguém lembrava",
     frase: "Uma segunda-feira numa empresa que quase esqueceu de ganhar dinheiro.",
+  },
+  {
+    slug: "nostos-tecnico",
+    projeto: "nostos",
+    data: "2026-11-27",
+    titulo: "Por dentro do Nostos: várias empresas, um banco só",
+    frase: "Next.js e PostgreSQL: isolamento no banco e outras três decisões.",
   },
 ];

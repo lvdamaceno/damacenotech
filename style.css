@@ -264,3 +264,12 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 [data-fontes] label, .faixas label { display: block; padding-block: 6px; }
 .faixas progress { width: 100%; margin-top: 12px; accent-color: var(--cor); }
 .faixas small { display: block; }
+
+/* posts técnicos */
+.texto code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bloco); border: 1px solid var(--borda); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
+.texto pre { margin-bottom: 18px; padding: 16px; overflow-x: auto; background: var(--bloco); border: 1px solid var(--borda); border-radius: 14px; line-height: 1.55; text-align: left; }
+.texto pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+.pilha-tec { margin-bottom: 18px; border-top: 1px solid var(--borda); }
+.pilha-tec div { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+.pilha-tec dt { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+@media (min-width: 541px) { .pilha-tec div { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; } }
