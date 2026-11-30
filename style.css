@@ -195,12 +195,14 @@ footer { padding-bottom: 90px; }
 
 /* blog */
 .posts { display: grid; gap: 14px; max-width: 720px; margin-inline: auto; }
-.posts .bloco { display: flex; align-items: flex-start; gap: 16px; }
-.posts img { flex: none; width: 44px; height: 44px; object-fit: contain; border-radius: 10px; }
-.posts span, .posts small { display: block; min-width: 0; }
+.posts .bloco { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.posts i { display: grid; place-items: center; }
+.posts img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.posts span { display: block; padding: 18px; }
+.posts small { display: block; }
 .posts small { color: var(--ambar); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
 .posts h3 { font-size: 1.4rem; line-height: 1.25; margin-block: 6px; }
-@media (min-width: 821px) { .posts.tres { grid-template-columns: repeat(3, 1fr); max-width: none; } }
+@media (min-width: 541px) { .posts .bloco { grid-template-columns: 160px minmax(0, 1fr); min-height: 160px; } .posts span { align-self: center; padding: 20px 24px; } }
 .texto { max-width: 660px; margin-inline: auto; }
 .texto p, .texto ul { margin-bottom: 18px; }
 .texto h2 { font-size: 1.5rem; margin: 36px 0 14px; }

@@ -10,7 +10,7 @@ Mudou `style.css` ou `site.js`? Rode `node build.mjs`: ele atualiza o `?v=` e ev
 3. Rode `node build.mjs` e publique também os arquivos gerados.
 
 ## Novo projeto
-1. Adicione um item em `projetos.mjs` (nome, logo, frase, `para`, situação, imagem 16:10, `destaque` para o carrossel).
+1. Adicione um item em `projetos.mjs` (nome, logo, cor do logo, frase, `para`, situação, imagem 16:10, `destaque` para o carrossel).
 2. Crie `projetos/<slug>/corpo.html` com a grade `.bento` (copie a de outro projeto); imagens em `img/`.
 3. Rode `node build.mjs` e publique também os arquivos gerados.
 

@@ -56,7 +56,7 @@ preencher("vitrine", [
 ]);
 const cartaoPost = (x, base, raiz = "") => [
   `<a class="bloco" href="${base}${x.slug}/">`,
-  `  <img src="${raiz}${projetoDe(x).logo}" alt="" width="44" height="44">`,
+  `  <i style="background: ${projetoDe(x).cor}"><img src="${raiz}${projetoDe(x).logo}" alt="" width="96" height="96"></i>`,
   `  <span>`,
   `    <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>`,
   `    <h3>${esc(x.titulo)}</h3>`,
@@ -65,7 +65,7 @@ const cartaoPost = (x, base, raiz = "") => [
   `</a>`,
 ];
 // na home, só os 3 primeiros de posts.mjs
-preencher("blog", [`<div class="posts tres">`, ...posts.slice(0, 3).flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
+preencher("blog", [`<div class="posts">`, ...posts.slice(0, 3).flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
 // ?v= muda junto com o conteúdo do arquivo, para o navegador não usar a cópia antiga
 const versao = arquivo => `${arquivo}?v=${createHash("sha256").update(readFileSync(arquivo)).digest("hex").slice(0, 8)}`;
 const css = versao("style.css"), js = versao("site.js");
