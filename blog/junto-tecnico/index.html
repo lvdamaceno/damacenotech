@@ -46,7 +46,7 @@
   <div><dt>Banco</dt><dd>SQLite em um único arquivo</dd></div>
   <div><dt>Bot</dt><dd>API do Telegram por <em>long polling</em></dd></div>
   <div><dt>Entrega</dt><dd>Docker; portal e bot no mesmo serviço</dd></div>
-  <div><dt>Testes</dt><dd>pytest, 29 casos</dd></div>
+  <div><dt>Testes</dt><dd>pytest, 32 casos</dd></div>
 </dl>
 <p>O bot pergunta ao Telegram se há novidade e espera a resposta. Não precisa de domínio, HTTPS nem porta aberta para receber mensagem, o que simplifica bastante a instalação.</p>
 <h2>Parada 1: entender português de grupo</h2>
@@ -65,7 +65,7 @@ for i in range(n):
 <h2>Fim da linha: guardar direito</h2>
 <p>O arquivo do SQLite fica em um disco persistente. A cópia de segurança usa a função de backup do próprio SQLite, que gera um retrato consistente mesmo com o sistema no ar, em vez de simplesmente copiar o arquivo.</p>
 <figure>
-  <img src="../../img/junto-planilha.webp" alt="Planilha do Juntô com dados de exemplo" width="2560" height="1600" loading="lazy">
+  <img src="../../img/junto-planilha.webp" alt="Planilha do Juntô com dados de exemplo" width="2880" height="1800" loading="lazy">
   <figcaption>Onde a mensagem vai parar: a planilha (dados de exemplo).</figcaption>
 </figure>
 <p>O Juntô está <strong>em desenvolvimento</strong>. O próximo passo importante é validar o bot no uso diário.</p>
