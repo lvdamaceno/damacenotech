@@ -62,6 +62,16 @@ if (filtros) {
   });
 }
 
+// os posts aparecem de leve quando entram na tela
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const olho = new IntersectionObserver(vistos => vistos.forEach(v => {
+    if (!v.isIntersecting) return;
+    v.target.classList.replace("espera", "chegou");
+    olho.unobserve(v.target);
+  }));
+  document.querySelectorAll(".posts .bloco").forEach(p => { p.classList.add("espera"); olho.observe(p); });
+}
+
 // pinta no menu a opção em uso: a seção visível na home, ou a área da página interna
 const menu = [...document.querySelectorAll(".topo nav a")];
 const marcar = nome => menu.forEach(a => a.textContent === nome ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));

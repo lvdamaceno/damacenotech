@@ -88,10 +88,14 @@ footer { padding-block: 28px; border-top: 1px solid var(--borda); color: var(--s
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .titulo, .bloco, .cartao, .passos li, .chamada { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .titulo, .bloco:not(.posts .bloco), .cartao, .passos li, .chamada { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
 @keyframes surgir { from { opacity: 0; translate: 0 28px; } }
+/* posts: surgem por JavaScript, para valer também onde não há animation-timeline */
+.posts .espera { opacity: 0; }
+.posts .chegou { animation: chegar .6s ease-out both; }
+@keyframes chegar { from { opacity: 0; translate: 0 14px; } }
 
 
 /* linha do tempo numerada */
