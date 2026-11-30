@@ -34,4 +34,15 @@ export const projetos = [
     alt: "Leitor do Bardoria com letra de exemplo",
     destaque: true,
   },
+  {
+    slug: "junto",
+    nome: "Juntô",
+    titulo: "Juntô: conta de casa sem drama.",
+    frase: "Entradas, saídas e quem ainda deve, para quem divide as contas.",
+    para: "Pessoas",
+    situacao: "Em desenvolvimento",
+    imagem: "img/junto-painel.webp",
+    alt: "Painel do Juntô com dados de exemplo",
+    destaque: true,
+  },
 ];

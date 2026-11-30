@@ -1,10 +1,17 @@
 // Gera a vitrine e o carrossel do index.html, as páginas de projeto e o sitemap. Uso: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { projetos } from "./projetos.mjs";
+import { posts } from "./posts.mjs";
 
 const SITE = "https://damacenotech.com.br/";
 const PARA = ["Empresas", "Profissionais", "Pessoas"];
 const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const dia = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const projetoDe = post => {
+  const p = projetos.find(p => p.slug === post.projeto);
+  if (!p) throw new Error(`${post.slug}: projeto "${post.projeto}" não existe em projetos.mjs`);
+  return p;
+};
 
 for (const p of projetos) if (!PARA.includes(p.para)) throw new Error(`${p.slug}: "para" deve ser ${PARA.join(", ")}`);
 
@@ -45,66 +52,92 @@ preencher("vitrine", [
 ]);
 writeFileSync("index.html", index);
 
-// cabeçalho e rodapé das páginas de projeto vêm do index.html, com os caminhos ajustados
-const parte = (de, ate) => {
+// cabeçalho e rodapé das páginas internas vêm do index.html, com os caminhos ajustados por "raiz"
+const parte = (de, ate, raiz) => {
   const a = index.indexOf(de), b = index.indexOf(ate, a);
   if (a < 0 || b < 0) throw new Error(`index.html sem o trecho ${de}`);
   return index.slice(a, b + ate.length)
-    .replace(/(href|src)="#"/g, '$1="../../"')
-    .replace(/href="#/g, 'href="../../#')
-    .replace(/(href|src)="(img\/|site\.js)/g, '$1="../../$2');
+    .replace(/(href|src)="#"/g, `$1="${raiz}"`)
+    .replace(/href="#/g, `href="${raiz}#`)
+    .replace(/(href|src)="(img\/|blog\/|site\.js)/g, `$1="${raiz}$2`);
 };
-const topo = parte("  <header class=\"topo\">", "</header>");
-const fim = parte("  <footer", "<script src=\"site.js\"></script>");
 
-for (const p of projetos) {
-  const url = `${SITE}projetos/${p.slug}/`;
-  const nome = `${esc(p.nome)} · Damaceno Tech`;
-  writeFileSync(`projetos/${p.slug}/index.html`, `<!doctype html>
-<!-- gerado por build.mjs: edite projetos.mjs ou corpo.html -->
+const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
+  const raiz = "../".repeat(caminho.split("/").filter(Boolean).length);
+  const url = SITE + caminho;
+  const titulo = `${esc(nome)} · Damaceno Tech`;
+  writeFileSync(`${caminho}index.html`, `<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>${nome}</title>
-  <meta name="description" content="${esc(p.frase)}">
-  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
-  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <title>${titulo}</title>
+  <meta name="description" content="${esc(frase)}">
+  <link rel="icon" href="${raiz}favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="${raiz}img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${raiz}img/apple-touch-icon.png">
   <link rel="canonical" href="${url}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${tipo}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="${url}">
-  <meta property="og:title" content="${nome}">
-  <meta property="og:description" content="${esc(p.frase)}">
+  <meta property="og:title" content="${titulo}">
+  <meta property="og:description" content="${esc(frase)}">
   <meta property="og:image" content="${SITE}img/compartilhar.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="${raiz}style.css">
 </head>
 <body>
-${topo}
+${parte('  <header class="topo">', "</header>", raiz)}
 
   <main>
     <section class="wrap">
-      <header class="titulo">
-        <small>${p.para} · ${esc(p.situacao)}</small>
-        <h1>${esc(p.titulo)}</h1>
-      </header>
-${readFileSync(`projetos/${p.slug}/corpo.html`, "utf8").trimEnd()}
-      <p class="outro"><a href="../../#projetos">Ver outros projetos</a></p>
+${miolo}
     </section>
   </main>
 
-${fim}
+${parte("  <footer", '<script src="site.js"></script>', raiz)}
 </body>
 </html>
 `);
+};
+
+const cabecalho = (sobre, titulo) => `      <header class="titulo">
+        <small>${sobre}</small>
+        <h1>${esc(titulo)}</h1>
+      </header>`;
+const corpo = pasta => readFileSync(`${pasta}corpo.html`, "utf8").trimEnd();
+
+for (const p of projetos) {
+  const post = posts.find(x => x.projeto === p.slug);
+  pagina(`projetos/${p.slug}/`, { nome: p.nome, frase: p.frase, miolo: `${cabecalho(`${p.para} · ${esc(p.situacao)}`, p.titulo)}
+${corpo(`projetos/${p.slug}/`)}
+      <p class="outro">${post ? `<a href="../../blog/${post.slug}/">Ler no blog: ${esc(post.titulo)}</a><br>` : ""}<a href="../../#projetos">Ver outros projetos</a></p>` });
 }
 
+pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
+      <div class="posts">
+${posts.map(x => `        <a class="bloco" href="${x.slug}/">
+          <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>
+          <h2>${esc(x.titulo)}</h2>
+          <p>${esc(x.frase)}</p>
+        </a>`).join("\n")}
+      </div>` });
+
+for (const x of posts) {
+  const p = projetoDe(x);
+  pagina(`blog/${x.slug}/`, { nome: x.titulo, frase: x.frase, tipo: "article", miolo: `${cabecalho(`${esc(p.nome)} · ${dia(x.data)}`, x.titulo)}
+      <article class="texto">
+${corpo(`blog/${x.slug}/`)}
+      </article>
+      <p class="outro"><a href="../../projetos/${p.slug}/">Conhecer o ${esc(p.nome)}</a><br><a href="../">Ler outras histórias</a></p>` });
+}
+
+const caminhos = ["", ...projetos.map(p => `projetos/${p.slug}/`), "blog/", ...posts.map(x => `blog/${x.slug}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...projetos.map(p => `projetos/${p.slug}/`)].map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
+${caminhos.map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
 </urlset>
 `);
-console.log(`${projetos.length} projetos, ${destaques.length} no carrossel`);
+console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${posts.length} posts`);
