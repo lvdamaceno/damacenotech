@@ -54,11 +54,11 @@ preencher("vitrine", [
   ]),
   `</div>`,
 ]);
-const cartaoPost = (x, base, raiz = "") => [
-  `<a class="bloco" href="${base}${x.slug}/">`,
+const cartaoPost = (x, base, raiz = "", comData = true) => [
+  `<a class="bloco" href="${base}${x.slug}/" data-projeto="${x.projeto}">`,
   `  <i style="background: ${projetoDe(x).cor}"><img src="${raiz}${projetoDe(x).logo}" alt="" width="96" height="96"></i>`,
   `  <span>`,
-  `    <small>${esc(projetoDe(x).nome)} · ${dia(x.data)}</small>`,
+  `    <small>${esc(projetoDe(x).nome)}${comData ? ` · ${dia(x.data)}` : ""}</small>`,
   `    <h3>${esc(x.titulo)}</h3>`,
   `    <p>${esc(x.frase)}</p>`,
   `  </span>`,
@@ -136,9 +136,20 @@ ${corpo(`projetos/${p.slug}/`)}
       <p class="outro">${doProjeto.map(x => `<a href="../../blog/${x.slug}/">Ler no blog: ${esc(x.titulo)}</a><br>`).join("")}<a href="../../#projetos">Ver outros projetos</a></p>` });
 }
 
+// no índice do blog, um grupo por dia de lançamento, do mais novo para o mais antigo
+const dias = [...new Set(posts.map(x => x.data))].sort().reverse();
+const grupoDoDia = d => [
+  `<h2><time datetime="${d}">${dia(d)}</time></h2>`,
+  ...posts.filter(x => x.data === d).flatMap(x => cartaoPost(x, "", "../", false)),
+];
+
 pagina("blog/", { nome: "Blog", frase: "Histórias sobre o que a gente cria: como funciona, para que serve e para quem é.", miolo: `${cabecalho("Blog", "Histórias de quem resolve problema.")}
+      <div class="filtros" role="group" aria-label="Filtrar posts por sistema" hidden>
+        <button type="button" aria-pressed="true">Todos</button>
+${projetos.filter(p => posts.some(x => x.projeto === p.slug)).map(p => `        <button type="button" aria-pressed="false" data-projeto="${p.slug}">${esc(p.nome)}</button>`).join("\n")}
+      </div>
       <div class="posts">
-${posts.flatMap(x => cartaoPost(x, "", "../")).map(l => `        ${l}`).join("\n")}
+${dias.flatMap(grupoDoDia).map(l => `        ${l}`).join("\n")}
       </div>` });
 
 for (const x of posts) {

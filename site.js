@@ -42,7 +42,7 @@ if (document.querySelector(".carrossel")) {
   }, 5000);
 }
 
-// filtros da vitrine (sem JavaScript, ficam escondidos e todos os cartões aparecem)
+// filtros da vitrine e do blog (sem JavaScript, ficam escondidos e tudo aparece)
 const filtros = document.querySelector(".filtros");
 if (filtros) {
   filtros.hidden = false;
@@ -50,7 +50,15 @@ if (filtros) {
     const escolhido = e.target.closest("button");
     if (!escolhido) return;
     filtros.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === escolhido));
-    document.querySelectorAll(".cartao").forEach(c => c.hidden = !!escolhido.dataset.para && c.dataset.para !== escolhido.dataset.para);
+    const { para, projeto } = escolhido.dataset;
+    document.querySelectorAll(".cartao").forEach(c => c.hidden = !!para && c.dataset.para !== para);
+    document.querySelectorAll(".posts .bloco").forEach(c => c.hidden = !!projeto && c.dataset.projeto !== projeto);
+    // no blog, some também a data que ficou sem nenhum post
+    document.querySelectorAll(".posts h2").forEach(h => {
+      let item = h.nextElementSibling;
+      while (item && item.matches(".bloco") && item.hidden) item = item.nextElementSibling;
+      h.hidden = !item || !item.matches(".bloco");
+    });
   });
 }
 

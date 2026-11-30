@@ -196,6 +196,9 @@ footer { padding-bottom: 90px; }
 /* blog */
 .posts { display: grid; gap: 14px; max-width: 720px; margin-inline: auto; }
 .posts .bloco { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.posts .bloco[hidden] { display: none; }
+.posts h2 { font-size: 1.1rem; text-align: center; margin: 26px 0 0; }
+.posts h2:first-child { margin-top: 0; }
 .posts i { display: grid; place-items: center; }
 .posts img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .posts span { display: block; padding: 18px; }
