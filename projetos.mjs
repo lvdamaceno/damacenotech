@@ -86,7 +86,7 @@ export const projetos = [
   {
     slug: "cuco",
     logo: "img/cuco.svg",
-    cor: "#14342b",
+    cor: "#f66b37",
     nome: "Cuco",
     titulo: "Cuco: o mês de posts num lugar só.",
     frase: "Monte, agende e veja como o post fica antes de ir para o Instagram.",

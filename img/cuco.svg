@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
-  <defs>
-    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ec4a22"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="115" fill="url(#fundo)"/>
+  <rect width="512" height="512" rx="115" fill="#f66b37"/>
   <!-- cauda -->
   <path d="M150 300 62 236q-12-8-6 6l36 96q6 14 22 18l58 12z" fill="#fff6ea"/>
   <!-- corpo e cabeça numa forma só -->
