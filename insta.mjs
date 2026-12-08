@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { projetos } from "./projetos.mjs";
 import { posts } from "./posts.mjs";
+import { contaDe, pastaDe } from "./contas.mjs";
 
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const SITE = "damacenotech.com.br";
@@ -54,7 +55,7 @@ function secoes(html) {
   }).filter(s => s.texto || s.itens.length || s.interativo || s.fichas.length);
 }
 
-function slides(post, projeto) {
+function slides(post, projeto, rodape) {
   const corpo = readFileSync(`blog/${post.slug}/corpo.html`, "utf8");
   const arquivo = c => pathToFileURL(join(process.cwd(), c)).href;
   const figura = [...corpo.matchAll(/<img src="\.\.\/\.\.\/([^"]+)"[^>]*?width="(\d+)" height="(\d+)"[^>]*>(?:\s*<figcaption>([\s\S]*?)<\/figcaption>)?/g)]
@@ -95,11 +96,11 @@ small{font-size:34px;line-height:1.4;color:#b7afcc}
 .larga{width:100%}.alta{height:900px}
 .tela{max-width:100%;min-height:0;border-radius:28px;box-shadow:0 40px 90px -30px #000}
 footer{display:flex;justify-content:space-between;font-size:28px;color:#8f86a8;font-weight:600}
-</style><main>${miolo}</main><footer><span>DMCN Tech · @dmcntech</span><span>${i + 1}/${todos.length}</span></footer>`);
+</style><main>${miolo}</main><footer><span>${rodape}</span><span>${i + 1}/${todos.length}</span></footer>`);
 }
 
 // versão 9:16 que chama para o post do feed; margens livres para o que o Instagram desenha por cima
-function story(post, projeto) {
+function story(post, projeto, rodape) {
   const arquivo = c => pathToFileURL(join(process.cwd(), c)).href;
   return `<!doctype html><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -111,16 +112,16 @@ p{font-size:48px;line-height:1.45;color:#d9d3ea;text-wrap:pretty}
 em{font-style:normal;font-size:40px;font-weight:600;color:#fbbc05}
 img{width:200px;height:200px;border-radius:46px}
 footer{text-align:center;font-size:32px;color:#8f86a8;font-weight:600}
-</style><main><img src="${arquivo(projeto.logo)}" style="background:${projeto.cor}"><h6>${esc(projeto.nome)}</h6><h1>${esc(post.titulo)}</h1><p>${esc(post.frase)}</p><em>Post novo no perfil</em></main><footer>DMCN Tech · @dmcntech</footer>`;
+</style><main><img src="${arquivo(projeto.logo)}" style="background:${projeto.cor}"><h6>${esc(projeto.nome)}</h6><h1>${esc(post.titulo)}</h1><p>${esc(post.frase)}</p><em>Post novo no perfil</em></main><footer>${rodape}</footer>`;
 }
 
-const legenda = (post, projeto) => `${post.titulo}
+const legenda = (post, projeto, marca) => `${post.titulo}
 
 ${post.frase}
 
 📖 Texto completo no blog: link na bio.
 
-#dmcntech #tecnologia ${TAGS[projeto.slug] || ""}`.trim() + "\n";
+#dmcntech ${marca ? "#tecnologia " : ""}${TAGS[projeto.slug] || ""}`.trim() + "\n";
 
 // Chrome sem janela, controlado pelo protocolo de depuração
 const perfil = mkdtempSync(join(tmpdir(), "insta-"));
@@ -144,28 +145,32 @@ try {
   const rascunho = join(perfil, "slide.html");
   for (const post of escolhidos) {
     const projeto = projetos.find(p => p.slug === post.projeto);
-    const pasta = `instagram/${post.slug}`;
-    rmSync(pasta, { recursive: true, force: true });
-    mkdirSync(pasta, { recursive: true });
-    const paginas = slides(post, projeto);
-    const telas = [...paginas.map((html, i) => [`${String(i + 1).padStart(2, "0")}.jpg`, html, 1350]), ["story.jpg", story(post, projeto), 1920]];
-    for (const [nome, html, height] of telas) {
-      await cdp("Emulation.setDeviceMetricsOverride", { width: 1080, height, deviceScaleFactor: 1, mobile: false });
-      writeFileSync(rascunho, html);
-      await cdp("Page.navigate", { url: pathToFileURL(rascunho).href });
-      // espera carregar e encolhe o conteúdo se não couber
-      for (let t = 0; t < 100; t++) {
-        await esperar(100);
-        const r = await cdp("Runtime.evaluate", { returnByValue: true, expression: `document.readyState === "complete" && !!document.querySelector("footer")` });
-        if (r?.result?.value) break;
+    rmSync(`instagram/${post.slug}`, { recursive: true, force: true });
+    // a versão da DMCN e a da conta do sistema, que só mudam no rodapé e na legenda
+    for (const c of [contaDe("dmcntech"), contaDe(projeto.slug)].filter(Boolean)) {
+      const pasta = `instagram/${pastaDe(c, post.slug)}`;
+      const rodape = esc(c.usuario ? `${c.nome} · @${c.usuario}` : c.nome);
+      mkdirSync(pasta, { recursive: true });
+      const paginas = slides(post, projeto, rodape);
+      const telas = [...paginas.map((html, i) => [`${String(i + 1).padStart(2, "0")}.jpg`, html, 1350]), ["story.jpg", story(post, projeto, rodape), 1920]];
+      for (const [nome, html, height] of telas) {
+        await cdp("Emulation.setDeviceMetricsOverride", { width: 1080, height, deviceScaleFactor: 1, mobile: false });
+        writeFileSync(rascunho, html);
+        await cdp("Page.navigate", { url: pathToFileURL(rascunho).href });
+        // espera carregar e encolhe o conteúdo se não couber
+        for (let t = 0; t < 100; t++) {
+          await esperar(100);
+          const r = await cdp("Runtime.evaluate", { returnByValue: true, expression: `document.readyState === "complete" && !!document.querySelector("footer")` });
+          if (r?.result?.value) break;
+        }
+        await cdp("Runtime.evaluate", { expression: `(() => { const m = document.querySelector("main"); for (let z = 1; z > .6 && m.scrollHeight > m.clientHeight; z -= .05) m.style.zoom = z; })()` });
+        await esperar(150);
+        const { data } = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 92 });
+        writeFileSync(`${pasta}/${nome}`, Buffer.from(data, "base64"));
       }
-      await cdp("Runtime.evaluate", { expression: `(() => { const m = document.querySelector("main"); for (let z = 1; z > .6 && m.scrollHeight > m.clientHeight; z -= .05) m.style.zoom = z; })()` });
-      await esperar(150);
-      const { data } = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 92 });
-      writeFileSync(`${pasta}/${nome}`, Buffer.from(data, "base64"));
+      writeFileSync(`${pasta}/legenda.txt`, legenda(post, projeto, c.id === "dmcntech"));
+      console.log(`${pasta}: ${paginas.length} imagens, story e legenda`);
     }
-    writeFileSync(`${pasta}/legenda.txt`, legenda(post, projeto));
-    console.log(`${pasta}: ${paginas.length} imagens, story e legenda`);
   }
   ws.close();
 } finally {

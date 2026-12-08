@@ -8,12 +8,11 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { posts } from "./posts.mjs";
+import { chave, contas, pastaDe, postsDa } from "./contas.mjs";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://damacenotech.com.br/";
 const API = "https://graph.instagram.com/v27.0";
-const CONTA = "dmcntech"; // trava: nunca publica em outra conta
 const INTERVALO = 4 * 3600e3; // entre publicações automáticas, para atrasados não saírem em rajada
 const caminho = (...p) => join(RAIZ, ...p);
 const FILA = caminho("instagram", "fila.json");
@@ -22,7 +21,7 @@ const esperar = ms => new Promise(r => setTimeout(r, ms));
 export const lerEnv = () => Object.fromEntries(
   (existsSync(caminho(".env")) ? readFileSync(caminho(".env"), "utf8") : "")
     .split("\n").map(l => l.match(/^\s*([A-Z_]+)\s*=\s*"?([^"\s]*)"?\s*$/)).filter(Boolean).map(m => [m[1], m[2]]));
-export const modoTeste = () => !lerEnv().IG_TOKEN;
+export const modoTeste = c => !c.usuario || !lerEnv()[c.token];
 
 export const lerFila = () => existsSync(FILA) ? JSON.parse(readFileSync(FILA, "utf8")) : { posts: {} };
 // relê antes de gravar, para o painel e o agendador não apagarem o trabalho um do outro
@@ -34,14 +33,14 @@ export function alterar(mudanca) {
   renameSync(`${FILA}.tmp`, FILA);
   return fila;
 }
-export const imagens = slug => {
-  const pasta = caminho("instagram", slug);
+export const imagens = (c, slug) => {
+  const pasta = caminho("instagram", pastaDe(c, slug));
   return existsSync(pasta) ? readdirSync(pasta).filter(n => /^\d\d\.jpg$/.test(n)).sort() : [];
 };
-export const temStory = slug => existsSync(caminho("instagram", slug, "story.jpg"));
-export const legendaDe = slug => {
-  const salva = lerFila().posts[slug]?.legenda;
-  const arquivo = caminho("instagram", slug, "legenda.txt");
+export const temStory = (c, slug) => existsSync(caminho("instagram", pastaDe(c, slug), "story.jpg"));
+export const legendaDe = (c, slug) => {
+  const salva = lerFila().posts[chave(c, slug)]?.legenda;
+  const arquivo = caminho("instagram", pastaDe(c, slug), "legenda.txt");
   return salva ?? (existsSync(arquivo) ? readFileSync(arquivo, "utf8").trim() : "");
 };
 export const gerar = slug => execFileSync(process.execPath, [caminho("insta.mjs"), slug], { cwd: RAIZ, stdio: "pipe", timeout: 180e3 });
@@ -49,20 +48,21 @@ export const gerar = slug => execFileSync(process.execPath, [caminho("insta.mjs"
 const git = (...args) => execFileSync("git", args, { cwd: RAIZ, encoding: "utf8", timeout: 300e3 }).trim();
 
 // a Meta busca as imagens por endereço público: copia para ig/<slug>/ e publica no site
-export async function subirImagens(slug) {
-  const nomes = [...imagens(slug), ...(temStory(slug) ? ["story.jpg"] : [])];
+export async function subirImagens(c, slug) {
+  const nomes = [...imagens(c, slug), ...(temStory(c, slug) ? ["story.jpg"] : [])];
   if (git("branch", "--show-current") !== "main") throw new Error("O repositório do site não está na branch main.");
   git("fetch", "-q", "origin", "main");
   const alheios = git("log", "--name-only", "--format=", "origin/main..HEAD").split("\n").filter(n => n && !n.startsWith("ig/"));
   if (alheios.length) throw new Error("Há mudanças no site com commit e sem publicar. Publique-as antes.");
   if (git("rev-list", "--count", "HEAD..origin/main") !== "0") throw new Error("O site no GitHub está à frente deste Mac. Rode git pull.");
 
-  const pasta = `ig/${slug}`;
-  rmSync(caminho(pasta), { recursive: true, force: true });
+  const origem = pastaDe(c, slug), pasta = `ig/${origem}`;
   mkdirSync(caminho(pasta), { recursive: true });
-  for (const n of nomes) copyFileSync(caminho("instagram", slug, n), caminho(pasta, n));
+  // apaga só as imagens: a subpasta da conta do sistema continua
+  for (const n of readdirSync(caminho(pasta))) if (n.endsWith(".jpg")) rmSync(caminho(pasta, n));
+  for (const n of nomes) copyFileSync(caminho("instagram", origem, n), caminho(pasta, n));
   git("add", "-A", "--", pasta);
-  if (git("status", "--porcelain", "--", pasta)) git("commit", "-q", "-m", `Imagens do Instagram: ${slug}`, "--", pasta);
+  if (git("status", "--porcelain", "--", pasta)) git("commit", "-q", "-m", `Imagens do Instagram: ${origem}`, "--", pasta);
   git("push", "-q", "origin", "main");
 
   // espera o GitHub Pages servir exatamente estes arquivos
@@ -78,7 +78,8 @@ export async function subirImagens(slug) {
   throw new Error("As imagens não apareceram no site em 10 minutos.");
 }
 
-async function api(rota, { corpo, token = lerEnv().IG_TOKEN } = {}) {
+async function api(c, rota, corpo) {
+  const token = lerEnv()[c.token];
   const r = await fetch(`${API}${rota}`, {
     method: corpo ? "POST" : "GET",
     headers: { authorization: `Bearer ${token}`, ...(corpo && { "content-type": "application/json" }) },
@@ -90,16 +91,17 @@ async function api(rota, { corpo, token = lerEnv().IG_TOKEN } = {}) {
   return j;
 }
 
-export async function conta() {
-  const j = await api("/me?fields=user_id,username");
+// trava: nunca publica em outra conta
+export async function conferirConta(c) {
+  const j = await api(c, "/me?fields=user_id,username");
   const eu = j.data?.[0] ?? j;
-  if (eu.username !== CONTA) throw new Error(`O token é da conta @${eu.username}, não de @${CONTA}.`);
+  if (eu.username !== c.usuario) throw new Error(`O token ${c.token} é da conta @${eu.username}, não de @${c.usuario}.`);
   return eu;
 }
 
-async function pronto(id) {
+async function pronto(c, id) {
   for (let i = 0; i < 30; i++) {
-    const { status_code } = await api(`/${id}?fields=status_code`);
+    const { status_code } = await api(c, `/${id}?fields=status_code`);
     if (status_code === "FINISHED") return;
     if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`Instagram recusou a imagem (${status_code}).`);
     await esperar(10e3);
@@ -114,32 +116,34 @@ export function notificar(texto) {
 }
 
 const marca = token => createHash("sha256").update(token).digest("hex").slice(0, 12);
-export const diasDoToken = () => {
-  const { tokenExpira } = lerFila();
-  return !modoTeste() && tokenExpira ? Math.floor((tokenExpira - Date.now()) / 864e5) : null;
+const doToken = c => lerFila().tokens?.[c.id] ?? {};
+const guardarToken = (c, dados) => alterar(f => (f.tokens ??= {})[c.id] = { ...f.tokens[c.id], ...dados });
+export const diasDoToken = c => {
+  const { tokenExpira } = doToken(c);
+  return !modoTeste(c) && tokenExpira ? Math.floor((tokenExpira - Date.now()) / 864e5) : null;
 };
 
 // o token vale 60 dias; renova a cada semana e regrava o .env
-async function renovarToken() {
-  const token = lerEnv().IG_TOKEN;
-  const { tokenEm, tokenId, tokenExpira } = lerFila();
+async function renovarToken(c) {
+  const token = lerEnv()[c.token];
+  const { tokenEm, tokenId, tokenExpira } = doToken(c);
   // token novo no .env: a validade é estimada até a primeira renovação (que exige mais de 24 h)
-  if (!tokenEm || !tokenExpira || tokenId !== marca(token)) return alterar(f => Object.assign(f, { tokenEm: Date.now(), tokenId: marca(token), tokenExpira: Date.now() + 60 * 864e5 }));
+  if (!tokenEm || tokenId !== marca(token)) return guardarToken(c, { tokenEm: Date.now(), tokenId: marca(token), tokenExpira: Date.now() + 60 * 864e5 });
   if (Date.now() - tokenEm < 7 * 864e5) return;
   const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`).catch(() => null);
   const { access_token, expires_in } = await r?.json().catch(() => ({})) ?? {};
-  if (!access_token) return console.warn("Não consegui renovar o token do Instagram.");
-  const env = readFileSync(caminho(".env"), "utf8").replace(/^\s*IG_TOKEN\s*=.*$/m, () => `IG_TOKEN=${access_token}`);
+  if (!access_token) return console.warn(`Não consegui renovar o token ${c.token}.`);
+  const env = readFileSync(caminho(".env"), "utf8").replace(new RegExp(`^\\s*${c.token}\\s*=.*$`, "m"), () => `${c.token}=${access_token}`);
   writeFileSync(caminho(".env"), env, { mode: 0o600 });
-  alterar(f => Object.assign(f, { tokenEm: Date.now(), tokenId: marca(access_token), tokenExpira: Date.now() + (expires_in || 60 * 86400) * 1000 }));
+  guardarToken(c, { tokenEm: Date.now(), tokenId: marca(access_token), tokenExpira: Date.now() + (expires_in || 60 * 86400) * 1000 });
 }
 
 // no máximo um aviso por dia
-function avisarToken() {
-  const dias = diasDoToken(), hoje = new Date().toDateString();
-  if (dias === null || dias >= 10 || lerFila().avisoToken === hoje) return;
-  notificar(dias < 0 ? "O token venceu. Gere outro e troque no .env." : `O token vence em ${dias} dia(s) e não está renovando.`);
-  alterar(f => f.avisoToken = hoje);
+function avisarToken(c) {
+  const dias = diasDoToken(c), hoje = new Date().toDateString();
+  if (dias === null || dias >= 10 || doToken(c).aviso === hoje) return;
+  notificar(dias < 0 ? `${c.nome}: o token venceu. Gere outro e troque no .env.` : `${c.nome}: o token vence em ${dias} dia(s) e não está renovando.`);
+  guardarToken(c, { aviso: hoje });
 }
 
 // impede o painel e o agendador de publicarem ao mesmo tempo
@@ -151,105 +155,108 @@ async function comTrava(fazer) {
   try { return await fazer(); } finally { rmSync(trava, { recursive: true, force: true }); }
 }
 
-export const publicar = slug => comTrava(async () => {
-  if (!imagens(slug).length) gerar(slug); // o calendário põe na fila sem gerar
-  const nomes = imagens(slug), legenda = legendaDe(slug);
+export const publicar = (c, slug) => comTrava(async () => {
+  if (!imagens(c, slug).length) gerar(slug); // o calendário põe na fila sem gerar
+  const nomes = imagens(c, slug), legenda = legendaDe(c, slug), item = chave(c, slug);
   if (nomes.length < 2 || nomes.length > 10) throw new Error("O carrossel precisa de 2 a 10 imagens. Gere as imagens.");
   if (legenda.length > 2200) throw new Error("A legenda passa de 2.200 caracteres.");
-  if (modoTeste()) return `Teste: ${nomes.length} imagens e legenda prontas. Nada foi enviado.`;
-  const anterior = lerFila().posts[slug]?.status;
+  if (modoTeste(c)) return `Teste: ${nomes.length} imagens e legenda prontas. Nada foi enviado.`;
+  const anterior = lerFila().posts[item]?.status;
   if (anterior === "publicado") throw new Error("Este post já foi publicado.");
   if (anterior === "conferir") throw new Error("Confira no Instagram se este post saiu antes de tentar de novo.");
 
-  const marcar = dados => alterar(f => f.posts[slug] = { ...f.posts[slug], ...dados });
+  const marcar = dados => alterar(f => f.posts[item] = { ...f.posts[item], ...dados });
   let enviou = false;
   try {
-    const { user_id } = await conta();
-    const urls = await subirImagens(slug);
+    const { user_id } = await conferirConta(c);
+    const urls = await subirImagens(c, slug);
     const filhos = [];
-    for (const image_url of urls) filhos.push((await api(`/${user_id}/media`, { corpo: { image_url, is_carousel_item: true } })).id);
-    const { id } = await api(`/${user_id}/media`, { corpo: { media_type: "CAROUSEL", children: filhos.join(","), caption: legenda } });
-    await pronto(id);
+    for (const image_url of urls.filter(u => !u.endsWith("/story.jpg"))) filhos.push((await api(c, `/${user_id}/media`, { image_url, is_carousel_item: true })).id);
+    const { id } = await api(c, `/${user_id}/media`, { media_type: "CAROUSEL", children: filhos.join(","), caption: legenda });
+    await pronto(c, id);
     // daqui em diante, uma falha pode ter publicado: não repetir sozinho
     marcar({ status: "conferir", erro: "" });
     enviou = true;
-    const midia = await api(`/${user_id}/media_publish`, { corpo: { creation_id: id } });
-    const { permalink = "" } = await api(`/${midia.id}?fields=permalink`).catch(() => ({}));
+    const midia = await api(c, `/${user_id}/media_publish`, { creation_id: id });
+    const { permalink = "" } = await api(c, `/${midia.id}?fields=permalink`).catch(() => ({}));
     marcar({ status: "publicado", publicadoEm: Date.now(), link: permalink, erro: "" });
-    return "Publicado no Instagram.";
+    return `Publicado em @${c.usuario}.`;
   } catch (e) {
     marcar({ status: enviou ? "conferir" : "erro", erro: e.message });
     throw e;
   }
 });
 
-export const publicarStory = slug => comTrava(async () => {
-  if (!temStory(slug)) gerar(slug);
-  if (modoTeste()) return "Teste: story pronto. Nada foi enviado.";
-  const { user_id } = await conta();
-  const urls = await subirImagens(slug);
-  const { id } = await api(`/${user_id}/media`, { corpo: { media_type: "STORIES", image_url: urls.find(u => u.endsWith("/story.jpg")) } });
-  await pronto(id);
-  await api(`/${user_id}/media_publish`, { corpo: { creation_id: id } });
-  return "Story publicado.";
+export const publicarStory = (c, slug) => comTrava(async () => {
+  if (!temStory(c, slug)) gerar(slug);
+  if (modoTeste(c)) return "Teste: story pronto. Nada foi enviado.";
+  const { user_id } = await conferirConta(c);
+  const urls = await subirImagens(c, slug);
+  const { id } = await api(c, `/${user_id}/media`, { media_type: "STORIES", image_url: urls.find(u => u.endsWith("/story.jpg")) });
+  await pronto(c, id);
+  await api(c, `/${user_id}/media_publish`, { creation_id: id });
+  return `Story publicado em @${c.usuario}.`;
 });
 
 // últimos posts da conta, inclusive os publicados por fora do painel
-async function midias() {
-  const { user_id } = await conta();
-  return (await api(`/${user_id}/media?fields=id,caption,permalink,timestamp,like_count,comments_count&limit=30`)).data ?? [];
+async function midias(c) {
+  const { user_id } = await conferirConta(c);
+  return (await api(c, `/${user_id}/media?fields=id,caption,permalink,timestamp,like_count,comments_count&limit=30`)).data ?? [];
 }
-const postDe = m => {
+const resumo = (c, m) => {
   const fila = lerFila().posts;
-  return posts.find(p => (fila[p.slug]?.link && fila[p.slug].link === m.permalink) || m.caption?.split("\n")[0].trim() === p.titulo);
-};
-const resumo = m => {
-  const p = postDe(m);
+  const p = postsDa(c).find(p => (fila[chave(c, p.slug)]?.link && fila[chave(c, p.slug)].link === m.permalink) || m.caption?.split("\n")[0].trim() === p.titulo);
   return { titulo: p?.titulo || m.caption?.split("\n")[0] || "(sem legenda)", projeto: p?.projeto || "", link: m.permalink, data: m.timestamp };
 };
 
-export async function metricas() {
-  return Promise.all((await midias()).map(async m => {
-    const base = { ...resumo(m), likes: m.like_count, comments: m.comments_count };
+export async function metricas(c) {
+  return Promise.all((await midias(c)).map(async m => {
+    const base = { ...resumo(c, m), likes: m.like_count, comments: m.comments_count };
     try {
-      const { data } = await api(`/${m.id}/insights?metric=reach,saved,shares`);
+      const { data } = await api(c, `/${m.id}/insights?metric=reach,saved,shares`);
       for (const x of data) base[x.name] = x.values?.[0]?.value ?? x.total_value?.value;
     } catch (e) { base.erro = e.message; }
     return base;
   }));
 }
 
-export async function comentarios() {
-  const com = (await midias()).filter(m => m.comments_count);
+export async function comentarios(c) {
+  const com = (await midias(c)).filter(m => m.comments_count);
   return Promise.all(com.map(async m => ({
-    ...resumo(m),
-    comentarios: (await api(`/${m.id}/comments?fields=id,text,username,timestamp,replies{text,username,timestamp}`)).data ?? [],
+    ...resumo(c, m),
+    comentarios: (await api(c, `/${m.id}/comments?fields=id,text,username,timestamp,replies{text,username,timestamp}`)).data ?? [],
   })));
 }
 
-export async function responderComentario(id, message) {
-  if (modoTeste()) throw new Error("Sem token, não dá para responder.");
-  await conta();
-  await api(`/${id}/replies`, { corpo: { message } });
+export async function responderComentario(c, id, message) {
+  if (modoTeste(c)) throw new Error("Sem token, não dá para responder.");
+  await conferirConta(c);
+  await api(c, `/${id}/replies`, { message });
   return "Resposta publicada.";
 }
 
+// cada conta publica no máximo um por vez; a falha de uma não segura as outras
 export async function publicarVencido() {
-  if (modoTeste()) return "Modo de teste: sem token, nada é publicado.";
-  await renovarToken();
-  avisarToken();
-  const itens = Object.entries(lerFila().posts);
-  const ultima = Math.max(0, ...itens.map(([, p]) => p.publicadoEm || 0));
-  if (Date.now() - ultima < INTERVALO) return "Publicou há pouco; aguardando.";
-  const vencido = itens.filter(([slug, p]) => p.status === "fila" && new Date(p.quando) <= new Date() && posts.some(x => x.slug === slug))
-    .sort((a, b) => a[1].quando.localeCompare(b[1].quando))[0];
-  if (!vencido) return "Nada vencido.";
-  try {
-    return `${vencido[0]}: ${await publicar(vencido[0])}`;
-  } catch (e) {
-    notificar(`Falhou ao publicar ${vencido[0]}: ${e.message}`);
-    throw e;
+  const ativas = contas.filter(c => !modoTeste(c));
+  if (!ativas.length) return "Modo de teste: sem token, nada é publicado.";
+  const feitos = [];
+  for (const c of ativas) {
+    try {
+      await renovarToken(c);
+      avisarToken(c);
+      const itens = postsDa(c).map(p => [p.slug, lerFila().posts[chave(c, p.slug)]]).filter(([, p]) => p);
+      const ultima = Math.max(0, ...itens.map(([, p]) => p.publicadoEm || 0));
+      if (Date.now() - ultima < INTERVALO) continue;
+      const vencido = itens.filter(([, p]) => p.status === "fila" && new Date(p.quando) <= new Date())
+        .sort((a, b) => a[1].quando.localeCompare(b[1].quando))[0];
+      if (vencido) feitos.push(`${vencido[0]}: ${await publicar(c, vencido[0])}`);
+    } catch (e) {
+      notificar(`Falhou em ${c.nome}: ${e.message}`);
+      feitos.push(`${c.nome}: ${e.message}`);
+      process.exitCode = 1;
+    }
   }
+  return feitos.join(" | ") || "Nada vencido.";
 }
 
 const nome = "br.com.dmcntech.instagram";

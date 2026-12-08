@@ -8,10 +8,18 @@
 <title>Instagram · DMCN Tech</title>
 <style>
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: #0d0917; color: #f2effa; font: 15px/1.5 system-ui, -apple-system, sans-serif; }
 main { max-width: 960px; margin: 0 auto; padding: 24px 16px 80px; }
 h1 { margin: 0 0 12px; font-size: 1.5rem; }
-h1 b { color: #a78bfa; }
+#conta { color: #a78bfa; font-weight: 700; margin-left: 4px; }
+.topo { display: flex; justify-content: space-between; align-items: start; position: relative; }
+#sino { position: relative; font-size: 1.1rem; }
+#sino b { position: absolute; top: -7px; right: -7px; min-width: 20px; padding: 0 5px; border-radius: 99px; background: #e5484d; color: #fff; font-size: .75rem; line-height: 20px; }
+#atrasos { position: absolute; z-index: 1; right: 0; top: 46px; width: min(380px, 92vw); max-height: 60vh; overflow-y: auto; padding: 10px; background: #1a1329; border: 1px solid #2f2547; border-radius: 14px; display: grid; gap: 6px; }
+#atrasos[hidden], #sino b[hidden] { display: none; }
+#atrasos button { text-align: left; }
+details.atrasado { background: #2b1119; border-color: #e5484d; }
 h2 { font-size: 1.1rem; margin: 20px 0 8px; }
 button, input, textarea, select, .botao { font: inherit; color: inherit; background: #1a1329; border: 1px solid #2f2547; border-radius: 10px; padding: 8px 12px; }
 button, .botao { cursor: pointer; text-decoration: none; }
@@ -58,20 +66,34 @@ td, th { padding: 6px 8px; border-bottom: 1px solid #2f2547; text-align: right; 
 td:first-child, th:first-child { text-align: left; }
 .caixa { margin-top: 10px; padding: 12px 16px; background: #150f23; border: 1px solid #2f2547; border-radius: 14px; }
 .respostas { margin-left: 24px; }
-pre { white-space: pre-wrap; font-size: .8rem; color: #b7afcc; }
+pre { white-space: pre-wrap; font-size: .8rem; color: #b7afcc; overflow-wrap: anywhere; }
+.ajuda li { margin-bottom: 8px; }
+.ajuda code { color: #d9ccff; }
+dialog { width: min(560px, 94vw); padding: 16px; color: inherit; background: #150f23; border: 1px solid #2f2547; border-radius: 14px; }
+dialog::backdrop { background: #000a; }
+dialog .coluna { gap: 12px; }
+dialog .mes button { min-height: 52px; padding: 4px; line-height: 1.2; }
+dialog .mes button[aria-pressed="true"] { background: #a78bfa; border-color: #a78bfa; color: #1a0b33; font-weight: 600; }
+dialog .mes button:disabled { opacity: .3; cursor: default; }
+dialog .mes button small { display: block; color: inherit; }
 @media (max-width: 700px) { .miolo { grid-template-columns: minmax(0, 1fr); } .tabela { overflow-x: auto; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Instagram <b>@dmcntech</b></h1>
-  <p id="teste" class="alerta" hidden>Modo de teste: ainda não há token no <code>.env</code>. Dá para montar a fila, mas nada é enviado.</p>
+  <div class="topo">
+    <h1>Instagram <select id="conta" aria-label="Conta"></select></h1>
+    <button type="button" id="sino" aria-label="Posts atrasados" aria-expanded="false">🔔<b hidden></b></button>
+    <div id="atrasos" hidden></div>
+  </div>
+  <p id="teste" class="alerta" hidden></p>
   <p id="token" class="alerta" hidden></p>
   <nav class="linha" id="abas"></nav>
   <div class="linha" id="barra">
     <label>Começar em <input type="date" id="inicio"></label>
     <label>às <input type="time" id="hora" value="12:00"></label>
-    <button id="calendario">Montar calendário (seg, qua, sex)</button>
+    <button id="calendario" class="forte">Agendar todos os pendentes</button>
+    <small>seg, qua e sex</small>
     <select id="ver" aria-label="Mostrar">
       <option value="">Todos</option><option value="fila">Na fila</option><option value="novo">Sem data</option><option value="publicado">Publicados</option>
     </select>
@@ -81,7 +103,7 @@ pre { white-space: pre-wrap; font-size: .8rem; color: #b7afcc; }
 </main>
 <script>
 const NOMES = { "": "Sem data", fila: "Na fila", publicado: "Publicado", erro: "Erro", conferir: "Conferir" };
-const ABAS = { posts: "Posts", mes: "Calendário", grade: "Grade", metricas: "Métricas", comentarios: "Comentários", blocos: "Blocos", agendador: "Agendador" };
+const ABAS = { posts: "Posts", mes: "Calendário", grade: "Grade", metricas: "Métricas", comentarios: "Comentários", blocos: "Blocos", agendador: "Agendador", ajuda: "Ajuda" };
 const $ = s => document.querySelector(s);
 const el = (marca, dados = {}, filhos = []) => {
   const e = Object.assign(document.createElement(marca), dados);
@@ -92,13 +114,17 @@ const botao = (texto, aoClicar, classe = "") => el("button", { type: "button", t
 const abertos = new Set();
 // texto e data digitados e ainda não salvos sobrevivem às recargas da lista
 const rascunhos = new Map();
-let estado = { posts: [], blocos: [] }, aba = "posts", mes = new Date(), relogio;
+let estado = { posts: [], blocos: [], contas: [] }, atual = "dmcntech", aba = "posts", mes = new Date(), relogio;
 
 const avisar = texto => {
   $("#aviso").textContent = texto;
   clearTimeout(relogio);
   relogio = setTimeout(() => $("#aviso").textContent = "", 6000);
 };
+
+const conta = (id = atual) => estado.contas.find(c => c.id === id) || {};
+const doPainel = () => estado.posts.filter(p => p.conta === atual);
+const id = p => `${p.conta}/${p.slug}`;
 
 async function pedir(rota) {
   const j = await (await fetch(`/api/${rota}`)).json();
@@ -111,14 +137,14 @@ async function agir(acao, dados, quem) {
   avisar("Trabalhando…");
   let certo = false;
   try {
-    const r = await fetch(`/api/${acao}`, { method: "POST", headers: { "x-painel": "1" }, body: JSON.stringify(dados) });
+    const r = await fetch(`/api/${acao}`, { method: "POST", headers: { "x-painel": "1" }, body: JSON.stringify({ conta: atual, ...dados }) });
     const j = await r.json();
     certo = r.ok;
     avisar(j.erro || j.ok);
   } catch {
     avisar("O painel não respondeu. Ele ainda está rodando no terminal?");
   }
-  if (certo && ["agendar", "salvar", "publicar", "tirar"].includes(acao)) rascunhos.delete(dados.slug);
+  if (certo && ["agendar", "salvar", "publicar", "tirar"].includes(acao)) rascunhos.delete(`${dados.conta || atual}/${dados.slug}`);
   await carregar();
   if (quem) quem.disabled = false;
   return certo;
@@ -128,17 +154,17 @@ function previa(p, legenda) {
   let n = 0, inteira = false;
   const foto = el("img", { alt: "Prévia" }), contagem = el("div", { className: "contagem" }), texto = el("p");
   const mostrar = () => {
-    foto.src = `/img/${p.slug}/${p.imagens[n]}`;
+    foto.src = `/img/${p.pasta}/${p.imagens[n]}`;
     contagem.textContent = `${n + 1} / ${p.imagens.length}`;
   };
   const passar = d => { n = (n + d + p.imagens.length) % p.imagens.length; mostrar(); };
   const escrever = () => {
     // o feed mostra cerca de 125 caracteres antes do "mais"
     const t = legenda.value, curta = t.slice(0, 125).split("\n").slice(0, 2).join("\n");
-    texto.replaceChildren(el("b", { textContent: "dmcntech " }), inteira || curta === t ? t : curta);
+    texto.replaceChildren(el("b", { textContent: `${conta().usuario || conta().nome} ` }), inteira || curta === t ? t : curta);
     if (!inteira && curta !== t) texto.append(el("a", { href: "#", textContent: "… mais", onclick: e => { e.preventDefault(); inteira = true; escrever(); } }));
   };
-  const caixa = el("div", { className: "celular" }, [el("header", { textContent: "dmcntech" })]);
+  const caixa = el("div", { className: "celular" }, [el("header", { textContent: conta().usuario || conta().nome })]);
   if (p.imagens.length) {
     mostrar();
     const anterior = botao("‹", () => passar(-1), "anterior"), proxima = botao("›", () => passar(1), "proxima");
@@ -149,18 +175,80 @@ function previa(p, legenda) {
   return { caixa, escrever };
 }
 
+// menu de calendário para marcar o dia e a hora de um post
+function escolherData(p, aoMarcar) {
+  const agora = new Date(), hoje = dia(agora);
+  let escolhido = p.quando.slice(0, 10) >= hoje ? p.quando.slice(0, 10) : "";
+  let visto = new Date(escolhido ? `${escolhido}T00:00` : agora);
+  const hora = el("input", { type: "time", value: p.quando.slice(11) || $("#hora").value });
+  const corpo = el("div", { className: "coluna" }), resumo = el("small");
+  const caixa = el("dialog", { onclose: () => caixa.remove() });
+  const marcar = botao("Colocar na fila", () => {
+    const quando = `${escolhido}T${hora.value}`;
+    if (!hora.value || new Date(quando) <= new Date()) return resumo.textContent = "Escolha um horário que ainda não passou.";
+    caixa.close();
+    aoMarcar(quando);
+  }, "forte");
+  const montar = () => {
+    const ano = visto.getFullYear(), m = visto.getMonth();
+    const mudar = d => { visto = new Date(ano, m + d, 1); montar(); };
+    const casas = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"].map(n => el("div", { className: "cabeca", textContent: n }));
+    for (let i = 0; i < new Date(ano, m, 1).getDay(); i++) casas.push(el("div", { className: "cabeca" }));
+    for (let d = 1; d <= new Date(ano, m + 1, 0).getDate(); d++) {
+      const chave = dia(new Date(ano, m, d));
+      const outros = doPainel().filter(x => x.slug !== p.slug && x.status && diaDo(x) === chave);
+      const casa = botao("", () => { escolhido = chave; montar(); });
+      casa.append(String(d), ...(outros.length ? [el("small", { textContent: `${outros.length} post${outros.length > 1 ? "s" : ""}` })] : []));
+      casa.title = outros.map(x => x.titulo).join("\n");
+      casa.disabled = chave < hoje;
+      casa.setAttribute("aria-pressed", chave === escolhido);
+      casas.push(casa);
+    }
+    marcar.disabled = !escolhido;
+    resumo.textContent = escolhido ? new Date(`${escolhido}T00:00`).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }) : "Escolha o dia.";
+    corpo.replaceChildren(
+      el("div", { className: "linha" }, [botao("‹", () => mudar(-1)), el("b", { textContent: visto.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) }), botao("›", () => mudar(1))]),
+      el("div", { className: "mes" }, casas),
+    );
+  };
+  caixa.append(el("div", { className: "coluna" }, [
+    el("b", { textContent: p.titulo }), corpo,
+    el("div", { className: "linha" }, [el("label", {}, ["Às ", hora]), resumo]),
+    el("div", { className: "linha" }, [marcar, botao("Cancelar", () => caixa.close())]),
+  ]));
+  montar();
+  document.body.append(caixa);
+  caixa.showModal();
+}
+
+// passou da hora marcada e não saiu
+const atrasado = p => ["fila", "erro", "conferir"].includes(p.status) && !!p.quando && new Date(p.quando) < new Date();
+const quandoCurto = q => new Date(q).toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+// atualiza o sino e as linhas sem redesenhar a lista (não atrapalha quem está digitando)
+function marcarAtrasos() {
+  const lista = estado.posts.filter(atrasado).sort((a, b) => a.quando.localeCompare(b.quando));
+  // o sino soma os atrasados de todas as contas
+  const numero = $("#sino b");
+  numero.hidden = !lista.length;
+  numero.textContent = lista.length;
+  $("#sino").title = lista.length ? `${lista.length} post(s) atrasado(s)` : "Nenhum post atrasado";
+  $("#atrasos").replaceChildren(...(lista.length
+    ? lista.map(p => botao(`${conta(p.conta).nome}: ${p.titulo} · era ${quandoCurto(p.quando)}`, () => { fecharSino(); abrirPost(p.slug, p.conta); }))
+    : [el("small", { textContent: "Nenhum post atrasado." })]));
+  for (const linha of document.querySelectorAll("details[data-slug]")) linha.classList.toggle("atrasado", lista.some(p => id(p) === linha.dataset.slug));
+}
+const fecharSino = () => { $("#atrasos").hidden = true; $("#sino").setAttribute("aria-expanded", "false"); };
+
 function cartao(p) {
-  const salvo = rascunhos.get(p.slug) || {};
-  const quando = el("input", { type: "datetime-local", value: salvo.quando ?? p.quando });
+  const salvo = rascunhos.get(id(p)) || {};
   const legenda = el("textarea", { value: salvo.legenda ?? p.legenda, maxLength: 2200 });
-  const guardar = () => rascunhos.set(p.slug, { quando: quando.value, legenda: legenda.value });
-  const dados = () => ({ slug: p.slug, quando: quando.value, legenda: legenda.value });
-  quando.oninput = guardar;
+  const guardar = () => rascunhos.set(id(p), { legenda: legenda.value });
+  const dados = () => ({ conta: p.conta, slug: p.slug, legenda: legenda.value });
 
   const acoes = el("div", { className: "linha" });
   if (p.status !== "publicado") acoes.append(
-    quando,
-    botao(p.status === "fila" ? "Mudar data" : "Colocar na fila", b => agir("agendar", dados(), b), "forte"),
+    botao(p.status === "fila" ? "📅 Mudar data" : "📅 Agendar", b => escolherData(p, quando => agir("agendar", { ...dados(), quando }, b)), "forte"),
     botao("Publicar agora", b => confirm(`Publicar "${p.titulo}" agora?`) && agir("publicar", dados(), b)),
     botao("Salvar legenda", b => agir("salvar", dados(), b)),
     botao("Já publiquei por fora", b => agir("jaPublicado", dados(), b)),
@@ -171,9 +259,9 @@ function cartao(p) {
   const extras = el("div", { className: "linha" }, [
     botao("Copiar legenda", () => navigator.clipboard.writeText(legenda.value).then(() => avisar("Legenda copiada."), () => avisar("O navegador não deixou copiar."))),
   ]);
-  if (p.imagens.length) extras.append(el("a", { className: "botao", href: `/zip/${p.slug}`, textContent: "Baixar imagens (.zip)" }));
+  if (p.imagens.length) extras.append(el("a", { className: "botao", href: `/zip/${p.conta}/${p.slug}`, textContent: "Baixar imagens (.zip)" }));
   if (p.story) extras.append(
-    el("a", { className: "botao", href: `/img/${p.slug}/story.jpg`, target: "_blank", textContent: "Ver story" }),
+    el("a", { className: "botao", href: `/img/${p.pasta}/story.jpg`, target: "_blank", textContent: "Ver story" }),
     botao("Publicar story", b => confirm(`Publicar o story de "${p.titulo}" agora?`) && agir("story", dados(), b)),
   );
 
@@ -203,30 +291,82 @@ function cartao(p) {
     ]));
   };
 
-  const data = p.quando && p.status === "fila" ? new Date(p.quando).toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-  const caixa = el("details", { open: abertos.has(p.slug) }, [
+  const data = atrasado(p) ? `Atrasado · ${quandoCurto(p.quando)}` : p.quando && p.status === "fila" ? quandoCurto(p.quando) : "";
+  const caixa = el("details", { open: abertos.has(id(p)) }, [
     el("summary", {}, [
       el("span", { className: `selo ${p.status}`, textContent: NOMES[p.status] || p.status }),
       el("span", {}, [p.titulo, el("br"), el("small", { textContent: `${p.projeto} · blog em ${p.data.split("-").reverse().join("/")}` })]),
       el("small", { textContent: data }),
     ]),
   ]);
+  caixa.dataset.slug = id(p);
+  caixa.classList.toggle("atrasado", atrasado(p));
   caixa.addEventListener("toggle", () => {
-    if (caixa.open) { abertos.add(p.slug); montar(); } else abertos.delete(p.slug);
+    if (caixa.open) { abertos.add(id(p)); montar(); } else abertos.delete(id(p));
   });
   if (caixa.open) montar();
   return caixa;
 }
 
-const abrirPost = slug => { abertos.add(slug); $("#ver").value = ""; ir("posts"); };
+const abrirPost = (slug, de = atual) => { abertos.add(`${de}/${slug}`); $("#ver").value = ""; aba = "posts"; trocar(de); };
 const dia = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const diaDo = p => p.status === "publicado" ? (p.publicadoEm ? dia(new Date(p.publicadoEm)) : "") : p.quando.slice(0, 10);
 const momento = p => p.status === "publicado" ? p.publicadoEm : +new Date(p.quando);
 
+// texto com `trechos` em destaque
+const rico = (marca, texto) => el(marca, {}, texto.split("`").map((t, i) => i % 2 ? el("code", { textContent: t }) : t));
+const passos = (titulo, itens) => el("div", { className: "caixa ajuda" }, [el("h2", { textContent: titulo }), el("ol", {}, itens.map(t => rico("li", t)))]);
+const comando = texto => el("div", { className: "linha" }, [
+  el("pre", { textContent: texto, style: "flex:1" }),
+  botao("Copiar", () => navigator.clipboard.writeText(texto).then(() => avisar("Copiado."), () => avisar("O navegador não deixou copiar."))),
+]);
+
 const telas = {
+  ajuda() {
+    const pasta = `cd '${estado.pasta.replaceAll("'", `'\\''`)}'`;
+    const sim = v => v ? "✅" : "⬜";
+    const situacao = el("div", { className: "caixa tabela" }, [
+      el("h2", { textContent: "O que falta em cada conta" }),
+      el("table", {}, [
+        el("tr", {}, ["Conta", "@ em contas.mjs", "Token no .env", "Nome no .env"].map(t => el("th", { textContent: t }))),
+        ...estado.contas.map(c => el("tr", {}, [c.nome, c.usuario ? `✅ @${c.usuario}` : sim(false), sim(c.temToken), c.variavel].map(t => el("td", { textContent: t })))),
+      ]),
+    ]);
+    const arquivos = passos("3. Preencher o @ e o token", [
+      "Em `contas.mjs`, escreva o @ de cada conta em `usuario`, sem o @.",
+      "No `.env`, uma linha por conta: o nome da tabela acima, `=` e o token. Exemplo: `IG_TOKEN_NOSTOS=...`",
+      "Salve os dois, feche o app com Cmd+Q e abra de novo.",
+      "O token é uma senha: não envie a ninguém nem cole em conversas. O `.env` fica fora do git.",
+    ]);
+    arquivos.append(
+      el("p", { textContent: "No Terminal, estes comandos abrem os arquivos no editor:" }),
+      comando(`${pasta} && open -e contas.mjs`),
+      comando(`${pasta} && touch .env && chmod 600 .env && open -e .env`),
+    );
+    const depois = passos("4. Refazer as imagens e testar", [
+      "Rode o comando abaixo para o @ de cada conta aparecer no rodapé (leva alguns minutos). Legendas salvas no painel são mantidas.",
+      "Escolha a conta no topo e publique um post para testar.",
+      "Ligue o agendador na aba Agendador. Ele só publica com o Mac ligado.",
+    ]);
+    depois.append(comando(`${pasta} && node insta.mjs todos`));
+    return [
+      situacao,
+      passos("1. Preparar cada conta do Instagram", [
+        "No aplicativo do Instagram, entre na conta e mude para conta profissional (Empresa ou Criador).",
+        "Repita na @dmcntech e na conta de cada sistema.",
+      ]),
+      passos("2. Criar o app na Meta e gerar os tokens (os menus podem mudar)", [
+        "Em `developers.facebook.com`, crie um app e adicione o produto Instagram, com a opção `API com login do Instagram`.",
+        "Adicione cada conta ao mesmo app. Se a Meta pedir, aceite o convite de testador dentro da própria conta do Instagram.",
+        "Gere um token para cada conta com as permissões `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights` e `instagram_business_manage_comments`.",
+      ]),
+      arquivos,
+      depois,
+    ];
+  },
   posts() {
     const ver = $("#ver").value;
-    const visiveis = estado.posts.filter(p => !ver || (ver === "novo" ? !p.status : p.status === ver));
+    const visiveis = doPainel().filter(p => !ver || (ver === "novo" ? !p.status : p.status === ver));
     if (ver === "fila") visiveis.sort((a, b) => a.quando.localeCompare(b.quando));
     return visiveis.map(cartao);
   },
@@ -237,7 +377,7 @@ const telas = {
     for (let i = 0; i < new Date(ano, m, 1).getDay(); i++) casas.push(el("div", { className: "cabeca" }));
     for (let d = 1; d <= new Date(ano, m + 1, 0).getDate(); d++) {
       const data = new Date(ano, m, d), chave = dia(data);
-      const doDia = estado.posts.filter(p => p.status && diaDo(p) === chave);
+      const doDia = doPainel().filter(p => p.status && diaDo(p) === chave);
       const buraco = !doDia.length && chave >= hoje && [1, 3, 5].includes(data.getDay());
       casas.push(el("div", { className: buraco ? "buraco" : "" }, [String(d), ...doDia.map(p =>
         el("span", { className: p.status, textContent: p.titulo, title: p.titulo, onclick: () => abrirPost(p.slug), style: "cursor:pointer" }))]));
@@ -248,18 +388,18 @@ const telas = {
     ];
   },
   grade() {
-    const itens = estado.posts.filter(p => p.status === "fila" || p.status === "publicado").sort((a, b) => momento(b) - momento(a));
+    const itens = doPainel().filter(p => p.status === "fila" || p.status === "publicado").sort((a, b) => momento(b) - momento(a));
     return [
       el("p", {}, [el("small", { textContent: "Como o perfil vai ficar: o mais recente em cima, à esquerda. Posts feitos fora do painel não aparecem." })]),
       itens.length ? el("div", { className: "grade" }, itens.map(p => el("figure", { title: p.titulo, onclick: () => abrirPost(p.slug), style: "cursor:pointer" }, [
-        p.imagens.length ? el("img", { src: `/img/${p.slug}/${p.imagens[0]}`, alt: p.titulo, loading: "lazy" }) : el("span", { textContent: p.titulo }),
+        p.imagens.length ? el("img", { src: `/img/${p.pasta}/${p.imagens[0]}`, alt: p.titulo, loading: "lazy" }) : el("span", { textContent: p.titulo }),
         el("figcaption", { textContent: p.status === "publicado" ? "publicado" : new Date(p.quando).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) }),
       ]))) : el("p", { textContent: "Nada na fila ainda." }),
     ];
   },
   async metricas() {
-    if (estado.teste) return [el("p", { textContent: "As métricas aparecem depois que o token estiver no .env." })];
-    const { itens } = await pedir("metricas");
+    if (conta().teste) return [el("p", { textContent: "As métricas aparecem depois que o token desta conta estiver no .env." })];
+    const { itens } = await pedir(`metricas?conta=${atual}`);
     const COLUNAS = { reach: "Alcance", likes: "Curtidas", comments: "Comentários", saved: "Salvos", shares: "Envios" };
     const tabela = (primeira, linhas) => el("div", { className: "tabela" }, [el("table", {}, [
       el("tr", {}, [primeira, ...Object.values(COLUNAS)].map(t => el("th", { textContent: t }))),
@@ -281,8 +421,8 @@ const telas = {
     ] : [el("p", { textContent: "A conta ainda não tem posts." })];
   },
   async comentarios() {
-    if (estado.teste) return [el("p", { textContent: "Os comentários aparecem depois que o token estiver no .env." })];
-    const { itens } = await pedir("comentarios");
+    if (conta().teste) return [el("p", { textContent: "Os comentários aparecem depois que o token desta conta estiver no .env." })];
+    const { itens } = await pedir(`comentarios?conta=${atual}`);
     const fala = c => el("div", {}, [el("b", { textContent: `${c.username || "alguém"} ` }), c.text, " ", el("small", { textContent: new Date(c.timestamp).toLocaleDateString("pt-BR") })]);
     return itens.length ? itens.map(i => el("div", { className: "caixa" }, [
       el("a", { href: i.link, target: "_blank", rel: "noopener", textContent: i.titulo }),
@@ -334,12 +474,28 @@ async function desenhar() {
 }
 const ir = nova => { aba = nova; desenhar(); };
 
+// sem data ou com erro (os "conferir" podem já ter saído)
+const pendentes = () => doPainel().filter(p => !p.status || p.status === "erro").length;
+
+// o que depende da conta escolhida
+function trocar(nova = atual) {
+  atual = nova;
+  const c = conta(), seletor = $("#conta");
+  seletor.value = atual;
+  $("#teste").hidden = !c.teste;
+  $("#teste").textContent = c.usuario ? `Modo de teste: ${c.nome} ainda não tem token no .env. Dá para montar a fila, mas nada é enviado.` : `Modo de teste: falta o @ de ${c.nome} em contas.mjs e o token no .env.`;
+  $("#token").hidden = c.dias == null || c.dias >= 10;
+  $("#token").textContent = c.dias < 0 ? "O token desta conta venceu. Gere outro e troque no .env." : `O token desta conta vence em ${c.dias} dia(s).`;
+  $("#calendario").textContent = `Agendar todos os pendentes (${pendentes()})`;
+  $("#calendario").disabled = !pendentes();
+  return desenhar();
+}
+
 async function carregar() {
   estado = await pedir("posts");
-  $("#teste").hidden = !estado.teste;
-  $("#token").hidden = estado.dias === null || estado.dias >= 10;
-  $("#token").textContent = estado.dias < 0 ? "O token do Instagram venceu. Gere outro e troque no .env." : `O token do Instagram vence em ${estado.dias} dia(s).`;
-  await desenhar();
+  $("#conta").replaceChildren(...estado.contas.map(c => el("option", { value: c.id, textContent: c.usuario ? `@${c.usuario}` : c.nome })));
+  await trocar();
+  marcarAtrasos();
 }
 
 $("#abas").append(...Object.entries(ABAS).map(([chave, nome]) => Object.assign(botao(nome, () => ir(chave)), { id: `aba-${chave}` })));
@@ -347,7 +503,16 @@ for (const b of $("#abas").children) b.dataset.aba = b.id.slice(4);
 const amanha = new Date(Date.now() + 864e5);
 $("#inicio").value = dia(amanha);
 $("#ver").onchange = desenhar;
-$("#calendario").onclick = e => agir("calendario", { inicio: $("#inicio").value, hora: $("#hora").value }, e.target);
+$("#conta").onchange = e => trocar(e.target.value).then(marcarAtrasos);
+$("#calendario").onclick = e => confirm(`Agendar ${pendentes()} post(s) de ${conta().nome} em seg, qua e sex, a partir de ${$("#inicio").value.split("-").reverse().join("/")}, às ${$("#hora").value}?`)
+  && agir("calendario", { inicio: $("#inicio").value, hora: $("#hora").value }, e.target).then(() => e.target.disabled = !pendentes());
+$("#sino").onclick = e => {
+  e.stopPropagation();
+  $("#atrasos").hidden = !$("#atrasos").hidden;
+  $("#sino").setAttribute("aria-expanded", !$("#atrasos").hidden);
+};
+addEventListener("click", e => $("#atrasos").contains(e.target) || fecharSino());
+setInterval(async () => { try { estado = await pedir("posts"); marcarAtrasos(); } catch {} }, 60e3);
 addEventListener("beforeunload", e => rascunhos.size && e.preventDefault());
 carregar();
 </script>

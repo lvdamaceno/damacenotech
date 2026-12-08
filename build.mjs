@@ -178,7 +178,7 @@ ${caminhos.map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
 console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${posts.length} posts`);
 
 // post sem carrossel ganha o do Instagram (aparece no painel; nada é publicado)
-for (const x of posts.filter(x => !existsSync(`instagram/${x.slug}/01.jpg`))) {
+for (const x of posts.filter(x => !existsSync(`instagram/${x.slug}/sistema/01.jpg`))) {
   try {
     execFileSync(process.execPath, ["insta.mjs", x.slug], { stdio: "inherit", timeout: 180e3 });
   } catch {
