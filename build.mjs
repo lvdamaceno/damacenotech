@@ -158,7 +158,7 @@ for (const x of posts) {
       <article class="texto">
 ${corpo(`blog/${x.slug}/`)}
       </article>
-      <p class="outro"><a href="../../projetos/${p.slug}/">Conhecer o ${esc(p.nome)}</a><br><a href="../">Ler outras histórias</a></p>` });
+      <p class="outro"><a href="../../projetos/${p.slug}/">Conhecer ${p.artigo || "o"} ${esc(p.nome)}</a><br><a href="../">Ler outras histórias</a></p>` });
 }
 
 const caminhos = ["", ...projetos.map(p => `projetos/${p.slug}/`), "blog/", ...posts.map(x => `blog/${x.slug}/`)];

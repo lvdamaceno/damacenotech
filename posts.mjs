@@ -1,6 +1,62 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "dado-da-fome-decidir",
+    projeto: "dado-da-fome",
+    data: "2026-12-08",
+    titulo: "“Tanto faz”: anatomia de um jantar que não sai",
+    frase: "Cinco regras para decidir o que comer antes que a fome decida por você.",
+  },
+  {
+    slug: "biblioteca-pilha",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Quanto tempo leva para vencer a pilha de livros?",
+    frase: "Uma calculadora honesta para quem compra mais rápido do que lê.",
+  },
+  {
+    slug: "dado-da-fome",
+    projeto: "dado-da-fome",
+    data: "2026-12-08",
+    titulo: "O que vamos comer? O dado responde",
+    frase: "Um sorteio para encerrar a reunião mais longa do dia.",
+  },
+  {
+    slug: "biblioteca",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Uma estante com começo, meio e fim",
+    frase: "65 livros em 10 etapas, para não travar na escolha do próximo.",
+  },
+  {
+    slug: "dado-da-fome-lados",
+    projeto: "dado-da-fome",
+    data: "2026-12-08",
+    titulo: "De moeda a poliedro de 100 lados",
+    frase: "Tudo o que o dado vira quando você muda a lista de opções.",
+  },
+  {
+    slug: "biblioteca-progresso",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Como fazer a sua própria biblioteca",
+    frase: "Copie, troque os livros e marque as leituras sem criar conta.",
+  },
+  {
+    slug: "dado-da-fome-tecnico",
+    projeto: "dado-da-fome",
+    data: "2026-12-08",
+    titulo: "Um dado 3D sem biblioteca 3D",
+    frase: "CSS, um pouco de geometria e um sorteio que acontece antes do giro.",
+  },
+  {
+    slug: "biblioteca-tecnico",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Um site com progresso e sem banco de dados",
+    frase: "Três arquivos, um JSON e o Git fazendo o papel de histórico.",
+  },
+  {
     slug: "junto-dividir",
     projeto: "junto",
     data: "2026-11-30",

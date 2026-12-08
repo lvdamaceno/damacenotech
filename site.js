@@ -167,3 +167,24 @@ brinquedo("[data-divisao]", f => {
   f.elements.meio.textContent = linha(Math.round(contas / 2));
   f.elements.prop.textContent = ana + bruno ? linha(Math.round(contas * ana / (ana + bruno))) : "informe as rendas";
 });
+
+const sorteio = document.querySelector("[data-sorteio]");
+if (sorteio) {
+  let ultima;
+  sorteio.hidden = false;
+  sorteio.addEventListener("submit", e => {
+    e.preventDefault();
+    const opcoes = [...new Set(sorteio.elements.opcoes.value.split(",").map(o => o.trim()).filter(Boolean))];
+    const saida = sorteio.querySelector("output");
+    if (opcoes.length < 2) return void (saida.textContent = "Escreva ao menos duas opções.");
+    const pote = opcoes.length > 2 ? opcoes.filter(o => o !== ultima) : opcoes;
+    ultima = pote[Math.floor(Math.random() * pote.length)];
+    saida.textContent = ultima;
+  });
+}
+
+brinquedo("[data-pilha]", f => {
+  const [livros, paginas, porDia] = ["livros", "paginas", "dia"].map(n => Math.max(1, Math.round(f.elements[n].value) || 1));
+  const dias = Math.ceil(livros * paginas / porDia);
+  f.querySelector("output").textContent = dias < 60 ? `${dias} ${dias === 1 ? "dia" : "dias"}` : dias < 730 ? `${numero(dias / 30.4)} meses` : `${numero(dias / 365)} anos`;
+});

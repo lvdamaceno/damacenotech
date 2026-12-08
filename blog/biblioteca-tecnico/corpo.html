@@ -1,0 +1,19 @@
+<p>Nem todo sistema precisa de servidor, login e banco. Este é o caso de um que ficou melhor sem.</p>
+<dl class="pilha-tec">
+  <div><dt>Base</dt><dd>HTML, CSS e JavaScript puro, sem dependências nem build</dd></div>
+  <div><dt>Catálogo</dt><dd>Uma lista em <code>livros.js</code></dd></div>
+  <div><dt>Progresso</dt><dd>Um arquivo <code>progresso.json</code></dd></div>
+  <div><dt>Hospedagem</dt><dd>GitHub Pages</dd></div>
+</dl>
+<h2>O Git como histórico</h2>
+<p>Quem marca uma leitura edita o JSON e faz um <em>commit</em>. O navegador não grava nada, e cada livro terminado fica datado no histórico do repositório.</p>
+<h2>Desconfiar do arquivo</h2>
+<p>Editar à mão dá erro. A página recusa número que não existe e avisa que o progresso não carregou, sem derrubar o catálogo:</p>
+<pre><code>if(data.lidos.some(id=&gt;!Number.isInteger(id)||!validIds.has(id)))
+  throw new Error('Use somente números existentes na lista.');</code></pre>
+<h2>Busca que perdoa acento</h2>
+<p>O texto é decomposto e perde os acentos antes de comparar. “republica” encontra <em>A República</em>.</p>
+<h2>Capa quebrada não é buraco</h2>
+<p>Se a imagem local falha, a página tenta a de origem. Se também falhar, desenha uma capa com título e autor.</p>
+<h2>O preço da simplicidade</h2>
+<p>Não há como marcar leitura pela tela, e cada pessoa precisa da própria cópia. Para uma estante pessoal, é uma troca justa.</p>

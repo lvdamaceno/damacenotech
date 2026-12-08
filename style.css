@@ -285,3 +285,6 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 /* estante ilustrativa */
 .lombadas { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 8px 0 10px; border-bottom: 10px solid #5a3b22; }
 .lombadas span { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font: 600 .85rem Georgia, serif; color: #f3e9d2; border-radius: 4px; }
+.brinquedo[data-sorteio] input { width: min(100%, 420px); }
+.brinquedo[data-sorteio] label { display: block; }
+.brinquedo[data-sorteio] output { display: block; margin-top: 14px; }
