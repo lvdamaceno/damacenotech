@@ -12,7 +12,7 @@ export const projetos = [
     situacao: "No ar",
     imagem: "img/painel.webp",   // 16:10, usada no cartão e no carrossel
     alt: "Painel do Nostos com dados de exemplo",
-    destaque: true,              // aparece no carrossel da abertura (3 ou 4)
+    destaque: true,              // aparece no carrossel da abertura
   },
   {
     slug: "senzu-nutri",
@@ -64,6 +64,7 @@ export const projetos = [
     situacao: "No ar",
     imagem: "img/dado-painel.webp",
     alt: "Dado de 20 faces com tipos de comida",
+    destaque: true,
   },
   {
     slug: "biblioteca",
@@ -77,5 +78,6 @@ export const projetos = [
     situacao: "No ar",
     imagem: "img/biblioteca-painel.webp",
     alt: "Página inicial da Biblioteca Jornada Intelectual",
+    destaque: true,
   },
 ];
