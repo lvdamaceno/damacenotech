@@ -92,7 +92,7 @@ const parte = (de, ate, raiz) => {
 const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
   const raiz = "../".repeat(caminho.split("/").filter(Boolean).length);
   const url = SITE + caminho;
-  const titulo = `${esc(nome)} · Damaceno Tech`;
+  const titulo = `${esc(nome)} · DMCN Tech`;
   writeFileSync(`${caminho}index.html`, `<!doctype html>
 <!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
 <html lang="pt-BR">
@@ -111,7 +111,7 @@ const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${titulo}">
   <meta property="og:description" content="${esc(frase)}">
-  <meta property="og:image" content="${SITE}img/compartilhar.png">
+  <meta property="og:image" content="${SITE}img/compartilhar.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="${raiz}${css}">
 </head>
