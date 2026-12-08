@@ -94,5 +94,6 @@ export const projetos = [
     situacao: "Em desenvolvimento",
     imagem: "img/cuco-painel.webp",
     alt: "Lista de posts do Cuco com dados de exemplo",
+    destaque: true,
   },
 ];
