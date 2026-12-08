@@ -83,4 +83,16 @@ export const projetos = [
     alt: "Página inicial da Biblioteca Jornada Intelectual",
     destaque: true,
   },
+  {
+    slug: "cuco",
+    logo: "img/cuco.svg",
+    cor: "#14342b",
+    nome: "Cuco",
+    titulo: "Cuco: o mês de posts num lugar só.",
+    frase: "Monte, agende e veja como o post fica antes de ir para o Instagram.",
+    para: "Empresas",
+    situacao: "Em desenvolvimento",
+    imagem: "img/cuco-painel.webp",
+    alt: "Lista de posts do Cuco com dados de exemplo",
+  },
 ];

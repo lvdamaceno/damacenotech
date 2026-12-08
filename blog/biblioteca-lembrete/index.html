@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Lembrete diário sem servidor · DMCN Tech</title>
+  <meta name="description" content="GitHub Actions fazendo o papel de despertador.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/biblioteca-lembrete/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/biblioteca-lembrete/">
+  <meta property="og:title" content="Lembrete diário sem servidor · DMCN Tech">
+  <meta property="og:description" content="GitHub Actions fazendo o papel de despertador.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=503d639f">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Biblioteca · 8 de dezembro de 2026</small>
+        <h1>Lembrete diário sem servidor</h1>
+      </header>
+      <article class="texto">
+<p>Notificação diária costuma pedir um servidor ligado o dia inteiro. A Biblioteca não tem nenhum, e não ia ganhar um só para perguntar se você leu.</p>
+<dl class="pilha-tec">
+  <div><dt>Relógio</dt><dd>GitHub Actions, de hora em hora</dd></div>
+  <div><dt>Envio</dt><dd>Web Push, com <code>web-push</code> instalado só na hora do envio</dd></div>
+  <div><dt>Chaves</dt><dd>A privada e a inscrição do aparelho nos <em>secrets</em> do repositório</dd></div>
+  <div><dt>Registro</dt><dd>Um <code>habito.json</code>, gravado pela API do GitHub</dd></div>
+</dl>
+<h2>Atraso previsto</h2>
+<p>O agendamento do GitHub não é pontual. Em vez de exigir a hora exata, o script aceita qualquer hora a partir da escolhida, se o dia ainda não foi marcado.</p>
+<pre><code>const enviar = manual || (config.ativo
+  &amp;&amp; Number(parts.hour) &gt;= config.hora
+  &amp;&amp; !(data in habit.dias));</code></pre>
+<h2>Uma vez por dia</h2>
+<p>Com essa folga, as horas seguintes mandariam o mesmo aviso. Um marcador no cache do Actions, com a data no nome, impede a repetição.</p>
+<h2>Log público</h2>
+<p>Os registros de um repositório público ficam abertos. Quando um envio falha, aparece o número do aparelho e o código do erro, nunca o endereço dele.</p>
+<h2>A exceção da regra</h2>
+<p>Hábito é a única página que escreve no repositório. Ela usa um token da própria pessoa, limitado àquele projeto e guardado no navegador dela. Não use em aparelho dos outros.</p>
+      </article>
+      <p class="outro"><a href="../../projetos/biblioteca/">Conhecer a Biblioteca</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 DMCN Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=129aa654"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ec4a22"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#fundo)"/>
+  <!-- cauda -->
+  <path d="M150 300 62 236q-12-8-6 6l36 96q6 14 22 18l58 12z" fill="#fff6ea"/>
+  <!-- corpo e cabeça numa forma só -->
+  <path d="M276 104c70 0 122 54 122 124v34c0 86-66 150-150 150s-136-58-136-130c0-52 28-80 62-100 8-48 48-78 102-78z" fill="#fff6ea"/>
+  <!-- topete -->
+  <path d="M262 112c-6-30 8-52 38-60-6 18-2 30 10 38 10-14 24-20 42-18-20 12-26 28-24 48z" fill="#fff6ea"/>
+  <!-- asa -->
+  <path d="M158 270c34-20 100-22 150 6-8 52-48 80-92 76-38-4-60-34-58-82z" fill="#ffc9a3"/>
+  <!-- bico aberto, cantando a hora -->
+  <path d="M384 190l86 22q10 4 0 9l-80 15z" fill="#ffc531"/>
+  <path d="M392 240l60 12q10 4 1 10l-57 20z" fill="#f2a60c"/>
+  <circle cx="326" cy="196" r="23" fill="#10271f"/>
+  <circle cx="334" cy="188" r="7.500" fill="#fff"/>
+</svg>

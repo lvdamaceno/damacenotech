@@ -180,7 +180,7 @@ console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${po
 // post sem carrossel ganha o do Instagram (aparece no Cuco; nada é publicado)
 // o gerador fica no repositório privado do Cuco, na pasta ao lado
 const painel = "../cuco";
-for (const x of existsSync(`${painel}/insta.mjs`) ? posts.filter(x => !existsSync(`${painel}/instagram/${x.slug}/sistema/01.jpg`)) : []) {
+for (const x of existsSync(`${painel}/insta.mjs`) ? posts.filter(x => !existsSync(`${painel}/instagram/${x.slug}/01.jpg`)) : []) {
   try {
     execFileSync(process.execPath, [`${painel}/insta.mjs`, x.slug], { stdio: "inherit", timeout: 180e3 });
   } catch {

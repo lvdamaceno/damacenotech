@@ -1,6 +1,48 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "cuco",
+    projeto: "cuco",
+    data: "2026-12-08",
+    titulo: "Preciso postar. Amanhã eu vejo",
+    frase: "Um agendador para montar o mês de Instagram numa sentada.",
+  },
+  {
+    slug: "biblioteca-habito",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Você leu hoje?",
+    frase: "Um quadradinho por dia, sequências e um lembrete no celular.",
+  },
+  {
+    slug: "cuco-calendario",
+    projeto: "cuco",
+    data: "2026-12-08",
+    titulo: "Onde estão os buracos do seu mês?",
+    frase: "Calendário, agendamento em lote e a prévia da grade.",
+  },
+  {
+    slug: "cuco-contas",
+    projeto: "cuco",
+    data: "2026-12-08",
+    titulo: "O post certo no perfil certo",
+    frase: "Várias contas, cada uma com a própria fila.",
+  },
+  {
+    slug: "cuco-tecnico",
+    projeto: "cuco",
+    data: "2026-12-08",
+    titulo: "Um app de Mac sem Electron",
+    frase: "Node, uma página e um pouco de Swift em volta.",
+  },
+  {
+    slug: "biblioteca-lembrete",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Lembrete diário sem servidor",
+    frase: "GitHub Actions fazendo o papel de despertador.",
+  },
+  {
     slug: "biblioteca-jornada",
     projeto: "biblioteca",
     data: "2026-12-08",

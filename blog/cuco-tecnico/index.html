@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Um app de Mac sem Electron · DMCN Tech</title>
+  <meta name="description" content="Node, uma página e um pouco de Swift em volta.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/cuco-tecnico/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/cuco-tecnico/">
+  <meta property="og:title" content="Um app de Mac sem Electron · DMCN Tech">
+  <meta property="og:description" content="Node, uma página e um pouco de Swift em volta.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=503d639f">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Cuco · 8 de dezembro de 2026</small>
+        <h1>Um app de Mac sem Electron</h1>
+      </header>
+      <article class="texto">
+<p>O Cuco abre como um aplicativo do Mac, com janela e ícone. Por dentro, é uma página web e um script em Node.</p>
+<dl class="pilha-tec">
+  <div><dt>Servidor</dt><dd>Node, só com os módulos que vêm nele</dd></div>
+  <div><dt>Tela</dt><dd>Um arquivo de HTML, CSS e JavaScript puro</dd></div>
+  <div><dt>Janela</dt><dd>Swift com WebKit, compilada na própria máquina</dd></div>
+  <div><dt>Dados</dt><dd>Arquivos JSON numa pasta local</dd></div>
+</dl>
+<h2>Uma janela sem Electron</h2>
+<p>O programa em Swift liga o servidor e mostra a página num WebKit, o mesmo motor do Safari. Não vai um navegador inteiro junto.</p>
+<h2>Local não é sinônimo de seguro</h2>
+<p>Qualquer site aberto no navegador pode tentar falar com um endereço do seu computador. Por isso o Cuco confere para onde o pedido foi e exige um cabeçalho próprio antes de agir.</p>
+<pre><code>if (req.headers.host !== ENDERECO)
+  return responder(res, 403, { erro: "Endereço não permitido." });</code></pre>
+<h2>Dois escrevendo na mesma fila</h2>
+<p>A tela e o agendador mexem no mesmo arquivo. Cada mudança relê a fila, grava numa cópia e troca o nome, para não sobrar arquivo pela metade.</p>
+<h2>Atraso sem rajada</h2>
+<p>Se o Mac ficou desligado, os vencidos não saem todos de uma vez: o agendador publica um por vez, com horas de intervalo.</p>
+<h2>O preço</h2>
+<p>Só roda no Mac, e com ele ligado. Uma versão na web pediria análise da Meta e um lugar para guardar imagens: fica para quando alguém precisar.</p>
+      </article>
+      <p class="outro"><a href="../../projetos/cuco/">Conhecer o Cuco</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 DMCN Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=129aa654"></script>
+</body>
+</html>

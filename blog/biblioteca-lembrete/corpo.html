@@ -1,0 +1,18 @@
+<p>Notificação diária costuma pedir um servidor ligado o dia inteiro. A Biblioteca não tem nenhum, e não ia ganhar um só para perguntar se você leu.</p>
+<dl class="pilha-tec">
+  <div><dt>Relógio</dt><dd>GitHub Actions, de hora em hora</dd></div>
+  <div><dt>Envio</dt><dd>Web Push, com <code>web-push</code> instalado só na hora do envio</dd></div>
+  <div><dt>Chaves</dt><dd>A privada e a inscrição do aparelho nos <em>secrets</em> do repositório</dd></div>
+  <div><dt>Registro</dt><dd>Um <code>habito.json</code>, gravado pela API do GitHub</dd></div>
+</dl>
+<h2>Atraso previsto</h2>
+<p>O agendamento do GitHub não é pontual. Em vez de exigir a hora exata, o script aceita qualquer hora a partir da escolhida, se o dia ainda não foi marcado.</p>
+<pre><code>const enviar = manual || (config.ativo
+  &amp;&amp; Number(parts.hour) &gt;= config.hora
+  &amp;&amp; !(data in habit.dias));</code></pre>
+<h2>Uma vez por dia</h2>
+<p>Com essa folga, as horas seguintes mandariam o mesmo aviso. Um marcador no cache do Actions, com a data no nome, impede a repetição.</p>
+<h2>Log público</h2>
+<p>Os registros de um repositório público ficam abertos. Quando um envio falha, aparece o número do aparelho e o código do erro, nunca o endereço dele.</p>
+<h2>A exceção da regra</h2>
+<p>Hábito é a única página que escreve no repositório. Ela usa um token da própria pessoa, limitado àquele projeto e guardado no navegador dela. Não use em aparelho dos outros.</p>
