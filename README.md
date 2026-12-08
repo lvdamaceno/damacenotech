@@ -21,3 +21,15 @@ Não edite à mão `projetos/<slug>/index.html`, `blog/index.html`, `blog/<slug>
 
 ## Post no Instagram
 `node insta.mjs <slug>` (ou `todos`) cria em `instagram/<slug>/` o carrossel 1080x1350 e a `legenda.txt`, a partir do `corpo.html`. Confira as imagens antes de subir. Precisa do Google Chrome. A pasta `instagram/` fica fora do git.
+
+## Painel do Instagram (só neste Mac)
+`node painel.mjs` abre o painel: ver o carrossel, editar a legenda, montar a fila e publicar. Sem token, fica em modo de teste.
+
+Ligar o Instagram (uma vez; os nomes dos menus da Meta podem mudar):
+1. Deixe o @dmcntech como conta profissional.
+2. Em developers.facebook.com, crie um app com o produto Instagram, "API com login do Instagram".
+3. Adicione a conta @dmcntech ao app e gere o token de acesso.
+4. Crie o arquivo `.env` na raiz com `IG_TOKEN=...` (fica fora do git; não envie o token a ninguém).
+5. Publique um post pelo painel para testar. Depois, `node fila.mjs agendar` liga o agendador (`desagendar` desliga). Log em `instagram/agendador.log`.
+
+Ao colocar na fila ou publicar, as imagens vão para `ig/<slug>/` e o painel faz commit e push só dessa pasta.

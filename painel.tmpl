@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- tela do painel local; servida por painel.mjs (extensão .tmpl para o site não a abrir como página) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Instagram · DMCN Tech</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d0917; color: #f2effa; font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { margin: 0 0 12px; font-size: 1.5rem; }
+h1 b { color: #a78bfa; }
+button, input, textarea, select { font: inherit; color: inherit; background: #1a1329; border: 1px solid #2f2547; border-radius: 10px; padding: 8px 12px; }
+button { cursor: pointer; }
+button.forte { background: #a78bfa; border-color: #a78bfa; color: #1a0b33; font-weight: 600; }
+button:disabled { opacity: .5; cursor: wait; }
+.linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#teste { padding: 10px 14px; border: 1px solid #fbbc05; border-radius: 10px; color: #fbbc05; }
+#aviso { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; max-width: 90vw; padding: 10px 18px; background: #33205e; border-radius: 99px; }
+#aviso:empty { display: none; }
+details { margin-top: 10px; background: #150f23; border: 1px solid #2f2547; border-radius: 14px; }
+summary { display: flex; gap: 12px; align-items: center; padding: 12px 16px; cursor: pointer; }
+summary span:nth-child(2) { flex: 1; }
+summary small { color: #8f86a8; }
+.selo { min-width: 92px; text-align: center; border-radius: 99px; padding: 2px 10px; font-size: .8rem; background: #241c38; color: #b7afcc; }
+.selo.fila { background: #33205e; color: #d9ccff; }
+.selo.publicado { background: #143d2b; color: #8ee6b4; }
+.selo.erro, .selo.conferir { background: #4a1d27; color: #ffb4c0; }
+.miolo { padding: 0 16px 16px; display: grid; gap: 12px; }
+.slides { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+.slides img { height: 300px; border-radius: 10px; border: 1px solid #2f2547; }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+.erro-texto { color: #ffb4c0; margin: 0; }
+a { color: #a78bfa; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Instagram <b>@dmcntech</b></h1>
+  <p id="teste" hidden>Modo de teste: ainda não há token no <code>.env</code>. Dá para montar a fila, mas nada é enviado.</p>
+  <div class="linha">
+    <label>Começar em <input type="date" id="inicio"></label>
+    <label>às <input type="time" id="hora" value="12:00"></label>
+    <button id="calendario">Montar calendário (seg, qua, sex)</button>
+    <select id="ver" aria-label="Mostrar">
+      <option value="">Todos</option><option value="fila">Na fila</option><option value="novo">Sem data</option><option value="publicado">Publicados</option>
+    </select>
+  </div>
+  <div id="lista"></div>
+  <p id="aviso" role="status"></p>
+</main>
+<script>
+const NOMES = { "": "Sem data", fila: "Na fila", publicado: "Publicado", erro: "Erro", conferir: "Conferir" };
+const $ = s => document.querySelector(s);
+const el = (marca, dados = {}, filhos = []) => {
+  const e = Object.assign(document.createElement(marca), dados);
+  e.append(...filhos);
+  return e;
+};
+const abertos = new Set();
+let posts = [], relogio;
+
+const avisar = texto => {
+  $("#aviso").textContent = texto;
+  clearTimeout(relogio);
+  relogio = setTimeout(() => $("#aviso").textContent = "", 6000);
+};
+
+async function agir(acao, dados, botao) {
+  if (botao) botao.disabled = true;
+  avisar("Trabalhando…");
+  try {
+    const r = await fetch(`/api/${acao}`, { method: "POST", headers: { "x-painel": "1" }, body: JSON.stringify(dados) });
+    const j = await r.json();
+    avisar(j.erro || j.ok);
+  } catch {
+    avisar("O painel não respondeu. Ele ainda está rodando no terminal?");
+  }
+  await carregar();
+}
+
+function cartao(p) {
+  const quando = el("input", { type: "datetime-local", value: p.quando });
+  const legenda = el("textarea", { value: p.legenda, maxLength: 2200 });
+  const botao = (texto, aoClicar, classe = "") => el("button", { type: "button", textContent: texto, className: classe, onclick: e => aoClicar(e.target) });
+  const dados = () => ({ slug: p.slug, quando: quando.value, legenda: legenda.value });
+  const acoes = el("div", { className: "linha" });
+  if (p.status !== "publicado") acoes.append(
+    quando,
+    botao(p.status === "fila" ? "Mudar data" : "Colocar na fila", b => agir("agendar", dados(), b), "forte"),
+    botao("Publicar agora", b => confirm(`Publicar "${p.titulo}" agora?`) && agir("publicar", dados(), b)),
+    botao("Salvar legenda", b => agir("salvar", dados(), b)),
+    botao("Já publiquei por fora", b => agir("jaPublicado", dados(), b)),
+  );
+  if (p.status) acoes.append(botao("Tirar da fila", b => (p.status !== "publicado" || confirm("Voltar para sem data? Cuidado para não publicar duas vezes.")) && agir("tirar", dados(), b)));
+  acoes.append(botao(p.imagens.length ? "Gerar de novo" : "Gerar imagens", b => agir("gerar", dados(), b)));
+
+  const data = p.quando && p.status === "fila" ? new Date(p.quando).toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  const caixa = el("details", { open: abertos.has(p.slug) }, [
+    el("summary", {}, [
+      el("span", { className: `selo ${p.status}`, textContent: NOMES[p.status] || p.status }),
+      el("span", {}, [p.titulo, el("br"), el("small", { textContent: p.projeto })]),
+      el("small", { textContent: data }),
+    ]),
+  ]);
+  const montar = () => {
+    if (caixa.querySelector(".miolo")) return;
+    caixa.append(el("div", { className: "miolo" }, [
+      el("div", { className: "slides" }, p.imagens.map(n => el("img", { src: `/img/${p.slug}/${n}`, alt: `Imagem ${n}`, loading: "lazy" }))),
+      ...(p.erro ? [el("p", { className: "erro-texto", textContent: p.erro })] : []),
+      ...(p.link ? [el("a", { href: p.link, target: "_blank", rel: "noopener", textContent: "Ver no Instagram" })] : []),
+      legenda,
+      acoes,
+    ]));
+  };
+  caixa.addEventListener("toggle", () => {
+    if (caixa.open) { abertos.add(p.slug); montar(); } else abertos.delete(p.slug);
+  });
+  if (caixa.open) montar();
+  return caixa;
+}
+
+function desenhar() {
+  const ver = $("#ver").value;
+  const visiveis = posts.filter(p => !ver || (ver === "novo" ? !p.status : p.status === ver));
+  if (ver === "fila") visiveis.sort((a, b) => a.quando.localeCompare(b.quando));
+  $("#lista").replaceChildren(...visiveis.map(cartao));
+}
+
+async function carregar() {
+  const j = await (await fetch("/api/posts")).json();
+  $("#teste").hidden = !j.teste;
+  posts = j.posts;
+  desenhar();
+}
+
+const amanha = new Date(Date.now() + 864e5);
+$("#inicio").value = new Date(amanha - amanha.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+$("#ver").onchange = desenhar;
+$("#calendario").onclick = e => agir("calendario", { inicio: $("#inicio").value, hora: $("#hora").value }, e.target).then(() => e.target.disabled = false);
+carregar();
+</script>
+</body>
+</html>
