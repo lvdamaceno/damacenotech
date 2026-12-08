@@ -98,6 +98,22 @@ footer{display:flex;justify-content:space-between;font-size:28px;color:#8f86a8;f
 </style><main>${miolo}</main><footer><span>DMCN Tech · @dmcntech</span><span>${i + 1}/${todos.length}</span></footer>`);
 }
 
+// versão 9:16 que chama para o post do feed; margens livres para o que o Instagram desenha por cima
+function story(post, projeto) {
+  const arquivo = c => pathToFileURL(join(process.cwd(), c)).href;
+  return `<!doctype html><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1100px 900px at 50% 20%,#33205e,#0d0917 75%);color:#f2effa;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;padding:250px 90px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:56px}
+h1{font-size:96px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h6{font-size:34px;letter-spacing:.16em;text-transform:uppercase;color:#fbbc05;margin-bottom:-24px}
+p{font-size:48px;line-height:1.45;color:#d9d3ea;text-wrap:pretty}
+em{font-style:normal;font-size:40px;font-weight:600;color:#fbbc05}
+img{width:200px;height:200px;border-radius:46px}
+footer{text-align:center;font-size:32px;color:#8f86a8;font-weight:600}
+</style><main><img src="${arquivo(projeto.logo)}" style="background:${projeto.cor}"><h6>${esc(projeto.nome)}</h6><h1>${esc(post.titulo)}</h1><p>${esc(post.frase)}</p><em>Post novo no perfil</em></main><footer>DMCN Tech · @dmcntech</footer>`;
+}
+
 const legenda = (post, projeto) => `${post.titulo}
 
 ${post.frase}
@@ -124,7 +140,6 @@ try {
   const pendentes = new Map();
   ws.onmessage = e => { const m = JSON.parse(e.data); pendentes.get(m.id)?.(m.result); };
   const cdp = (method, params = {}) => new Promise(r => { pendentes.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
-  await cdp("Emulation.setDeviceMetricsOverride", { width: 1080, height: 1350, deviceScaleFactor: 1, mobile: false });
 
   const rascunho = join(perfil, "slide.html");
   for (const post of escolhidos) {
@@ -133,7 +148,9 @@ try {
     rmSync(pasta, { recursive: true, force: true });
     mkdirSync(pasta, { recursive: true });
     const paginas = slides(post, projeto);
-    for (const [i, html] of paginas.entries()) {
+    const telas = [...paginas.map((html, i) => [`${String(i + 1).padStart(2, "0")}.jpg`, html, 1350]), ["story.jpg", story(post, projeto), 1920]];
+    for (const [nome, html, height] of telas) {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: 1080, height, deviceScaleFactor: 1, mobile: false });
       writeFileSync(rascunho, html);
       await cdp("Page.navigate", { url: pathToFileURL(rascunho).href });
       // espera carregar e encolhe o conteúdo se não couber
@@ -145,10 +162,10 @@ try {
       await cdp("Runtime.evaluate", { expression: `(() => { const m = document.querySelector("main"); for (let z = 1; z > .6 && m.scrollHeight > m.clientHeight; z -= .05) m.style.zoom = z; })()` });
       await esperar(150);
       const { data } = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 92 });
-      writeFileSync(`${pasta}/${String(i + 1).padStart(2, "0")}.jpg`, Buffer.from(data, "base64"));
+      writeFileSync(`${pasta}/${nome}`, Buffer.from(data, "base64"));
     }
     writeFileSync(`${pasta}/legenda.txt`, legenda(post, projeto));
-    console.log(`${pasta}: ${paginas.length} imagens e legenda`);
+    console.log(`${pasta}: ${paginas.length} imagens, story e legenda`);
   }
   ws.close();
 } finally {

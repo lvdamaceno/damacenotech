@@ -1,5 +1,6 @@
 // Gera a vitrine e o carrossel do index.html, as páginas de projeto e o sitemap. Uso: node build.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { projetos } from "./projetos.mjs";
 import { posts } from "./posts.mjs";
@@ -175,3 +176,12 @@ ${caminhos.map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
 </urlset>
 `);
 console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${posts.length} posts`);
+
+// post sem carrossel ganha o do Instagram (aparece no painel; nada é publicado)
+for (const x of posts.filter(x => !existsSync(`instagram/${x.slug}/01.jpg`))) {
+  try {
+    execFileSync(process.execPath, ["insta.mjs", x.slug], { stdio: "inherit", timeout: 180e3 });
+  } catch {
+    console.warn(`${x.slug}: não gerei o Instagram. Gere pelo painel (precisa do Google Chrome).`);
+  }
+}

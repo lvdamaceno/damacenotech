@@ -3,6 +3,7 @@
 //   node fila.mjs agendar    liga o agendador (a cada 30 min); "desagendar" desliga
 // Sem IG_TOKEN no .env, roda em modo de teste: não envia nada para o Instagram nem para o site.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -37,6 +38,7 @@ export const imagens = slug => {
   const pasta = caminho("instagram", slug);
   return existsSync(pasta) ? readdirSync(pasta).filter(n => /^\d\d\.jpg$/.test(n)).sort() : [];
 };
+export const temStory = slug => existsSync(caminho("instagram", slug, "story.jpg"));
 export const legendaDe = slug => {
   const salva = lerFila().posts[slug]?.legenda;
   const arquivo = caminho("instagram", slug, "legenda.txt");
@@ -48,7 +50,7 @@ const git = (...args) => execFileSync("git", args, { cwd: RAIZ, encoding: "utf8"
 
 // a Meta busca as imagens por endereço público: copia para ig/<slug>/ e publica no site
 export async function subirImagens(slug) {
-  const nomes = imagens(slug);
+  const nomes = [...imagens(slug), ...(temStory(slug) ? ["story.jpg"] : [])];
   if (git("branch", "--show-current") !== "main") throw new Error("O repositório do site não está na branch main.");
   git("fetch", "-q", "origin", "main");
   const alheios = git("log", "--name-only", "--format=", "origin/main..HEAD").split("\n").filter(n => n && !n.startsWith("ig/"));
@@ -105,17 +107,39 @@ async function pronto(id) {
   throw new Error("O Instagram não terminou de processar em 5 minutos.");
 }
 
+export function notificar(texto) {
+  try {
+    execFileSync("osascript", ["-e", "on run argv", "-e", 'display notification (item 1 of argv) with title "Instagram DMCN"', "-e", "end run", texto], { stdio: "ignore", timeout: 10e3 });
+  } catch {}
+}
+
+const marca = token => createHash("sha256").update(token).digest("hex").slice(0, 12);
+export const diasDoToken = () => {
+  const { tokenExpira } = lerFila();
+  return !modoTeste() && tokenExpira ? Math.floor((tokenExpira - Date.now()) / 864e5) : null;
+};
+
 // o token vale 60 dias; renova a cada semana e regrava o .env
 async function renovarToken() {
-  const { tokenEm } = lerFila();
-  if (!tokenEm) return alterar(f => f.tokenEm = Date.now()); // só renova token com mais de 24 h
+  const token = lerEnv().IG_TOKEN;
+  const { tokenEm, tokenId, tokenExpira } = lerFila();
+  // token novo no .env: a validade é estimada até a primeira renovação (que exige mais de 24 h)
+  if (!tokenEm || !tokenExpira || tokenId !== marca(token)) return alterar(f => Object.assign(f, { tokenEm: Date.now(), tokenId: marca(token), tokenExpira: Date.now() + 60 * 864e5 }));
   if (Date.now() - tokenEm < 7 * 864e5) return;
-  const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(lerEnv().IG_TOKEN)}`);
-  const { access_token } = await r.json().catch(() => ({}));
+  const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`).catch(() => null);
+  const { access_token, expires_in } = await r?.json().catch(() => ({})) ?? {};
   if (!access_token) return console.warn("Não consegui renovar o token do Instagram.");
   const env = readFileSync(caminho(".env"), "utf8").replace(/^\s*IG_TOKEN\s*=.*$/m, () => `IG_TOKEN=${access_token}`);
   writeFileSync(caminho(".env"), env, { mode: 0o600 });
-  alterar(f => f.tokenEm = Date.now());
+  alterar(f => Object.assign(f, { tokenEm: Date.now(), tokenId: marca(access_token), tokenExpira: Date.now() + (expires_in || 60 * 86400) * 1000 }));
+}
+
+// no máximo um aviso por dia
+function avisarToken() {
+  const dias = diasDoToken(), hoje = new Date().toDateString();
+  if (dias === null || dias >= 10 || lerFila().avisoToken === hoje) return;
+  notificar(dias < 0 ? "O token venceu. Gere outro e troque no .env." : `O token vence em ${dias} dia(s) e não está renovando.`);
+  alterar(f => f.avisoToken = hoje);
 }
 
 // impede o painel e o agendador de publicarem ao mesmo tempo
@@ -159,25 +183,92 @@ export const publicar = slug => comTrava(async () => {
   }
 });
 
+export const publicarStory = slug => comTrava(async () => {
+  if (!temStory(slug)) gerar(slug);
+  if (modoTeste()) return "Teste: story pronto. Nada foi enviado.";
+  const { user_id } = await conta();
+  const urls = await subirImagens(slug);
+  const { id } = await api(`/${user_id}/media`, { corpo: { media_type: "STORIES", image_url: urls.find(u => u.endsWith("/story.jpg")) } });
+  await pronto(id);
+  await api(`/${user_id}/media_publish`, { corpo: { creation_id: id } });
+  return "Story publicado.";
+});
+
+// últimos posts da conta, inclusive os publicados por fora do painel
+async function midias() {
+  const { user_id } = await conta();
+  return (await api(`/${user_id}/media?fields=id,caption,permalink,timestamp,like_count,comments_count&limit=30`)).data ?? [];
+}
+const postDe = m => {
+  const fila = lerFila().posts;
+  return posts.find(p => (fila[p.slug]?.link && fila[p.slug].link === m.permalink) || m.caption?.split("\n")[0].trim() === p.titulo);
+};
+const resumo = m => {
+  const p = postDe(m);
+  return { titulo: p?.titulo || m.caption?.split("\n")[0] || "(sem legenda)", projeto: p?.projeto || "", link: m.permalink, data: m.timestamp };
+};
+
+export async function metricas() {
+  return Promise.all((await midias()).map(async m => {
+    const base = { ...resumo(m), likes: m.like_count, comments: m.comments_count };
+    try {
+      const { data } = await api(`/${m.id}/insights?metric=reach,saved,shares`);
+      for (const x of data) base[x.name] = x.values?.[0]?.value ?? x.total_value?.value;
+    } catch (e) { base.erro = e.message; }
+    return base;
+  }));
+}
+
+export async function comentarios() {
+  const com = (await midias()).filter(m => m.comments_count);
+  return Promise.all(com.map(async m => ({
+    ...resumo(m),
+    comentarios: (await api(`/${m.id}/comments?fields=id,text,username,timestamp,replies{text,username,timestamp}`)).data ?? [],
+  })));
+}
+
+export async function responderComentario(id, message) {
+  if (modoTeste()) throw new Error("Sem token, não dá para responder.");
+  await conta();
+  await api(`/${id}/replies`, { corpo: { message } });
+  return "Resposta publicada.";
+}
+
 export async function publicarVencido() {
   if (modoTeste()) return "Modo de teste: sem token, nada é publicado.";
   await renovarToken();
+  avisarToken();
   const itens = Object.entries(lerFila().posts);
   const ultima = Math.max(0, ...itens.map(([, p]) => p.publicadoEm || 0));
   if (Date.now() - ultima < INTERVALO) return "Publicou há pouco; aguardando.";
   const vencido = itens.filter(([slug, p]) => p.status === "fila" && new Date(p.quando) <= new Date() && posts.some(x => x.slug === slug))
     .sort((a, b) => a[1].quando.localeCompare(b[1].quando))[0];
-  return vencido ? `${vencido[0]}: ${await publicar(vencido[0])}` : "Nada vencido.";
+  if (!vencido) return "Nada vencido.";
+  try {
+    return `${vencido[0]}: ${await publicar(vencido[0])}`;
+  } catch (e) {
+    notificar(`Falhou ao publicar ${vencido[0]}: ${e.message}`);
+    throw e;
+  }
 }
 
-function agendador(ligar) {
-  const nome = "br.com.dmcntech.instagram";
+const nome = "br.com.dmcntech.instagram";
+const LOG = caminho("instagram", "agendador.log");
+
+export function situacaoAgendador() {
+  let ligado = true;
+  try { execFileSync("launchctl", ["print", `gui/${process.getuid()}/${nome}`], { stdio: "ignore" }); } catch { ligado = false; }
+  const log = existsSync(LOG) ? readFileSync(LOG, "utf8").trim().split("\n").slice(-15) : [];
+  return { ligado, log, ultima: existsSync(LOG) ? statSync(LOG).mtimeMs : 0 };
+}
+
+export function agendador(ligar) {
   const plist = join(homedir(), "Library", "LaunchAgents", `${nome}.plist`);
   const dominio = `gui/${process.getuid()}`;
   try { execFileSync("launchctl", ["bootout", `${dominio}/${nome}`], { stdio: "ignore" }); } catch {}
   if (!ligar) { rmSync(plist, { force: true }); return "Agendador desligado."; }
   const xml = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const log = xml(caminho("instagram", "agendador.log"));
+  const log = xml(LOG);
   mkdirSync(dirname(plist), { recursive: true });
   mkdirSync(caminho("instagram"), { recursive: true });
   writeFileSync(plist, `<?xml version="1.0" encoding="UTF-8"?>

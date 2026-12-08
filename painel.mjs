@@ -1,22 +1,31 @@
 // Painel local do Instagram. Uso: node painel.mjs  (abre no navegador; só este Mac acessa)
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { posts } from "./posts.mjs";
 import { projetos } from "./projetos.mjs";
-import { alterar, gerar, imagens, legendaDe, lerFila, modoTeste, publicar, subirImagens } from "./fila.mjs";
+import { agendador, alterar, comentarios, diasDoToken, gerar, imagens, legendaDe, lerFila, metricas, modoTeste, publicar, publicarStory, responderComentario, situacaoAgendador, subirImagens, temStory } from "./fila.mjs";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const PORTA = +process.env.PORTA || 4545;
 const ENDERECO = `127.0.0.1:${PORTA}`;
 
+const BLOCOS = [
+  { nome: "Link na bio", texto: "📖 Texto completo no blog: link na bio." },
+  { nome: "Chamada para contato", texto: "Quer algo assim no seu negócio? Chame a gente no direct." },
+  { nome: "Pergunta", texto: "E você, como resolve isso hoje? Conta nos comentários." },
+  { nome: "Hashtags", texto: "#dmcntech #tecnologia" },
+];
+
 const lista = () => {
   const fila = lerFila().posts;
-  return posts.map(p => ({
+  // do mais antigo para o mais novo (posts.mjs vai do mais novo para o mais antigo)
+  return [...posts].reverse().sort((a, b) => a.data.localeCompare(b.data)).map(p => ({
+    data: p.data,
     slug: p.slug, titulo: p.titulo, projeto: projetos.find(x => x.slug === p.projeto).nome,
-    imagens: imagens(p.slug), legenda: legendaDe(p.slug),
+    imagens: imagens(p.slug), story: temStory(p.slug), legenda: legendaDe(p.slug), publicadoEm: fila[p.slug]?.publicadoEm || 0,
     status: fila[p.slug]?.status || "", quando: fila[p.slug]?.quando || "", link: fila[p.slug]?.link || "", erro: fila[p.slug]?.erro || "",
   }));
 };
@@ -44,7 +53,21 @@ function calendario(inicio, hora) {
   return `${ordem.length} posts colocados na fila.`;
 }
 
+// ações que não pertencem a um post
+const GERAIS = ["calendario", "agendador", "blocos", "responder"];
+
 const acoes = {
+  agendador: ({ ligar }) => agendador(!!ligar),
+  blocos({ blocos }) {
+    if (!Array.isArray(blocos) || blocos.some(b => !b?.nome || !b?.texto)) throw new Error("Todo bloco precisa de nome e texto.");
+    alterar(f => f.blocos = blocos.map(b => ({ nome: String(b.nome), texto: String(b.texto) })));
+    return "Blocos salvos.";
+  },
+  responder({ id, texto }) {
+    if (!/^\d+$/.test(id) || !texto?.trim()) throw new Error("Escreva a resposta.");
+    return responderComentario(id, texto.trim());
+  },
+  story: ({ slug }) => publicarStory(slug),
   gerar: ({ slug }) => { gerar(slug); return "Imagens geradas."; },
   async agendar({ slug, quando, legenda }) {
     if (!dataValida(quando)) throw new Error("Escolha o dia e a hora.");
@@ -77,8 +100,18 @@ createServer(async (req, res) => {
   const url = new URL(req.url, `http://${ENDERECO}`);
   try {
     if (req.method === "GET" && url.pathname === "/") return responder(res, 200, readFileSync(join(RAIZ, "painel.tmpl")), "text/html");
-    if (req.method === "GET" && url.pathname === "/api/posts") return responder(res, 200, { teste: modoTeste(), posts: lista() });
-    const img = url.pathname.match(/^\/img\/([a-z0-9-]+)\/(\d\d\.jpg)$/);
+    if (req.method === "GET" && url.pathname === "/api/posts") return responder(res, 200, { teste: modoTeste(), dias: diasDoToken(), blocos: lerFila().blocos ?? BLOCOS, posts: lista() });
+    if (req.method === "GET" && url.pathname === "/api/agendador") return responder(res, 200, situacaoAgendador());
+    if (req.method === "GET" && url.pathname === "/api/metricas") return responder(res, 200, { itens: modoTeste() ? [] : await metricas() });
+    if (req.method === "GET" && url.pathname === "/api/comentarios") return responder(res, 200, { itens: modoTeste() ? [] : await comentarios() });
+    const zip = url.pathname.match(/^\/zip\/([a-z0-9-]+)$/)?.[1];
+    if (req.method === "GET" && posts.some(p => p.slug === zip) && imagens(zip).length) {
+      const nomes = [...imagens(zip), "story.jpg", "legenda.txt"].map(n => join(RAIZ, "instagram", zip, n)).filter(existsSync);
+      const dados = execFileSync("zip", ["-q", "-j", "-", ...nomes], { maxBuffer: 100e6 });
+      res.writeHead(200, { "content-type": "application/zip", "content-disposition": `attachment; filename="${zip}.zip"` });
+      return res.end(dados);
+    }
+    const img = url.pathname.match(/^\/img\/([a-z0-9-]+)\/(\d\d\.jpg|story\.jpg)$/);
     if (req.method === "GET" && img) {
       res.writeHead(200, { "content-type": "image/jpeg", "cache-control": "no-store" });
       return res.end(readFileSync(join(RAIZ, "instagram", img[1], img[2])));
@@ -88,7 +121,7 @@ createServer(async (req, res) => {
     let texto = "";
     for await (const parte of req) if ((texto += parte).length > 20_000) throw new Error("Pedido grande demais.");
     const dados = JSON.parse(texto || "{}");
-    if (acao !== "calendario" && !posts.some(p => p.slug === dados.slug)) throw new Error("Post desconhecido.");
+    if (!GERAIS.includes(acao) && !posts.some(p => p.slug === dados.slug)) throw new Error("Post desconhecido.");
     responder(res, 200, { ok: await acoes[acao](dados) });
   } catch (e) {
     responder(res, 400, { erro: e.message });

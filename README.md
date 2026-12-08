@@ -22,14 +22,28 @@ Não edite à mão `projetos/<slug>/index.html`, `blog/index.html`, `blog/<slug>
 ## Post no Instagram
 `node insta.mjs <slug>` (ou `todos`) cria em `instagram/<slug>/` o carrossel 1080x1350 e a `legenda.txt`, a partir do `corpo.html`. Confira as imagens antes de subir. Precisa do Google Chrome. A pasta `instagram/` fica fora do git.
 
-## Painel do Instagram (só neste Mac)
-`node painel.mjs` abre o painel: ver o carrossel, editar a legenda, montar a fila e publicar. Sem token, fica em modo de teste.
+## Painel de gestão do Instagram
+Gerencia os posts do @dmcntech a partir dos textos do blog. Roda neste Mac: abra o app **Painel DMCN** (ou `node painel.mjs`); fica em http://127.0.0.1:4545. O app é criado com `node app.mjs`, fica no Dock e fecha o painel com Cmd+Q.
 
-Ligar o Instagram (uma vez; os nomes dos menus da Meta podem mudar):
+| Aba | O que faz |
+| --- | --- |
+| Posts | Prévia como no celular, legenda com contador, fila com data, publicar agora, story 9:16, copiar legenda e baixar .zip |
+| Calendário | O mês com os posts e os buracos de segunda, quarta e sexta |
+| Grade | Como o perfil vai ficar |
+| Métricas | Alcance, curtidas, comentários, salvos e envios, por post e por projeto |
+| Comentários | Ler e responder |
+| Blocos | Trechos prontos para a legenda |
+| Agendador | Ligar, desligar e ver o registro |
+
+Todo post novo do blog ganha o carrossel, o story e a legenda quando você roda `node build.mjs`; feche e abra o app para vê-lo. A lista vai do post mais antigo para o mais novo.
+
+Sem token, fica em modo de teste: dá para montar tudo, nada é enviado. Falhas na publicação automática e token perto de vencer geram notificação no Mac. A publicação automática só acontece com o Mac ligado.
+
+### Ligar o Instagram (uma vez; os menus da Meta podem mudar)
 1. Deixe o @dmcntech como conta profissional.
 2. Em developers.facebook.com, crie um app com o produto Instagram, "API com login do Instagram".
-3. Adicione a conta @dmcntech ao app e gere o token de acesso.
+3. Adicione a conta @dmcntech ao app e gere o token com as permissões `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights` e `instagram_business_manage_comments`.
 4. Crie o arquivo `.env` na raiz com `IG_TOKEN=...` (fica fora do git; não envie o token a ninguém).
-5. Publique um post pelo painel para testar. Depois, `node fila.mjs agendar` liga o agendador (`desagendar` desliga). Log em `instagram/agendador.log`.
+5. Publique um post pelo painel para testar. Depois ligue o agendador pela aba (ou `node fila.mjs agendar`). Registro em `instagram/agendador.log`.
 
 Ao colocar na fila ou publicar, as imagens vão para `ig/<slug>/` e o painel faz commit e push só dessa pasta.
