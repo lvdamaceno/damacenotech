@@ -301,3 +301,6 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 .brinquedo[data-sorteio] input { width: min(100%, 420px); }
 .brinquedo[data-sorteio] label { display: block; }
 .brinquedo[data-sorteio] output { display: block; margin-top: 14px; }
+/* o e-mail é longo: cabe numa linha no celular */
+.botao[href^="mailto:"] { max-width: 100%; font-size: .85rem; padding-inline: 14px; overflow-wrap: anywhere; }
+.botao[href^="mailto:"] svg { margin-right: 6px; }
