@@ -1,6 +1,20 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "biblioteca-marcar",
+    projeto: "biblioteca",
+    data: "2026-12-08",
+    titulo: "Marcar um livro sem abrir o JSON",
+    frase: "Status, diário e metas agora são gravados pelo próprio site.",
+  },
+  {
+    slug: "cuco-ia",
+    projeto: "cuco",
+    data: "2026-12-08",
+    titulo: "A legenda travou? Peça um rascunho",
+    frase: "Como criar posts com a ajuda de uma IA sem soar como um robô.",
+  },
+  {
     slug: "cuco",
     projeto: "cuco",
     data: "2026-12-08",

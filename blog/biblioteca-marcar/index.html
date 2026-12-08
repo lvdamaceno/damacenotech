@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Marcar um livro sem abrir o JSON · DMCN Tech</title>
+  <meta name="description" content="Status, diário e metas agora são gravados pelo próprio site.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/biblioteca-marcar/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/biblioteca-marcar/">
+  <meta property="og:title" content="Marcar um livro sem abrir o JSON · DMCN Tech">
+  <meta property="og:description" content="Status, diário e metas agora são gravados pelo próprio site.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=503d639f">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Biblioteca · 8 de dezembro de 2026</small>
+        <h1>Marcar um livro sem abrir o JSON</h1>
+      </header>
+      <article class="texto">
+<p>Terminar um livro e ainda ter que abrir um arquivo, achar o número e conferir a vírgula tira um pouco do brilho da vitória.</p>
+<h2>Agora dá para marcar na tela</h2>
+<p>A Biblioteca passou a gravar pelo próprio site. No cartão do livro, escolha em <strong>Marcar como</strong>: Pendente, Lendo, Lido ou Reler.</p>
+<figure class="fone">
+  <img src="../../img/biblioteca-marcar-celular.webp" alt="Cartão de um livro com o seletor Marcar como" width="780" height="1688" loading="lazy">
+  <figcaption>Leituras de exemplo.</figcaption>
+</figure>
+<h2>Diário e metas também</h2>
+<p>O diário ganhou um formulário, e as metas são ajustadas em <strong>Minha jornada</strong>. Ao marcar Lendo ou Lido, a data de início ou conclusão é preenchida, se estiver vazia.</p>
+<figure>
+  <img src="../../img/biblioteca-marcar-diario.webp" alt="Formulário Escrever no diário" width="2240" height="1400" loading="lazy">
+  <figcaption>Sem chave nem vírgula para esquecer.</figcaption>
+</figure>
+<h2>Uma configuração por aparelho</h2>
+<ul>
+<li>crie no GitHub um token limitado ao repositório da sua biblioteca;</li>
+<li>dê só a permissão de leitura e escrita em <em>Contents</em>;</li>
+<li>cole na página Hábito, em Acesso ao GitHub.</li>
+</ul>
+<p>O passo a passo está no <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual#readme" target="_blank" rel="noopener">guia do projeto</a>.</p>
+<h2>Por trás da tela</h2>
+<p>Nada de banco de dados: o site altera os mesmos arquivos pela API do GitHub, e cada gravação vira um <em>commit</em>. Outros aparelhos veem a mudança depois que a página é republicada.</p>
+<h2>O JSON continua lá</h2>
+<p>Sem token, o caminho antigo funciona como antes: editar o arquivo no GitHub. O catálogo e as etapas ainda são mudados só por ele.</p>
+<h2>Cuidado com a chave</h2>
+<p>O token fica guardado no navegador. Não use em aparelho de outra pessoa, e lembre que, em repositório público, tudo o que você salvar também é público.</p>
+      </article>
+      <p class="outro"><a href="../../projetos/biblioteca/">Conhecer a Biblioteca</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 DMCN Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=129aa654"></script>
+</body>
+</html>
