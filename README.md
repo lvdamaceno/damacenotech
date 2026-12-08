@@ -20,4 +20,4 @@ Não edite à mão `projetos/<slug>/index.html`, `blog/index.html`, `blog/<slug>
 - Contato (WhatsApp, Instagram e e-mail): seção `#contato` em `index.html`.
 
 ## Instagram
-O painel e o gerador de carrossel ficam num repositório privado, na pasta `../painel`.
+O Cuco (agendador de posts) e o gerador de carrossel ficam num repositório privado, na pasta `../cuco`.
