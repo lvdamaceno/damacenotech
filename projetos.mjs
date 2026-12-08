@@ -47,14 +47,13 @@ export const projetos = [
     slug: "biblioteca",
     logo: "img/biblioteca.svg",
     cor: "#173b33",
-    nome: "Biblioteca",
-    artigo: "a",               // "Conhecer a ..." (sem isto, "o")
-    titulo: "Biblioteca: 65 livros, uma ordem para ler.",
+    nome: "Marginália",
+    titulo: "Marginália: 65 livros, uma ordem para ler.",
     frase: "65 livros em ordem, com metas, diário e mapa das ideias.",
     para: "Pessoas",
     situacao: "No ar",
     imagem: "img/biblioteca-painel.webp",
-    alt: "Página inicial da Biblioteca Jornada Intelectual",
+    alt: "Página inicial do Marginália",
     destaque: true,
   },
   {

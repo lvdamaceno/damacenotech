@@ -75,7 +75,7 @@ export const posts = [
     projeto: "biblioteca",
     data: "2026-12-08",
     titulo: "De Homero a 2018, num mapa só",
-    frase: "Linha do tempo, mapa dos temas e outras novidades da Biblioteca.",
+    frase: "Linha do tempo, mapa dos temas e outras novidades do Marginália.",
   },
   {
     slug: "dado-da-fome-decidir",

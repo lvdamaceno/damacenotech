@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="14" fill="#173b33"/>
-<g transform="translate(8 8) scale(1.5)" fill="none" stroke="#e3b778" stroke-linecap="round" stroke-linejoin="round">
-<path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke-width="1.7"/>
-<path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke-width="1.4"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d49a"/><stop offset="1" stop-color="#d79a4a"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="#173b33"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)"><path d="M132 74H380Q404 74 404 98V430Q404 452 386 440L256 354L126 440Q108 452 108 430V98Q108 74 132 74Z" fill="url(#o)"/><path d="M174 270V158L256 232L338 158V270" fill="none" stroke="#12312a" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
