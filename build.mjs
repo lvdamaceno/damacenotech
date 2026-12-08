@@ -178,9 +178,11 @@ ${caminhos.map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
 console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${posts.length} posts`);
 
 // post sem carrossel ganha o do Instagram (aparece no painel; nada é publicado)
-for (const x of posts.filter(x => !existsSync(`instagram/${x.slug}/sistema/01.jpg`))) {
+// o gerador fica no repositório privado do painel, na pasta ao lado
+const painel = "../painel";
+for (const x of existsSync(`${painel}/insta.mjs`) ? posts.filter(x => !existsSync(`${painel}/instagram/${x.slug}/sistema/01.jpg`)) : []) {
   try {
-    execFileSync(process.execPath, ["insta.mjs", x.slug], { stdio: "inherit", timeout: 180e3 });
+    execFileSync(process.execPath, [`${painel}/insta.mjs`, x.slug], { stdio: "inherit", timeout: 180e3 });
   } catch {
     console.warn(`${x.slug}: não gerei o Instagram. Gere pelo painel (precisa do Google Chrome).`);
   }
