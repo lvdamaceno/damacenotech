@@ -24,11 +24,14 @@ const iniciar = [
 ].join("\n");
 const esperar = `for i in $(seq 300); do curl -s -m 2 -o /dev/null http://127.0.0.1:${PORTA}/ && exit 0; sleep 0.2; done; tail -5 ${sh(join(RAIZ, "instagram/painel.log"))}; exit 1`;
 
+// janela própria (modo de aplicativo do Chrome); sem Chrome, o navegador padrão
+const janela = `if [ -d "/Applications/Google Chrome.app" ]; then open -na "Google Chrome" --args --app=http://127.0.0.1:${PORTA}; else open http://127.0.0.1:${PORTA}; fi`;
+
 const script = `on abrir()
 	try
 		do shell script ${as(iniciar)}
 		do shell script ${as(esperar)}
-		open location "http://127.0.0.1:${PORTA}"
+		do shell script ${as(janela)}
 	on error motivo
 		display alert "O painel não abriu" message motivo
 	end try

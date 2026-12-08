@@ -23,7 +23,7 @@ Não edite à mão `projetos/<slug>/index.html`, `blog/index.html`, `blog/<slug>
 `node insta.mjs <slug>` (ou `todos`) cria em `instagram/<slug>/` o carrossel 1080x1350 e a `legenda.txt`, a partir do `corpo.html`. Confira as imagens antes de subir. Precisa do Google Chrome. A pasta `instagram/` fica fora do git.
 
 ## Painel de gestão do Instagram
-Gerencia os posts do @dmcntech a partir dos textos do blog. Roda neste Mac: abra o app **Painel DMCN** (ou `node painel.mjs`); fica em http://127.0.0.1:4545. O app é criado com `node app.mjs`, fica no Dock e fecha o painel com Cmd+Q.
+Gerencia os posts do @dmcntech a partir dos textos do blog. Roda neste Mac: abra o app **Painel DMCN** (ou `node painel.mjs`); abre numa janela própria do Chrome, em http://127.0.0.1:4545. O app é criado com `node app.mjs`, fica no Dock e fecha o painel com Cmd+Q.
 
 | Aba | O que faz |
 | --- | --- |
