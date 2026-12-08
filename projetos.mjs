@@ -3,6 +3,7 @@
 export const projetos = [
   {
     slug: "nostos",
+    principal: true,           // cartão grande na vitrine; sem isto, vai para "Também criamos"
     logo: "img/nostos.png",
     cor: "#255a84",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Nostos",
@@ -16,6 +17,7 @@ export const projetos = [
   },
   {
     slug: "senzu-nutri",
+    principal: true,
     logo: "img/senzu.svg",
     cor: "#1f7a5a",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Senzu Nutri",
@@ -42,6 +44,7 @@ export const projetos = [
   },
   {
     slug: "junto",
+    principal: true,
     logo: "img/junto.svg",
     cor: "#6d4aff",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Juntô",

@@ -34,6 +34,17 @@ preencher("destaques", [
   `</figcaption>`,
 ]);
 
+const cartaoProjeto = p => [
+  `<a class="cartao" href="projetos/${p.slug}/" data-para="${p.para}">`,
+  `  <span class="quadro"><img src="${p.imagem}" alt="" width="1440" height="900" loading="lazy"></span>`,
+  `  <span class="info">`,
+  `    <small>${p.para} · ${esc(p.situacao)}</small>`,
+  `    <h3>${esc(p.nome)}</h3>`,
+  `    <p>${esc(p.frase)}</p>`,
+  `    <b>Ver projeto <i aria-hidden="true">→</i></b>`,
+  `  </span>`,
+  `</a>`,
+];
 const usados = PARA.filter(c => projetos.some(p => p.para === c));
 preencher("vitrine", [
   `<div class="filtros" role="group" aria-label="Filtrar projetos" hidden>`,
@@ -41,17 +52,13 @@ preencher("vitrine", [
   ...usados.map(c => `  <button type="button" aria-pressed="false" data-para="${c}">${c}</button>`),
   `</div>`,
   `<div class="vitrine">`,
-  ...projetos.flatMap(p => [
-    `  <a class="cartao" href="projetos/${p.slug}/" data-para="${p.para}">`,
-    `    <span class="quadro"><img src="${p.imagem}" alt="" width="1440" height="900" loading="lazy"></span>`,
-    `    <span class="info">`,
-    `      <small>${p.para} · ${esc(p.situacao)}</small>`,
-    `      <h3>${esc(p.nome)}</h3>`,
-    `      <p>${esc(p.frase)}</p>`,
-    `      <b>Ver projeto <i aria-hidden="true">→</i></b>`,
-    `    </span>`,
-    `  </a>`,
-  ]),
+  ...projetos.filter(p => p.principal).flatMap(cartaoProjeto).map(l => `  ${l}`),
+  `</div>`,
+  `<div class="tambem">`,
+  `  <h3>Também criamos</h3>`,
+  `  <div class="grade">`,
+  ...projetos.filter(p => !p.principal).flatMap(cartaoProjeto).map(l => `    ${l}`),
+  `  </div>`,
   `</div>`,
 ]);
 const cartaoPost = (x, base, raiz = "", comData = true) => [

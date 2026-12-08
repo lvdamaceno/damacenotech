@@ -166,7 +166,7 @@ footer { padding-bottom: 90px; }
 /* vitrine de projetos */
 .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
 .filtros[hidden] { display: none; }
-.vitrine .cartao[hidden] { display: none; }
+.vitrine .cartao[hidden], .grade .cartao[hidden] { display: none; }
 .filtros button { font: inherit; font-size: .95rem; color: var(--suave); background: none; border: 1px solid var(--borda); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: var(--fundo); font-weight: 600; }
 /* sem caixas: tela grande de um lado, texto do outro, alternando */
@@ -186,12 +186,25 @@ footer { padding-bottom: 90px; }
 .cartao:hover i { translate: 6px 0; }
 @media (min-width: 821px) {
   .vitrine { gap: 96px; }
-  .cartao { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; text-align: left; }
-  .info p { margin-inline: 0; }
-  .cartao:nth-child(even of :not([hidden])) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .cartao:nth-child(even of :not([hidden])) .quadro { order: 2; }
-  .cartao:nth-child(even of :not([hidden])) .info { text-align: right; }
-  .cartao:nth-child(even of :not([hidden])) .info p { margin-left: auto; }
+  .vitrine .cartao { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; text-align: left; }
+  .vitrine .info p { margin-inline: 0; }
+  .vitrine .cartao:nth-child(even of :not([hidden])) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .vitrine .cartao:nth-child(even of :not([hidden])) .quadro { order: 2; }
+  .vitrine .cartao:nth-child(even of :not([hidden])) .info { text-align: right; }
+  .vitrine .cartao:nth-child(even of :not([hidden])) .info p { margin-left: auto; }
+}
+/* demais projetos: cartões pequenos, para a lista crescer sem alongar a página */
+.tambem { margin-top: 72px; }
+.tambem > h3 { margin-bottom: 24px; text-align: center; font-size: 1.4rem; }
+.grade { display: grid; gap: 24px; }
+.grade .cartao { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; text-align: left; }
+.grade .info small { font-size: .68rem; letter-spacing: .08em; }
+.grade .info h3 { font-size: 1.2rem; margin-block: 4px; }
+.grade .info p { margin: 0; font-size: .95rem; text-wrap: pretty; }
+.grade .info b { margin-top: 8px; font-size: .95rem; }
+@media (min-width: 821px) {
+  .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .grade .cartao { grid-template-columns: minmax(0, 1fr); align-content: start; }
 }
 .outro { text-align: center; margin-top: 32px; color: var(--suave); }
 .outro a { color: var(--cor); text-decoration: underline; }

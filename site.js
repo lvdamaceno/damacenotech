@@ -53,6 +53,9 @@ if (filtros) {
     const { para, projeto } = escolhido.dataset;
     document.querySelectorAll(".cartao").forEach(c => c.hidden = !!para && c.dataset.para !== para);
     document.querySelectorAll(".posts .bloco").forEach(c => c.hidden = !!projeto && c.dataset.projeto !== projeto);
+    // o título "Também criamos" some se o filtro não deixar nada embaixo dele
+    const tambem = document.querySelector(".tambem");
+    if (tambem) tambem.hidden = !tambem.querySelector(".cartao:not([hidden])");
     // no blog, some também a data que ficou sem nenhum post
     document.querySelectorAll(".posts h2").forEach(h => {
       let item = h.nextElementSibling;
