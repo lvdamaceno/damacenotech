@@ -76,7 +76,7 @@ export const projetos = [
     nome: "Biblioteca",
     artigo: "a",               // "Conhecer a ..." (sem isto, "o")
     titulo: "Biblioteca: 65 livros, uma ordem para ler.",
-    frase: "Uma jornada de leitura em 10 etapas, com busca e progresso.",
+    frase: "65 livros em ordem, com metas, diário e mapa das ideias.",
     para: "Pessoas",
     situacao: "No ar",
     imagem: "img/biblioteca-painel.webp",
