@@ -1,6 +1,13 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "ferrolho-app",
+    projeto: "ferrolho",
+    data: "2026-12-09",
+    titulo: "O Ferrolho agora abre com duplo clique",
+    frase: "App para Mac, Windows e Linux, sem precisar do terminal.",
+  },
+  {
     slug: "ferrolho-tecnico",
     projeto: "ferrolho",
     data: "2026-12-09",
