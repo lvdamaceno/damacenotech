@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Por dentro do Ferrolho: Go, Argon2id e um servidor só seu · DMCN Tech</title>
+  <meta name="description" content="A cifra, o servidor local e os limites que o projeto assume.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/ferrolho-tecnico/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/ferrolho-tecnico/">
+  <meta property="og:title" content="Por dentro do Ferrolho: Go, Argon2id e um servidor só seu · DMCN Tech">
+  <meta property="og:description" content="A cifra, o servidor local e os limites que o projeto assume.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=503d639f">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Ferrolho · 9 de dezembro de 2026</small>
+        <h1>Por dentro do Ferrolho: Go, Argon2id e um servidor só seu</h1>
+      </header>
+      <article class="texto">
+<p>O Ferrolho é um único programa escrito em Go, sem dependências para rodar. A interface é uma página servida só para o seu computador.</p>
+<dl class="pilha-tec">
+  <div><dt>Linguagem</dt><dd>Go, num único binário</dd></div>
+  <div><dt>Cifra</dt><dd>Argon2id e XChaCha20-Poly1305</dd></div>
+  <div><dt>Interface</dt><dd>Página local em 127.0.0.1, em português e inglês</dd></div>
+  <div><dt>Dados</dt><dd>Um arquivo criptografado em ~/.ferrolho</dd></div>
+</dl>
+<h2>Da senha à chave</h2>
+<p>A senha mestra passa pelo Argon2id e vira a chave que protege uma chave de dados aleatória. É essa chave de dados que cifra o conteúdo, e qualquer adulteração do arquivo é detectada. Até os nomes de projetos e variáveis ficam cifrados.</p>
+<h2>Local não é sinônimo de seguro</h2>
+<p>Qualquer site aberto no navegador pode tentar falar com um endereço do seu computador. Por isso o servidor só escuta em 127.0.0.1, confere a origem dos pedidos, usa cookie HttpOnly e SameSite=Strict e não carrega nada de fora.</p>
+<h2>Travar sozinho</h2>
+<p>O cofre trava depois de 10 minutos parado, quando a tela bloqueia e quando o computador dorme. Mostrar ou copiar um valor pede a senha de novo, ou o Touch ID no Mac.</p>
+<h2>Segundo fator e recuperação</h2>
+<p>Dá para exigir um arquivo-chave além da senha. Também dá para criar uma chave de recuperação dividida entre pessoas: só juntando algumas partes o cofre abre.</p>
+<h2>Os limites</h2>
+<p>O Ferrolho não protege de um computador já comprometido, nem de uma senha mestra fraca, e o app do Mac ainda não é assinado. Está tudo em SECURITY.md, no repositório.</p>
+<h2>Testado com mocks</h2>
+<p>Os conectores de hospedagem foram testados com simulações, não com contas reais. Quem usar e encontrar um problema pode abrir uma issue.</p>
+      </article>
+      <p class="outro"><a href="../../projetos/ferrolho/">Conhecer o Ferrolho</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 DMCN Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=129aa654"></script>
+</body>
+</html>

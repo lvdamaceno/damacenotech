@@ -1,0 +1,19 @@
+<p>O Ferrolho é um único programa escrito em Go, sem dependências para rodar. A interface é uma página servida só para o seu computador.</p>
+<dl class="pilha-tec">
+  <div><dt>Linguagem</dt><dd>Go, num único binário</dd></div>
+  <div><dt>Cifra</dt><dd>Argon2id e XChaCha20-Poly1305</dd></div>
+  <div><dt>Interface</dt><dd>Página local em 127.0.0.1, em português e inglês</dd></div>
+  <div><dt>Dados</dt><dd>Um arquivo criptografado em ~/.ferrolho</dd></div>
+</dl>
+<h2>Da senha à chave</h2>
+<p>A senha mestra passa pelo Argon2id e vira a chave que protege uma chave de dados aleatória. É essa chave de dados que cifra o conteúdo, e qualquer adulteração do arquivo é detectada. Até os nomes de projetos e variáveis ficam cifrados.</p>
+<h2>Local não é sinônimo de seguro</h2>
+<p>Qualquer site aberto no navegador pode tentar falar com um endereço do seu computador. Por isso o servidor só escuta em 127.0.0.1, confere a origem dos pedidos, usa cookie HttpOnly e SameSite=Strict e não carrega nada de fora.</p>
+<h2>Travar sozinho</h2>
+<p>O cofre trava depois de 10 minutos parado, quando a tela bloqueia e quando o computador dorme. Mostrar ou copiar um valor pede a senha de novo, ou o Touch ID no Mac.</p>
+<h2>Segundo fator e recuperação</h2>
+<p>Dá para exigir um arquivo-chave além da senha. Também dá para criar uma chave de recuperação dividida entre pessoas: só juntando algumas partes o cofre abre.</p>
+<h2>Os limites</h2>
+<p>O Ferrolho não protege de um computador já comprometido, nem de uma senha mestra fraca, e o app do Mac ainda não é assinado. Está tudo em SECURITY.md, no repositório.</p>
+<h2>Testado com mocks</h2>
+<p>Os conectores de hospedagem foram testados com simulações, não com contas reais. Quem usar e encontrar um problema pode abrir uma issue.</p>

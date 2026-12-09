@@ -1,0 +1,23 @@
+<p>O sistema tem três serviços, cada um com produção e teste. Dá uns vinte lugares para uma chave ficar desatualizada.</p>
+<h2>Do painel da hospedagem para o cofre</h2>
+<p>No Ferrolho, você cadastra a chave de API do Render e importa tudo de uma vez. A organização espelha a do Render: workspace, projeto e serviço. Importar de novo só atualiza, sem duplicar, e nada muda no Render.</p>
+<figure>
+  <img src="../../img/ferrolho-variaveis.webp" alt="Variáveis de um ambiente de exemplo, com valores ocultos" width="1179" height="737" loading="lazy">
+  <figcaption>Um serviço inventado: os valores ficam ocultos até você pedir.</figcaption>
+</figure>
+<h2>Compare antes de enviar</h2>
+<p>Três ações por ambiente:</p>
+<ul>
+<li><strong>Ver diferenças:</strong> mostra só os nomes que mudaram;</li>
+<li><strong>Atualizar da hospedagem:</strong> traz os valores para o cofre;</li>
+<li><strong>Enviar à hospedagem:</strong> manda os do cofre.</li>
+</ul>
+<p>Atenção: no Render, enviar substitui todas as variáveis do serviço. O Ferrolho mostra o destino e a diferença e pede confirmação antes.</p>
+<h2>Outras hospedagens</h2>
+<p>Além do Render, há conectores para Vercel, Netlify, Heroku, Railway, DigitalOcean, Cloudflare Pages, Fly.io e GitHub Actions. Fly.io e GitHub Actions só recebem: elas nunca devolvem os valores.</p>
+<figure>
+  <img src="../../img/ferrolho-conectores.webp" alt="Lista de conectores de hospedagem, uns ativados e outros não" width="1179" height="737" loading="lazy">
+  <figcaption>Você liga só os que usa.</figcaption>
+</figure>
+<h2>O que não conecta</h2>
+<p>Conector desligado nunca faz conexão. Os tokens ficam dentro do cofre criptografado, e a única conversa com a internet é com a hospedagem que você escolheu.</p>
