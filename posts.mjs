@@ -148,25 +148,11 @@ export const posts = [
     frase: "Linha do tempo, mapa dos temas e outras novidades do Marginália.",
   },
   {
-    slug: "dado-da-fome-decidir",
-    projeto: "dado-da-fome",
-    data: "2026-12-08",
-    titulo: "“Tanto faz”: anatomia de um jantar que não sai",
-    frase: "Cinco regras para decidir o que comer antes que a fome decida por você.",
-  },
-  {
     slug: "biblioteca-pilha",
     projeto: "biblioteca",
     data: "2026-12-08",
     titulo: "Quanto tempo leva para vencer a pilha de livros?",
     frase: "Uma calculadora honesta para quem compra mais rápido do que lê.",
-  },
-  {
-    slug: "dado-da-fome",
-    projeto: "dado-da-fome",
-    data: "2026-12-08",
-    titulo: "O que vamos comer? O dado responde",
-    frase: "Um sorteio para encerrar a reunião mais longa do dia.",
   },
   {
     slug: "biblioteca",
@@ -176,25 +162,11 @@ export const posts = [
     frase: "65 livros em 10 etapas, para não travar na escolha do próximo.",
   },
   {
-    slug: "dado-da-fome-lados",
-    projeto: "dado-da-fome",
-    data: "2026-12-08",
-    titulo: "De moeda a poliedro de 100 lados",
-    frase: "Tudo o que o dado vira quando você muda a lista de opções.",
-  },
-  {
     slug: "biblioteca-progresso",
     projeto: "biblioteca",
     data: "2026-12-08",
     titulo: "Como fazer a sua própria biblioteca",
     frase: "Copie, troque os livros e marque as leituras sem criar conta.",
-  },
-  {
-    slug: "dado-da-fome-tecnico",
-    projeto: "dado-da-fome",
-    data: "2026-12-08",
-    titulo: "Um dado 3D sem biblioteca 3D",
-    frase: "CSS, um pouco de geometria e um sorteio que acontece antes do giro.",
   },
   {
     slug: "biblioteca-tecnico",
@@ -225,25 +197,11 @@ export const posts = [
     frase: "Sete perguntas para a pessoa chegar com o assunto adiantado.",
   },
   {
-    slug: "bardoria-lombadas",
-    projeto: "bardoria",
-    data: "2026-11-30",
-    titulo: "Por que a estante tem lombadas",
-    frase: "Os bastidores do desenho de um app para ler letra de música.",
-  },
-  {
     slug: "junto-dezembro",
     projeto: "junto",
     data: "2026-11-28",
     titulo: "Diário de um dezembro cheio de boletos",
     frase: "13º, coluna de presentes e o ano inteiro guardado num arquivo.",
-  },
-  {
-    slug: "bardoria-maratona",
-    projeto: "bardoria",
-    data: "2026-11-28",
-    titulo: "Como sobreviver a uma maratona de discografia",
-    frase: "Índice, contagem do que já foi lido e o caminho de volta para aquele verso.",
   },
   {
     slug: "senzu-arrumacao",
@@ -260,13 +218,6 @@ export const posts = [
     frase: "Um grupo de família, uma geladeira em seis vezes e um robô muito paciente.",
   },
   {
-    slug: "bardoria",
-    projeto: "bardoria",
-    data: "2026-11-28",
-    titulo: "Eu cantei errado por anos",
-    frase: "Confissões de quem berrava o refrão sem saber o que estava dizendo.",
-  },
-  {
     slug: "senzu-nutri",
     projeto: "senzu-nutri",
     data: "2026-11-28",
@@ -279,13 +230,6 @@ export const posts = [
     data: "2026-11-28",
     titulo: "Por dentro do Juntô: a viagem de uma mensagem",
     frase: "Flask, SQLite e Telegram: do texto no grupo até a parcela certa.",
-  },
-  {
-    slug: "bardoria-tecnico",
-    projeto: "bardoria",
-    data: "2026-11-28",
-    titulo: "Por dentro do Bardoria: um livro sem servidor",
-    frase: "React, IndexedDB e três problemas: fila de API, edições de disco e paginação.",
   },
   {
     slug: "senzu-tecnico",

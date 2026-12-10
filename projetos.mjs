@@ -82,30 +82,4 @@ export const projetos = [
     alt: "Painel do Nostos com dados de exemplo",
     destaque: true,              // aparece no carrossel da abertura
   },
-  {
-    slug: "dado-da-fome",
-    logo: "img/dado.svg",
-    cor: "#1d1916",
-    nome: "Dado da Fome",
-    titulo: "Dado da Fome: gire e coma.",
-    frase: "Um dado 3D que decide o que comer quando ninguém decide.",
-    para: "Pessoas",
-    situacao: "No ar",
-    imagem: "img/dado-painel.webp",
-    alt: "Dado de 20 faces com tipos de comida",
-    destaque: true,
-  },
-  {
-    slug: "bardoria",
-    logo: "img/bardoria.svg",
-    cor: "#2b1d14",            // fundo do logo, preenche o quadrado no cartão do blog
-    nome: "Bardoria",
-    titulo: "Bardoria: letras para ler como livro.",
-    frase: "As letras de uma banda para ler no celular, sem distrações.",
-    para: "Pessoas",
-    situacao: "Em desenvolvimento",
-    imagem: "img/bardoria-painel.webp",
-    alt: "Leitor do Bardoria com letra de exemplo",
-    destaque: true,
-  },
 ];
