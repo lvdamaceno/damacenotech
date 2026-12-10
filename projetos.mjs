@@ -2,22 +2,21 @@
 // As telas e os textos longos de cada um ficam em projetos/<slug>/corpo.html
 export const projetos = [
   {
-    slug: "nostos",
-    principal: true,           // cartão grande na vitrine; sem isto, vai para "Também criamos"
-    logo: "img/nostos.png",
-    cor: "#255a84",            // fundo do logo, preenche o quadrado no cartão do blog
-    nome: "Nostos",
-    titulo: "Nostos: o cliente volta, a venda anda.",
-    frase: "Retome clientes e acompanhe cada oportunidade até o pedido.",
-    para: "Empresas",            // Empresas, Profissionais ou Pessoas
-    situacao: "No ar",
-    imagem: "img/painel.webp",   // 16:10, usada no cartão e no carrossel
-    alt: "Painel do Nostos com dados de exemplo",
-    destaque: true,              // aparece no carrossel da abertura
+    slug: "ferrolho",
+    logo: "img/ferrolho.svg",
+    cor: "#6d5ae8",
+    nome: "Ferrolho",
+    titulo: "Ferrolho: seus segredos ficam com você.",
+    frase: "Cofre local e open source para senhas e variáveis de ambiente.",
+    para: "Profissionais",
+    situacao: "Open source",
+    imagem: "img/ferrolho-painel.webp",
+    alt: "Tela inicial do Ferrolho com projetos de exemplo",
+    destaque: true,
+    principal: true,
   },
   {
     slug: "senzu-nutri",
-    principal: true,
     logo: "img/senzu.svg",
     cor: "#1f7a5a",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Senzu Nutri",
@@ -28,10 +27,10 @@ export const projetos = [
     imagem: "img/senzu-painel.webp",
     alt: "Resultados de uma avaliação no Senzu Nutri, com dados de exemplo",
     destaque: true,
+    principal: true,
   },
   {
     slug: "junto",
-    principal: true,
     logo: "img/junto.svg",
     cor: "#6d4aff",            // fundo do logo, preenche o quadrado no cartão do blog
     nome: "Juntô",
@@ -42,6 +41,7 @@ export const projetos = [
     imagem: "img/junto-painel.webp",
     alt: "Painel do Juntô com dados de exemplo",
     destaque: true,
+    principal: true,
   },
   {
     slug: "biblioteca",
@@ -70,17 +70,17 @@ export const projetos = [
     destaque: true,
   },
   {
-    slug: "ferrolho",
-    logo: "img/ferrolho.svg",
-    cor: "#6d5ae8",
-    nome: "Ferrolho",
-    titulo: "Ferrolho: seus segredos ficam com você.",
-    frase: "Cofre local e open source para senhas e variáveis de ambiente.",
-    para: "Profissionais",
-    situacao: "Open source",
-    imagem: "img/ferrolho-painel.webp",
-    alt: "Tela inicial do Ferrolho com projetos de exemplo",
-    destaque: true,
+    slug: "nostos",
+    logo: "img/nostos.png",
+    cor: "#255a84",            // fundo do logo, preenche o quadrado no cartão do blog
+    nome: "Nostos",
+    titulo: "Nostos: o cliente volta, a venda anda.",
+    frase: "Retome clientes e acompanhe cada oportunidade até o pedido.",
+    para: "Empresas",            // Empresas, Profissionais ou Pessoas
+    situacao: "No ar",
+    imagem: "img/painel.webp",   // 16:10, usada no cartão e no carrossel
+    alt: "Painel do Nostos com dados de exemplo",
+    destaque: true,              // aparece no carrossel da abertura
   },
   {
     slug: "dado-da-fome",

@@ -1,6 +1,34 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "ferrolho-navegador",
+    projeto: "ferrolho",
+    data: "2026-12-10",
+    titulo: "Receber uma senha de quem não tem o Ferrolho",
+    frase: "Uma página no navegador tranca o segredo, sem instalar nada.",
+  },
+  {
+    slug: "ferrolho-organizar",
+    projeto: "ferrolho",
+    data: "2026-12-10",
+    titulo: "Trinta projetos no cofre, tudo no lugar",
+    frase: "Workspaces para renomear, mover, recolher e um menu só para o resto.",
+  },
+  {
+    slug: "ferrolho-senhas",
+    projeto: "ferrolho",
+    data: "2026-12-10",
+    titulo: "A senha do e-mail não é de nenhum projeto",
+    frase: "Uma aba de senhas com categorias e ícones que não saem da sua máquina.",
+  },
+  {
+    slug: "ferrolho-cofres",
+    projeto: "ferrolho",
+    data: "2026-12-10",
+    titulo: "Vai sair da empresa? Entregue uma cópia, não o cofre",
+    frase: "Cofres separados, backups próprios e a entrega com senha nova.",
+  },
+  {
     slug: "ferrolho-app",
     projeto: "ferrolho",
     data: "2026-12-09",
