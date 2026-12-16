@@ -31,15 +31,15 @@ export const projetos = [
   },
   {
     slug: "junto",
-    logo: "img/junto.svg",
-    cor: "#6d4aff",            // fundo do logo, preenche o quadrado no cartão do blog
-    nome: "Juntô",
-    titulo: "Juntô: conta de casa sem drama.",
+    logo: "img/sumplio.svg",
+    cor: "#153a32",            // fundo do logo, preenche o quadrado no cartão do blog
+    nome: "Sumplio",
+    titulo: "Sumplio: conta de casa sem drama.",
     frase: "Entradas, saídas e quem ainda deve, para quem divide as contas.",
     para: "Pessoas",
     situacao: "Em desenvolvimento",
     imagem: "img/junto-painel.webp",
-    alt: "Painel do Juntô com dados de exemplo",
+    alt: "Painel com dados de exemplo na versão com a marca Juntô",
     destaque: true,
     principal: true,
   },
