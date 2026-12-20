@@ -78,13 +78,6 @@ export const posts = [
     frase: "Organize recados, prazos e listas de tarefas no mesmo lugar em que acompanha as despesas.",
   },
   {
-    slug: "sumplio-novo-nome",
-    projeto: "junto",
-    data: "2026-12-16",
-    titulo: "O Juntô agora é Sumplio",
-    frase: "Conheça o novo nome e as novidades do sistema de finanças compartilhadas.",
-  },
-  {
     slug: "ferrolho-analise",
     projeto: "ferrolho",
     data: "2026-12-15",
