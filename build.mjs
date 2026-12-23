@@ -36,7 +36,7 @@ preencher("destaques", [
 ]);
 
 const cartaoProjeto = p => [
-  `<a class="cartao" href="projetos/${p.slug}/" data-para="${p.para}">`,
+  `<a class="cartao" href="projetos/${p.slug}/">`,
   `  <span class="quadro"><img src="${p.imagem}" alt="" width="1440" height="900" loading="lazy"></span>`,
   `  <span class="info">`,
   `    <small>${p.para} · ${esc(p.situacao)}</small>`,
@@ -46,20 +46,9 @@ const cartaoProjeto = p => [
   `  </span>`,
   `</a>`,
 ];
-const usados = PARA.filter(c => projetos.some(p => p.para === c));
 preencher("vitrine", [
-  `<div class="filtros" role="group" aria-label="Filtrar projetos" hidden>`,
-  `  <button type="button" aria-pressed="true">Todos</button>`,
-  ...usados.map(c => `  <button type="button" aria-pressed="false" data-para="${c}">${c}</button>`),
-  `</div>`,
   `<div class="vitrine">`,
-  ...projetos.filter(p => p.principal).flatMap(cartaoProjeto).map(l => `  ${l}`),
-  `</div>`,
-  `<div class="tambem">`,
-  `  <h3>Também criamos</h3>`,
-  `  <div class="grade">`,
-  ...projetos.filter(p => !p.principal).flatMap(cartaoProjeto).map(l => `    ${l}`),
-  `  </div>`,
+  ...projetos.flatMap(cartaoProjeto).map(l => `  ${l}`),
   `</div>`,
 ]);
 const cartaoPost = (x, base, raiz = "", comData = true) => [
@@ -72,8 +61,9 @@ const cartaoPost = (x, base, raiz = "", comData = true) => [
   `  </span>`,
   `</a>`,
 ];
-// na home, só os 3 primeiros de posts.mjs
-preencher("blog", [`<div class="posts">`, ...posts.slice(0, 3).flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
+// na home, os 2 primeiros de cada projeto em posts.mjs
+const naHome = projetos.flatMap(p => posts.filter(x => x.projeto === p.slug).slice(0, 2));
+preencher("blog", [`<div class="posts">`, ...naHome.flatMap(x => cartaoPost(x, "blog/")).map(l => `  ${l}`), `</div>`]);
 // ?v= muda junto com o conteúdo do arquivo, para o navegador não usar a cópia antiga
 const versao = arquivo => `${arquivo}?v=${createHash("sha256").update(readFileSync(arquivo)).digest("hex").slice(0, 8)}`;
 const css = versao("style.css"), js = versao("site.js");

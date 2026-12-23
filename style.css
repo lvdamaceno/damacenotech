@@ -51,7 +51,7 @@ h1 span { background: linear-gradient(90deg, var(--cor), #f0abfc); background-cl
 .janela img { width: 100%; border-radius: 10px; }
 .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; }
 .trilho::-webkit-scrollbar { display: none; }
-.trilho img { flex: 0 0 100%; min-width: 0; height: auto; align-self: flex-start; scroll-snap-align: start; }
+.trilho img { flex: 0 0 100%; min-width: 0; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; scroll-snap-align: start; }
 .carrossel figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 8px; }
 .carrossel button { font: inherit; font-size: .85rem; color: var(--suave); background: none; border: 1px solid transparent; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
 .carrossel button[aria-current="true"] { color: inherit; border-color: var(--borda); background: rgb(167 139 250 / .18); }
@@ -166,7 +166,6 @@ footer { padding-bottom: 90px; }
 /* vitrine de projetos */
 .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
 .filtros[hidden] { display: none; }
-.vitrine .cartao[hidden], .grade .cartao[hidden] { display: none; }
 .filtros button { font: inherit; font-size: .95rem; color: var(--suave); background: none; border: 1px solid var(--borda); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: var(--fundo); font-weight: 600; }
 /* sem caixas: tela grande de um lado, texto do outro, alternando */
@@ -188,23 +187,10 @@ footer { padding-bottom: 90px; }
   .vitrine { gap: 96px; }
   .vitrine .cartao { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; text-align: left; }
   .vitrine .info p { margin-inline: 0; }
-  .vitrine .cartao:nth-child(even of :not([hidden])) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .vitrine .cartao:nth-child(even of :not([hidden])) .quadro { order: 2; }
-  .vitrine .cartao:nth-child(even of :not([hidden])) .info { text-align: right; }
-  .vitrine .cartao:nth-child(even of :not([hidden])) .info p { margin-left: auto; }
-}
-/* demais projetos: cartões pequenos, para a lista crescer sem alongar a página */
-.tambem { margin-top: 72px; }
-.tambem > h3 { margin-bottom: 24px; text-align: center; font-size: 1.4rem; }
-.grade { display: grid; gap: 24px; }
-.grade .cartao { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; text-align: left; }
-.grade .info small { font-size: .68rem; letter-spacing: .08em; }
-.grade .info h3 { font-size: 1.2rem; margin-block: 4px; }
-.grade .info p { margin: 0; font-size: .95rem; text-wrap: pretty; }
-.grade .info b { margin-top: 8px; font-size: .95rem; }
-@media (min-width: 821px) {
-  .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .grade .cartao { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .vitrine .cartao:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .vitrine .cartao:nth-child(even) .quadro { order: 2; }
+  .vitrine .cartao:nth-child(even) .info { text-align: right; }
+  .vitrine .cartao:nth-child(even) .info p { margin-left: auto; }
 }
 .outro { text-align: center; margin-top: 32px; color: var(--suave); }
 .outro a { color: var(--cor); text-decoration: underline; }
@@ -304,3 +290,5 @@ nav .pilula[aria-current] { background: var(--cor); color: #1a0b33; }
 /* o e-mail é longo: cabe numa linha no celular */
 .botao[href^="mailto:"] { max-width: 100%; font-size: .85rem; padding-inline: 14px; overflow-wrap: anywhere; }
 .botao[href^="mailto:"] svg { margin-right: 6px; }
+/* contato: botões da mesma altura com o conteúdo no meio */
+.chamada .botao { display: inline-flex; align-items: center; justify-content: center; }

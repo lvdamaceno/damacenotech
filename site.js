@@ -42,7 +42,7 @@ if (document.querySelector(".carrossel")) {
   }, 5000);
 }
 
-// filtros da vitrine e do blog (sem JavaScript, ficam escondidos e tudo aparece)
+// filtros do blog (sem JavaScript, ficam escondidos e tudo aparece)
 const filtros = document.querySelector(".filtros");
 if (filtros) {
   filtros.hidden = false;
@@ -50,13 +50,9 @@ if (filtros) {
     const escolhido = e.target.closest("button");
     if (!escolhido) return;
     filtros.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === escolhido));
-    const { para, projeto } = escolhido.dataset;
-    document.querySelectorAll(".cartao").forEach(c => c.hidden = !!para && c.dataset.para !== para);
+    const { projeto } = escolhido.dataset;
     document.querySelectorAll(".posts .bloco").forEach(c => c.hidden = !!projeto && c.dataset.projeto !== projeto);
-    // o título "Também criamos" some se o filtro não deixar nada embaixo dele
-    const tambem = document.querySelector(".tambem");
-    if (tambem) tambem.hidden = !tambem.querySelector(".cartao:not([hidden])");
-    // no blog, some também a data que ficou sem nenhum post
+    // some também a data que ficou sem nenhum post
     document.querySelectorAll(".posts h2").forEach(h => {
       let item = h.nextElementSibling;
       while (item && item.matches(".bloco") && item.hidden) item = item.nextElementSibling;
@@ -104,12 +100,7 @@ const brinquedo = (seletor, calcular) => {
   f.addEventListener("submit", e => e.preventDefault());
   calcular(f);
 };
-const numero = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 const reais = centavos => (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-brinquedo("[data-imc]", f => {
-  const peso = +f.peso.value, altura = +f.altura.value.replace(",", ".");
-  f.querySelector("output").textContent = peso > 0 && altura >= 1 && altura <= 2.5 ? numero(peso / altura ** 2) : "confira os números";
-});
 brinquedo("[data-parcelas]", f => {
   const total = Math.round(f.valor.value * 100), n = +f.vezes.value, pct = +f.parte.value;
   const [mensagem, resposta] = f.querySelectorAll(".balao");
@@ -144,9 +135,6 @@ if (letra) {
   contar();
 }
 
-brinquedo("[data-roteiro]", f => {
-  f.querySelector(".balao").textContent = `Olá, ${f.contato.value.trim() || "[nome]"}. Aqui é ${f.quem.value.trim() || "[responsável]"}. Estamos atualizando nosso atendimento e gostaríamos de ouvir como foi sua experiência conosco.`;
-});
 brinquedo("[data-fontes]", f => {
   f.querySelector("output").textContent = reais([...f.querySelectorAll(":checked")].reduce((soma, c) => soma + +c.value, 0));
 });
@@ -185,9 +173,3 @@ if (sorteio) {
     saida.textContent = ultima;
   });
 }
-
-brinquedo("[data-pilha]", f => {
-  const [livros, paginas, porDia] = ["livros", "paginas", "dia"].map(n => Math.max(1, Math.round(f.elements[n].value) || 1));
-  const dias = Math.ceil(livros * paginas / porDia);
-  f.querySelector("output").textContent = dias < 60 ? `${dias} ${dias === 1 ? "dia" : "dias"}` : dias < 730 ? `${numero(dias / 30.4)} meses` : `${numero(dias / 365)} anos`;
-});

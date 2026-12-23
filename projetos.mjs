@@ -8,26 +8,11 @@ export const projetos = [
     nome: "Ferrolho",
     titulo: "Ferrolho: seus segredos ficam com você.",
     frase: "Cofre local e open source para senhas e variáveis de ambiente.",
-    para: "Profissionais",
+    para: "Profissionais",       // Empresas, Profissionais ou Pessoas
     situacao: "Open source",
-    imagem: "img/ferrolho-painel.webp",
+    imagem: "img/ferrolho-painel.webp",   // 16:10, usada no cartão e no carrossel
     alt: "Tela inicial do Ferrolho com projetos de exemplo",
-    destaque: true,
-    principal: true,
-  },
-  {
-    slug: "senzu-nutri",
-    logo: "img/senzu.svg",
-    cor: "#1f7a5a",            // fundo do logo, preenche o quadrado no cartão do blog
-    nome: "Senzu Nutri",
-    titulo: "Senzu Nutri: menos conta, mais consulta.",
-    frase: "Atendimento, cálculos e relatório em PDF para nutricionistas.",
-    para: "Profissionais",
-    situacao: "Demonstração",
-    imagem: "img/senzu-painel.webp",
-    alt: "Resultados de uma avaliação no Senzu Nutri, com dados de exemplo",
-    destaque: true,
-    principal: true,
+    destaque: true,              // aparece no carrossel da abertura
   },
   {
     slug: "junto",
@@ -41,45 +26,5 @@ export const projetos = [
     imagem: "img/sumplio-painel.jpg",
     alt: "Painel do Sumplio com dados fictícios",
     destaque: true,
-    principal: true,
-  },
-  {
-    slug: "biblioteca",
-    logo: "img/biblioteca.svg",
-    cor: "#173b33",
-    nome: "Marginália",
-    titulo: "Marginália: 65 livros, uma ordem para ler.",
-    frase: "65 livros em ordem, com metas, diário e mapa das ideias.",
-    para: "Pessoas",
-    situacao: "No ar",
-    imagem: "img/biblioteca-painel.webp",
-    alt: "Página inicial do Marginália",
-    destaque: true,
-  },
-  {
-    slug: "cuco",
-    logo: "img/cuco.svg",
-    cor: "#f66b37",
-    nome: "Cuco",
-    titulo: "Cuco: o mês de posts num lugar só.",
-    frase: "Monte, agende e veja como o post fica antes de ir para o Instagram.",
-    para: "Empresas",
-    situacao: "Em desenvolvimento",
-    imagem: "img/cuco-painel.webp",
-    alt: "Lista de posts do Cuco com dados de exemplo",
-    destaque: true,
-  },
-  {
-    slug: "nostos",
-    logo: "img/nostos.png",
-    cor: "#255a84",            // fundo do logo, preenche o quadrado no cartão do blog
-    nome: "Nostos",
-    titulo: "Nostos: o cliente volta, a venda anda.",
-    frase: "Retome clientes e acompanhe cada oportunidade até o pedido.",
-    para: "Empresas",            // Empresas, Profissionais ou Pessoas
-    situacao: "No ar",
-    imagem: "img/painel.webp",   // 16:10, usada no cartão e no carrossel
-    alt: "Painel do Nostos com dados de exemplo",
-    destaque: true,              // aparece no carrossel da abertura
   },
 ];
