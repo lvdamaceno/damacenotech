@@ -9,6 +9,6 @@
 | `favicon.ico`, `favicon.svg`, `icone-16` a `icone-512`, `apple-touch-icon.png` | sites e aplicativos |
 | `compartilhar-1200x630.png` | prévia de link |
 
-Cores: fundo `#24143f`, roxo `#a78bfa` (roxo em fundo claro `#7c3aed`), âmbar `#fbbc05`.
+Cores: fundo amarelo `#ffe27a`, tinta `#1d1a16`, vermelho `#b0381a`, âmbar `#8a4b12`, papel `#f4efe4` (texto em fundo escuro).
 
 São cópias para usar fora do site: o site lê as de `img/` e o `favicon.ico` da raiz.
