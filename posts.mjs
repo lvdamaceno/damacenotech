@@ -1,6 +1,48 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "tokenebb",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Tokenebb: acompanhe os limites do Claude Code e do Codex",
+    frase: "Veja a cota disponível, o horário de renovação e a conta recomendada em um painel local.",
+  },
+  {
+    slug: "tokenebb-avisos",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Quanto falta para o limite da IA renovar?",
+    frase: "Acompanhe as janelas e receba avisos antes de chegar ao limite.",
+  },
+  {
+    slug: "tokenebb-bastao",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Como continuar uma tarefa do Claude Code no Codex",
+    frase: "Gere um resumo local da sessão e leve o contexto para a outra ferramenta.",
+  },
+  {
+    slug: "tokenebb-fila",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Deixe uma revisão pronta para quando a cota voltar",
+    frase: "Agende tarefas do Claude Code ou do Codex para depois da renovação do limite.",
+  },
+  {
+    slug: "tokenebb-consumo",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Para onde foram os tokens da sua semana?",
+    frase: "Consulte consumo diário, modelos, horários e participação estimada de cada projeto.",
+  },
+  {
+    slug: "tokenebb-compartilhar",
+    projeto: "tokenebb",
+    data: "2026-12-23",
+    titulo: "Um diário de bordo da sua semana com IA",
+    frase: "Crie cartões de atividade e acompanhe seus recordes semanais no Tokenebb.",
+  },
+  {
     slug: "sumplio-acertos-parciais",
     projeto: "junto",
     data: "2026-12-23",

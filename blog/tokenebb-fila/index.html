@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- gerado por build.mjs: edite projetos.mjs, posts.mjs ou corpo.html -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Deixe uma revisão pronta para quando a cota voltar · DMCN Tech</title>
+  <meta name="description" content="Agende tarefas do Claude Code ou do Codex para depois da renovação do limite.">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="../../img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://damacenotech.com.br/blog/tokenebb-fila/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://damacenotech.com.br/blog/tokenebb-fila/">
+  <meta property="og:title" content="Deixe uma revisão pronta para quando a cota voltar · DMCN Tech">
+  <meta property="og:description" content="Agende tarefas do Claude Code ou do Codex para depois da renovação do limite.">
+  <meta property="og:image" content="https://damacenotech.com.br/img/compartilhar.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=8a11b97e">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../../"><img src="../../img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
+    <nav>
+      <a href="../../#projetos">Produtos</a>
+      <a href="../../#ferramentas">Open source</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#sobre">Como trabalhamos</a>
+      <a href="../../#duvidas">Dúvidas</a>
+      <a class="pilula" href="../../#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <header class="titulo">
+        <small>Tokenebb · 23 de dezembro de 2026</small>
+        <h1>Deixe uma revisão pronta para quando a cota voltar</h1>
+      </header>
+      <article class="texto">
+<p>O limite acabou, mas você sabe qual será a próxima tarefa. Talvez seja revisar os testes de integração ou verificar o tratamento de erros. O Tokenebb permite deixar esse pedido na fila até a próxima renovação.</p>
+<h2>Escolha a conta e o projeto</h2>
+<p>Abra <strong>Fila da renovação</strong>, selecione uma conta, escolha uma pasta com sessões conhecidas e escreva a tarefa. Antes de colocar na fila, confira o horário previsto e se a tarefa precisa alterar arquivos.</p>
+<figure>
+  <img src="../../img/tokenebb-blog-fila.webp" alt="Fila da renovação com um formulário e uma tarefa de revisão aguardando" width="1440" height="900" loading="lazy" decoding="async">
+  <figcaption>Exemplo de tarefa de revisão em espera, no modo somente leitura.</figcaption>
+</figure>
+<p>Por padrão, o Claude Code roda em modo de planejamento e o Codex em modo somente leitura. A opção de permitir alterações habilita os modos de edição das ferramentas. As permissões e regras do projeto continuam valendo.</p>
+<h2>Uma tarefa de cada vez</h2>
+<p>A fila usa <code>claude -p</code> ou <code>codex exec</code>, executa uma tarefa por vez quando a janela esgotada renova (ou na próxima renovação de cinco horas) e limita cada execução a uma hora. O computador precisa continuar ligado e acordado e as ferramentas precisam estar autenticadas.</p>
+<p>Você pode consultar a saída e remover tarefas pendentes. Tarefas interrompidas por reinicialização não são refeitas automaticamente. A execução acontece sem supervisão e consome a cota da conta.</p>
+<h2>Agende pelo terminal</h2>
+<pre><code>tokenebb queue add codex "Revise os testes da API"
+tokenebb queue list</code></pre>
+<p>Execute o primeiro comando dentro da pasta do projeto. Para tarefas maiores, consulte também <a href="../tokenebb-consumo/">o consumo por projeto</a> antes de planejar a semana.</p>
+<p><a class="botao" href="https://lvdamaceno.github.io/tokenebb/pt/">Conhecer o Tokenebb</a></p>
+<p><a href="https://github.com/lvdamaceno/tokenebb">Ver o código e o guia no GitHub</a></p>
+      </article>
+      <p class="outro"><a href="../../projetos/tokenebb/">Conhecer o Tokenebb</a><br><a href="../">Ler outras histórias</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 DMCN Tech</footer>
+  <a class="zap" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg></a>
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button aria-label="Fechar">✕</button></form>
+    <img alt="">
+  </dialog>
+  <script src="../../site.js?v=9cb6f3e5"></script>
+</body>
+</html>

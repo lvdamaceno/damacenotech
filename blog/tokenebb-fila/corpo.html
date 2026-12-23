@@ -1,0 +1,17 @@
+<p>O limite acabou, mas você sabe qual será a próxima tarefa. Talvez seja revisar os testes de integração ou verificar o tratamento de erros. O Tokenebb permite deixar esse pedido na fila até a próxima renovação.</p>
+<h2>Escolha a conta e o projeto</h2>
+<p>Abra <strong>Fila da renovação</strong>, selecione uma conta, escolha uma pasta com sessões conhecidas e escreva a tarefa. Antes de colocar na fila, confira o horário previsto e se a tarefa precisa alterar arquivos.</p>
+<figure>
+  <img src="../../img/tokenebb-blog-fila.webp" alt="Fila da renovação com um formulário e uma tarefa de revisão aguardando" width="1440" height="900" loading="lazy" decoding="async">
+  <figcaption>Exemplo de tarefa de revisão em espera, no modo somente leitura.</figcaption>
+</figure>
+<p>Por padrão, o Claude Code roda em modo de planejamento e o Codex em modo somente leitura. A opção de permitir alterações habilita os modos de edição das ferramentas. As permissões e regras do projeto continuam valendo.</p>
+<h2>Uma tarefa de cada vez</h2>
+<p>A fila usa <code>claude -p</code> ou <code>codex exec</code>, executa uma tarefa por vez quando a janela esgotada renova (ou na próxima renovação de cinco horas) e limita cada execução a uma hora. O computador precisa continuar ligado e acordado e as ferramentas precisam estar autenticadas.</p>
+<p>Você pode consultar a saída e remover tarefas pendentes. Tarefas interrompidas por reinicialização não são refeitas automaticamente. A execução acontece sem supervisão e consome a cota da conta.</p>
+<h2>Agende pelo terminal</h2>
+<pre><code>tokenebb queue add codex "Revise os testes da API"
+tokenebb queue list</code></pre>
+<p>Execute o primeiro comando dentro da pasta do projeto. Para tarefas maiores, consulte também <a href="../tokenebb-consumo/">o consumo por projeto</a> antes de planejar a semana.</p>
+<p><a class="botao" href="https://lvdamaceno.github.io/tokenebb/pt/">Conhecer o Tokenebb</a></p>
+<p><a href="https://github.com/lvdamaceno/tokenebb">Ver o código e o guia no GitHub</a></p>

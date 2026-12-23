@@ -14,6 +14,12 @@ const projetoDe = post => {
   if (!p) throw new Error(`${post.slug}: projeto "${post.projeto}" não existe em projetos.mjs`);
   return p;
 };
+const imagemPost = post => {
+  const html = readFileSync(`blog/${post.slug}/corpo.html`, "utf8");
+  const [, imagem] = html.match(/<img\s+src="\.\.\/\.\.\/(img\/[^"]+)"/) || [];
+  if (imagem && !existsSync(imagem)) throw new Error(`${post.slug}: imagem ${imagem} não existe`);
+  return imagem;
+};
 
 for (const p of projetos) if (!PARA.includes(p.para)) throw new Error(`${p.slug}: "para" deve ser ${PARA.join(", ")}`);
 
@@ -43,7 +49,9 @@ for (const [marca, dev] of [["vitrine", false], ["ferramentas", true]]) preenche
 ]);
 const cartaoPost = (x, base, raiz = "", comData = true) => [
   `<a class="bloco" href="${base}${x.slug}/" data-projeto="${x.projeto}">`,
-  `  <i style="background: ${projetoDe(x).cor}"><img src="${raiz}${projetoDe(x).logo}" alt="" width="96" height="96"></i>`,
+  imagemPost(x)
+    ? `  <i class="miniatura"><img src="${raiz}${esc(imagemPost(x))}" alt="" loading="lazy" decoding="async"></i>`
+    : `  <i style="background: ${projetoDe(x).cor}"><img src="${raiz}${projetoDe(x).logo}" alt="" width="96" height="96"></i>`,
   `  <span>`,
   `    <small>${esc(projetoDe(x).nome)}${comData ? ` · ${dia(x.data)}` : ""}</small>`,
   `    <h3>${esc(x.titulo)}</h3>`,
@@ -175,7 +183,7 @@ console.log(`${projetos.length} projetos, ${posts.length} posts`);
 // post sem carrossel ganha o do Instagram (aparece no Cuco; nada é publicado)
 // o gerador fica no repositório privado do Cuco, na pasta ao lado
 const painel = "../cuco";
-for (const x of existsSync(`${painel}/insta.mjs`) ? posts.filter(x => !existsSync(`${painel}/instagram/${x.slug}/01.jpg`)) : []) {
+for (const x of !process.argv.includes("--sem-instagram") && existsSync(`${painel}/insta.mjs`) ? posts.filter(x => !existsSync(`${painel}/instagram/${x.slug}/01.jpg`)) : []) {
   try {
     execFileSync(process.execPath, [`${painel}/insta.mjs`, x.slug], { stdio: "inherit", timeout: 180e3 });
   } catch {

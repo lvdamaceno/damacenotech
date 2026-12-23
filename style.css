@@ -173,6 +173,8 @@ footer { margin-top: 24px; padding-block: 28px 90px; border-top: 3px double var(
 .posts h2:first-child { margin-top: 0; }
 .posts i { display: grid; place-items: center; }
 .posts img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.posts .miniatura { background: var(--bloco); padding: 8px; border-right: 1px solid var(--borda); overflow: hidden; }
+.posts .miniatura img { width: 100%; aspect-ratio: auto; max-height: 180px; object-fit: contain; border-radius: 5px; }
 .posts span { display: block; padding: 18px; }
 .posts small { display: block; color: var(--ambar); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
 .posts h3 { font-size: 1.4rem; line-height: 1.2; margin-block: 6px; }
@@ -256,11 +258,16 @@ footer { margin-top: 24px; padding-block: 28px 90px; border-top: 3px double var(
 .brinquedo[data-sorteio] output { display: block; margin-top: 14px; }
 
 /* telas maiores */
+@media (max-width: 540px) {
+  .posts .bloco:has(.miniatura) { grid-template-columns: minmax(0, 1fr); }
+  .posts .miniatura { border-right: 0; border-bottom: 1px solid var(--borda); }
+  .posts .miniatura img { max-height: 176px; }
+}
 @media (min-width: 541px) {
   .bloco { padding: 28px; }
   .bloco.tela { padding-bottom: 0; }
   .pilha { grid-template-columns: 1fr 1fr; }
-  .posts .bloco { grid-template-columns: 160px minmax(0, 1fr); min-height: 160px; }
+  .posts .bloco { grid-template-columns: 220px minmax(0, 1fr); min-height: 160px; }
   .posts span { align-self: center; padding: 20px 24px; }
   .passos { grid-template-columns: 1fr 1fr; }
   .chamada { padding: 56px; }
@@ -281,6 +288,8 @@ footer { margin-top: 24px; padding-block: 28px 90px; border-top: 3px double var(
   .historias ~ .posts, .mais .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
   .historias ~ .posts .bloco, .mais .posts .bloco { grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px 1fr; }
   .historias ~ .posts img, .mais .posts img { width: 110px; }
+  .historias ~ .posts .miniatura, .mais .posts .miniatura { border-right: 0; border-bottom: 1px solid var(--borda); }
+  .historias ~ .posts .miniatura img, .mais .posts .miniatura img { width: 100%; max-height: 132px; }
   .historias ~ .posts span, .mais .posts span { align-self: start; }
   .mais[open] .posts { margin-top: -10px; }
 }
