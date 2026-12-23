@@ -1,4 +1,4 @@
-// Gera a vitrine e o carrossel do index.html, as páginas de projeto e o sitemap. Uso: node build.mjs
+// Gera a vitrine do index.html, as páginas de projeto e o sitemap. Uso: node build.mjs
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -25,16 +25,6 @@ const preencher = (marca, linhas) => {
     [`<!-- ${marca} -->`, ...linhas, `<!-- /${marca} -->`].map(l => recuo + l).join("\n"));
 };
 
-const destaques = projetos.filter(p => p.destaque);
-preencher("destaques", [
-  `<div class="trilho">`,
-  ...destaques.map(p => `  <img src="${p.imagem}" alt="${esc(p.alt)}" width="1440" height="900">`),
-  `</div>`,
-  `<figcaption>`,
-  ...destaques.map((p, i) => `  <button type="button"${i ? "" : ' aria-current="true"'}>${esc(p.nome)}</button>`),
-  `</figcaption>`,
-]);
-
 const cartaoProjeto = p => [
   `<a class="cartao" href="projetos/${p.slug}/">`,
   `  <span class="quadro"><img src="${p.imagem}" alt="" width="1440" height="900" loading="lazy"></span>`,
@@ -46,9 +36,9 @@ const cartaoProjeto = p => [
   `  </span>`,
   `</a>`,
 ];
-preencher("vitrine", [
+for (const [marca, dev] of [["vitrine", false], ["ferramentas", true]]) preencher(marca, [
   `<div class="vitrine">`,
-  ...projetos.flatMap(cartaoProjeto).map(l => `  ${l}`),
+  ...projetos.filter(p => !!p.dev === dev).flatMap(cartaoProjeto).map(l => `  ${l}`),
   `</div>`,
 ]);
 const cartaoPost = (x, base, raiz = "", comData = true) => [
@@ -80,7 +70,7 @@ const parte = (de, ate, raiz) => {
     .replace(/(href|src)="(img\/|blog\/|site\.js)/g, `$1="${raiz}$2`);
 };
 
-const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
+const pagina = (caminho, { nome, frase, tipo = "website", menu, miolo }) => {
   const raiz = "../".repeat(caminho.split("/").filter(Boolean).length);
   const url = SITE + caminho;
   const titulo = `${esc(nome)} · DMCN Tech`;
@@ -90,7 +80,7 @@ const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>${titulo}</title>
   <meta name="description" content="${esc(frase)}">
   <link rel="icon" href="${raiz}favicon.ico?v=2" sizes="48x48">
@@ -106,7 +96,7 @@ const pagina = (caminho, { nome, frase, tipo = "website", miolo }) => {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="${raiz}${css}">
 </head>
-<body>
+<body${menu ? ` data-menu="${menu}"` : ""}>
 ${parte('  <header class="topo">', "</header>", raiz)}
 
   <main>
@@ -127,11 +117,26 @@ const cabecalho = (sobre, titulo) => `      <header class="titulo">
       </header>`;
 const corpo = pasta => readFileSync(`${pasta}corpo.html`, "utf8").trimEnd();
 
+// na página do projeto: os 3 posts mais novos à vista e o restante atrás de um botão
+const ultimos = lista => {
+  if (!lista.length) return "";
+  const novos = [...lista].sort((a, b) => b.data.localeCompare(a.data));
+  const grade = xs => `<div class="posts">\n${xs.flatMap(x => cartaoPost(x, "../../blog/", "../../")).map(l => `        ${l}`).join("\n")}\n      </div>`;
+  const resto = novos.slice(3);
+  return `      <header class="titulo historias"><small>Blog</small><h2>Últimas histórias</h2></header>
+      ${grade(novos.slice(0, 3))}${resto.length ? `
+      <details class="mais">
+        <summary class="botao vazado">Ver as outras ${resto.length} histórias</summary>
+        ${grade(resto)}
+      </details>` : ""}`;
+};
+
 for (const p of projetos) {
   const doProjeto = posts.filter(x => x.projeto === p.slug);
-  pagina(`projetos/${p.slug}/`, { nome: p.nome, frase: p.frase, miolo: `${cabecalho(`${p.para} · ${esc(p.situacao)}`, p.titulo)}
+  pagina(`projetos/${p.slug}/`, { nome: p.nome, frase: p.frase, menu: p.dev && "Open source", miolo: `${cabecalho(`${p.para} · ${esc(p.situacao)}`, p.titulo)}
 ${corpo(`projetos/${p.slug}/`)}
-      <p class="outro">${doProjeto.map(x => `<a href="../../blog/${x.slug}/">Ler no blog: ${esc(x.titulo)}</a><br>`).join("")}<a href="../../#projetos">Ver outros projetos</a></p>` });
+${ultimos(doProjeto)}
+      <p class="outro"><a href="../../#${p.dev ? "ferramentas" : "projetos"}">Ver outros projetos</a></p>` });
 }
 
 // no índice do blog, um grupo por dia de lançamento, do mais novo para o mais antigo
@@ -165,7 +170,7 @@ writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${caminhos.map(c => `  <url><loc>${SITE}${c}</loc></url>`).join("\n")}
 </urlset>
 `);
-console.log(`${projetos.length} projetos, ${destaques.length} no carrossel, ${posts.length} posts`);
+console.log(`${projetos.length} projetos, ${posts.length} posts`);
 
 // post sem carrossel ganha o do Instagram (aparece no Cuco; nada é publicado)
 // o gerador fica no repositório privado do Cuco, na pasta ao lado

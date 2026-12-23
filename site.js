@@ -1,5 +1,5 @@
 const zoom = document.querySelector(".zoom"), grande = zoom.querySelector("img");
-document.querySelectorAll(".janela img, .tela img, .texto figure img").forEach(img => {
+document.querySelectorAll(".tela img, .texto figure img").forEach(img => {
   img.tabIndex = 0;
   img.setAttribute("role", "button");
   const abrir = () => {
@@ -12,35 +12,6 @@ document.querySelectorAll(".janela img, .tela img, .texto figure img").forEach(i
   img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
 });
 zoom.addEventListener("click", e => { if (e.target !== grande) zoom.close(); });
-
-if (document.querySelector(".carrossel")) {
-  const carrossel = document.querySelector(".carrossel"), trilho = carrossel.querySelector(".trilho");
-  const botoes = [...carrossel.querySelectorAll("button")];
-  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
-  const ir = i => trilho.scrollTo({ left: i * trilho.clientWidth, behavior: "smooth" });
-  botoes.forEach((b, i) => b.addEventListener("click", () => ir(i)));
-  // setas nas laterais; do último volta ao primeiro e vice-versa
-  const palco = document.createElement("div");
-  palco.className = "palco";
-  trilho.replaceWith(palco);
-  palco.append(trilho);
-  [["voltar", "‹", "Projeto anterior", -1], ["passar", "›", "Próximo projeto", 1]].forEach(([classe, sinal, nome, passo]) => {
-    const seta = document.createElement("button");
-    seta.type = "button";
-    seta.className = `seta ${classe}`;
-    seta.textContent = sinal;
-    seta.setAttribute("aria-label", nome);
-    seta.addEventListener("click", () => ir((atual() + passo + botoes.length) % botoes.length));
-    palco.append(seta);
-  });
-  trilho.addEventListener("scroll", () => botoes.forEach((b, i) => b.setAttribute("aria-current", i === atual())), { passive: true });
-  // passa sozinho; para com o mouse ou o foco em cima, com a imagem ampliada e depois de um toque
-  let tocou = false;
-  carrossel.addEventListener("pointerdown", () => tocou = true);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
-    if (!tocou && !zoom.open && !carrossel.matches(":hover, :focus-within")) ir((atual() + 1) % botoes.length);
-  }, 5000);
-}
 
 // filtros do blog (sem JavaScript, ficam escondidos e tudo aparece)
 const filtros = document.querySelector(".filtros");
@@ -75,7 +46,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 const menu = [...document.querySelectorAll(".topo nav a")];
 const marcar = nome => menu.forEach(a => a.textContent === nome ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
 if (document.querySelector("#projetos")) {
-  const secoes = { projetos: "Projetos", historias: "Blog", sobre: "Como trabalhamos", duvidas: "Dúvidas", contato: "Contato" };
+  const secoes = { projetos: "Produtos", ferramentas: "Open source", historias: "Blog", sobre: "Como trabalhamos", duvidas: "Dúvidas", contato: "Contato" };
   let clicado = null; // vale até a pessoa rolar por conta própria (o fim da página não alcança o topo de toda seção)
   const visivel = () => {
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return "Contato";
@@ -88,7 +59,7 @@ if (document.querySelector("#projetos")) {
   addEventListener("scroll", atualizar, { passive: true });
   atualizar();
 } else {
-  marcar(location.pathname.includes("/blog/") ? "Blog" : "Projetos");
+  marcar(location.pathname.includes("/blog/") ? "Blog" : document.body.dataset.menu || "Produtos");
 }
 
 // brinquedos dos posts do blog (sem JavaScript, os formulários ficam escondidos)

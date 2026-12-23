@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>DMCN Tech · Soluções para problemas reais</title>
   <meta name="description" content="Somos a DMCN Tech: criamos soluções para problemas do cotidiano de pessoas, profissionais e empresas.">
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DMCN Tech", "url": "https://damacenotech.com.br/", "email": "contato.damacenotech@gmail.com", "logo": "https://damacenotech.com.br/marca/dmcntech-icone.png", "telephone": "+55 91 98639-9496"}</script>
-  <link rel="stylesheet" href="style.css?v=39e2880c">
+  <link rel="stylesheet" href="style.css?v=02f3240e">
   <script>
     // abrir ou recarregar começa no topo; no atalho da tela inicial, ignora a âncora (#contato etc.)
     history.scrollRestoration = "manual";
@@ -31,7 +31,8 @@
   <header class="topo">
     <a class="marca" href="#"><img src="img/logo.svg" alt="" width="32" height="32"><span>DMCN <b>Tech</b></span></a>
     <nav>
-      <a href="#projetos">Projetos</a>
+      <a href="#projetos">Produtos</a>
+      <a href="#ferramentas">Open source</a>
       <a href="blog/">Blog</a>
       <a href="#sobre">Como trabalhamos</a>
       <a href="#duvidas">Dúvidas</a>
@@ -40,34 +41,19 @@
   </header>
 
   <main>
-    <section class="abertura wrap">
-      <h1>Problemas do dia a dia?<br><span>A gente cria a solução.</span></h1>
-      <p>Somos a DMCN Tech. Criamos sistemas simples para resolver o que atrapalha a rotina de pessoas, profissionais e empresas.</p>
-      <div class="acoes">
-        <a class="botao" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener">Conte seu problema</a>
-        <a class="botao vazado" href="#projetos">Ver o que já criamos</a>
-      </div>
-      <figure class="janela carrossel" aria-roledescription="carrossel" aria-label="Telas dos projetos">
-        <div class="barra"><i></i><i></i><i></i></div>
-        <!-- destaques -->
-        <div class="trilho">
-          <img src="img/ferrolho-painel.webp" alt="Tela inicial do Ferrolho com projetos de exemplo" width="1440" height="900">
-          <img src="img/sumplio-painel.jpg" alt="Painel do Sumplio com dados fictícios" width="1440" height="900">
+    <section class="capa wrap">
+      <div>
+        <h1>Problemas do dia a dia? <span>A gente cria a solução.</span></h1>
+        <p>Somos a DMCN Tech. Criamos sistemas simples para resolver o que atrapalha a rotina de pessoas, profissionais e empresas.</p>
+        <div class="acoes">
+          <a class="botao" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener">Conte seu problema</a>
+          <a class="botao vazado" href="#projetos">Ver o que já criamos</a>
         </div>
-        <figcaption>
-          <button type="button" aria-current="true">Ferrolho</button>
-          <button type="button">Sumplio</button>
-        </figcaption>
-        <!-- /destaques -->
-      </figure>
-    </section>
-
-    <section id="dores" class="wrap">
-      <header class="titulo">
+      </div>
+      <aside class="nota">
         <small>Você se reconhece?</small>
         <h2>Algum desses é o seu dia?</h2>
-      </header>
-      <ul class="dores">
+        <ul>
         <li>“Controlo tudo em planilha e me perco.”</li>
         <li>“Minhas senhas estão espalhadas por aí.”</li>
         <li>“O dinheiro acaba antes do mês.”</li>
@@ -76,25 +62,17 @@
         <li>“Faço a mesma tarefa repetida toda semana.”</li>
         <li>“A informação fica na cabeça de uma pessoa.”</li>
         <li>“Tenho uma ideia e não sei por onde começar.”</li>
-      </ul>
+        </ul>
+      </aside>
     </section>
 
     <section id="projetos" class="wrap">
       <header class="titulo">
-        <small>Portfólio</small>
-        <h2>Soluções que já criamos.</h2>
+        <small>Produtos</small>
+        <h2>Para usar no dia a dia.</h2>
       </header>
       <!-- vitrine -->
       <div class="vitrine">
-        <a class="cartao" href="projetos/ferrolho/">
-          <span class="quadro"><img src="img/ferrolho-painel.webp" alt="" width="1440" height="900" loading="lazy"></span>
-          <span class="info">
-            <small>Profissionais · Open source</small>
-            <h3>Ferrolho</h3>
-            <p>Cofre local e open source para senhas e variáveis de ambiente.</p>
-            <b>Ver projeto <i aria-hidden="true">→</i></b>
-          </span>
-        </a>
         <a class="cartao" href="projetos/junto/">
           <span class="quadro"><img src="img/sumplio-painel.jpg" alt="" width="1440" height="900" loading="lazy"></span>
           <span class="info">
@@ -107,6 +85,37 @@
       </div>
       <!-- /vitrine -->
       <p class="outro">O seu problema não está aqui? <a href="#contato">Conte pra gente.</a></p>
+    </section>
+
+    <section id="ferramentas">
+      <div class="wrap">
+      <header class="titulo">
+        <small>Open source</small>
+        <h2>Ferramentas para quem desenvolve.</h2>
+      </header>
+      <!-- ferramentas -->
+      <div class="vitrine">
+        <a class="cartao" href="projetos/ferrolho/">
+          <span class="quadro"><img src="img/ferrolho-painel.webp" alt="" width="1440" height="900" loading="lazy"></span>
+          <span class="info">
+            <small>Profissionais · Open source</small>
+            <h3>Ferrolho</h3>
+            <p>Cofre local e open source para senhas e variáveis de ambiente.</p>
+            <b>Ver projeto <i aria-hidden="true">→</i></b>
+          </span>
+        </a>
+        <a class="cartao" href="projetos/tokenebb/">
+          <span class="quadro"><img src="img/tokenebb-painel.webp" alt="" width="1440" height="900" loading="lazy"></span>
+          <span class="info">
+            <small>Profissionais · Open source</small>
+            <h3>Tokenebb</h3>
+            <p>Veja os limites do Claude Code e do Codex, receba avisos e passe o trabalho adiante.</p>
+            <b>Ver projeto <i aria-hidden="true">→</i></b>
+          </span>
+        </a>
+      </div>
+      <!-- /ferramentas -->
+      </div>
     </section>
 
     <section id="historias" class="wrap">
@@ -159,10 +168,10 @@
         <h2>Do problema ao sistema funcionando.</h2>
       </header>
       <ol class="passos">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><h3>Entender</h3><p>Ouvimos a sua rotina e achamos onde está a dor de verdade.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Construir</h3><p>Criamos o que resolve, sem função sobrando.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><h3>Entregar</h3><p>Sistema no ar, funcionando no computador e no celular.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg><h3>Evoluir</h3><p>Ajustamos com base no uso. Você fala direto com quem desenvolve.</p></li>
+        <li><h3>Entender</h3><p>Ouvimos a sua rotina e achamos onde está a dor de verdade.</p></li>
+        <li><h3>Construir</h3><p>Criamos o que resolve, sem função sobrando.</p></li>
+        <li><h3>Entregar</h3><p>Sistema no ar, funcionando no computador e no celular.</p></li>
+        <li><h3>Evoluir</h3><p>Ajustamos com base no uso. Você fala direto com quem desenvolve.</p></li>
       </ol>
     </section>
 
@@ -189,11 +198,11 @@
         <h2>Perguntas frequentes</h2>
       </header>
       <div class="faq">
-        <details><summary>Quanto custa?</summary><p>O valor depende do que precisa ser resolvido: o tamanho do problema, quantas funções o sistema precisa ter e como é a sua rotina hoje. Chame no WhatsApp e conte o seu caso. Depois de entender o que você precisa, explicamos como fica o valor.</p></details>
-        <details><summary>Quanto tempo leva?</summary><p>Depende do tamanho do que precisa ser resolvido: uma necessidade simples fica pronta antes de um sistema com várias etapas. Primeiro entendemos a sua rotina e definimos o que será feito. O prazo é combinado antes de começar.</p></details>
-        <details><summary>Preciso instalar alguma coisa?</summary><p>Depende da solução. O Sumplio funciona direto no navegador, no computador e no celular. O Ferrolho é instalado no seu computador, para o cofre ficar com você.</p></details>
-        <details><summary>Outras pessoas conseguem ver meus dados?</summary><p>Só quem você autorizar. O que é seu não aparece para outras pessoas ou empresas que usam o mesmo sistema.</p></details>
-        <details><summary>Com quem eu falo se precisar de ajuda?</summary><p>Direto com quem desenvolve, pelo WhatsApp. Você explica a dúvida ou o problema para quem conhece o sistema por dentro. Com o uso, também ajustamos o que for preciso para ele acompanhar a sua rotina.</p></details>
+        <div><h3>Quanto custa?</h3><p>O valor depende do que precisa ser resolvido: o tamanho do problema, quantas funções o sistema precisa ter e como é a sua rotina hoje. Chame no WhatsApp e conte o seu caso. Depois de entender o que você precisa, explicamos como fica o valor.</p></div>
+        <div><h3>Quanto tempo leva?</h3><p>Depende do tamanho do que precisa ser resolvido: uma necessidade simples fica pronta antes de um sistema com várias etapas. Primeiro entendemos a sua rotina e definimos o que será feito. O prazo é combinado antes de começar.</p></div>
+        <div><h3>Preciso instalar alguma coisa?</h3><p>Depende da solução. O Sumplio funciona direto no navegador, no computador e no celular. O Ferrolho é instalado no seu computador, para o cofre ficar com você.</p></div>
+        <div><h3>Outras pessoas conseguem ver meus dados?</h3><p>Só quem você autorizar. O que é seu não aparece para outras pessoas ou empresas que usam o mesmo sistema.</p></div>
+        <div><h3>Com quem eu falo se precisar de ajuda?</h3><p>Direto com quem desenvolve, pelo WhatsApp. Você explica a dúvida ou o problema para quem conhece o sistema por dentro. Com o uso, também ajustamos o que for preciso para ele acompanhar a sua rotina.</p></div>
       </div>
     </section>
 
@@ -203,6 +212,7 @@
         <p>Conte pra gente. A gente responde.</p>
         <div class="acoes">
           <a class="botao" href="https://wa.me/5591986399496?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20DMCN%20Tech%20e%20quero%20falar%20sobre%20um%20problema." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c-.8 2.5 3.8 7.2 6.500 6.5l.5-1.700-2.300-1.1-1 1c-1.200-.4-2.500-1.700-2.900-2.900l1-1L9.700 7z"/></svg>WhatsApp (91) 98639-9496</a>
+          <a class="botao vazado" href="https://t.me/lvdamaceno" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5L18 7l-7 8v5l3-3.500 4 3z"/></svg>Telegram @lvdamaceno</a>
           <a class="botao vazado" href="mailto:contato.damacenotech@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>contato.damacenotech@gmail.com</a>
         </div>
       </div>
@@ -215,6 +225,6 @@
     <form method="dialog"><button aria-label="Fechar">✕</button></form>
     <img alt="">
   </dialog>
-  <script src="site.js?v=ea2af063"></script>
+  <script src="site.js?v=9cb6f3e5"></script>
 </body>
 </html>
