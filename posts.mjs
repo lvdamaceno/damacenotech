@@ -1,6 +1,13 @@
 // Um item por post, do mais novo para o mais antigo. O texto fica em blog/<slug>/corpo.html. Depois: node build.mjs
 export const posts = [
   {
+    slug: "sumplio-contas-da-casa-2027",
+    projeto: "junto",
+    data: "2026-12-26",
+    titulo: "Como organizar as contas da casa para começar 2027",
+    frase: "Veja como listar as despesas de janeiro, combinar contas compartilhadas e montar uma previsão do mês com uma revisão semanal simples.",
+  },
+  {
     slug: "tokenebb",
     projeto: "tokenebb",
     data: "2026-12-23",
